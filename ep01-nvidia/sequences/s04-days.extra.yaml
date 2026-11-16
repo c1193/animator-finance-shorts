@@ -1,0 +1,14 @@
+# s04-days extras (storyboard-v2 row s04-days; owner: the Part 2 agent). Cues sit before their anchor text and never
+# change the spoken words. tail 1.0: the summary's second sticker lands on "ข่าวของ Nvidia" and its two marker loops
+# ~0.6-0.9 s later, near the end of the last line; the default 0.45 s tail would cut their hold short.
+lines: ["tail: 1.0"]
+cues:
+  b09: { "ย้อนไป": back, "วันที่ 5": d5, "ตลาดกลัว": fear, "Nvidia ลง": nv5, "9.3%": nv5v, "หุ้นชิป": sox5, "หนักกว่า": harder, "12%": sox5v }
+  b10: { "วันที่ 9": d9, "หลังข่าว": news9, "Jensen": flip, "หุ้นชิป": sox9, "พุ่ง": jump, "7%": sox9v, "Nvidia ร่วง": nv9, "ตัวเดียว": alone }
+  b11: { "วันที่ 12": d12, "ประกาศลาออก": resign, "หุ้นชิป": sox12, "แค่": only, "0.5%": sox12v }
+  b12: { "ดูจากสามวันนี้": sum, "เงินลงทุน AI": ai, "ร่วงไปด้วยกัน": together, "แต่ถ้า": but, "ข่าวของ Nvidia": own, "ตัวอื่น": others, "ไม่ค่อยตาม": notfollow }
+beats:
+  b09: ["sfx:", "  - { sound: whoosh, at: d5, offset: 0.3 }", "  - { sound: stamp, at: fear, offset: 0.1 }", "  - { sound: chart_draw, at: nv5 }", "  - { sound: number_tick, at: sox5v }"]
+  b10: ["sfx:", "  - { sound: card_in, at: d9, offset: 0.55 }", "  - { sound: chart_draw, at: jump, offset: -0.1 }", "  - { sound: stamp, at: alone }"]
+  b11: ["sfx:", "  - { sound: chart_draw, at: resign }", "  - { sound: number_tick, at: sox12v }"]
+  b12: ["sfx:", "  - { sound: stamp, at: ai, offset: 0.15 }", "  - { sound: stamp, at: own, offset: 0.15 }"]

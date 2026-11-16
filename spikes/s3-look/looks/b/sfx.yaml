@@ -1,0 +1,9 @@
+# S3 look B <- sound package 2. Copied from ../../sound/2/sfx.yaml (hand-off recipe: sound/README.md).
+# Generated sounds are cached in the shared ../../cache/sfx (looks/b/cache is a symlink to it).
+chip_in:     { prompt: "a soft rounded wooden tap, a small wooden tile placed on a table, warm, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+chart_draw:  { prompt: "a soft warm quick rising run of gentle wooden mallet taps, light and smooth, no melody, clean, no voice", duration: 1.5, influence: 0.5 }
+number_tick: { prompt: "a single soft wooden click, like one bead sliding on an abacus, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+card_in:     { prompt: "a soft warm paper slide, a thick card sliding across a wooden desk and settling, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+whoosh:      { prompt: "a gentle soft warm air whoosh, like a page turning quickly, short, clean, no music, no voice", duration: 0.7, influence: 0.5 }
+stamp:       { prompt: "a warm dull thud of a rubber ink stamp pressed onto paper on a wooden desk, single hit, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+sting:       { path: ../../sound/2/sting.wav }

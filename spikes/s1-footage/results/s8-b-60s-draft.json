@@ -1,0 +1,72 @@
+{
+ "variant": {
+  "name": "s8-b-60s",
+  "route": "b",
+  "file": "real.webm",
+  "srcPath": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/spikes/s1-footage/real/raw/nvidia-gtc-berlin-2026-highlights_rF1EsryCAwc_0030-0045.webm",
+  "srcFps": 30,
+  "space": "world",
+  "upscale": true,
+  "clip": {
+   "t0": 0,
+   "ms": 0.5,
+   "dur": 59
+  },
+  "noStill": true,
+  "tail": 29.5,
+  "narration": "370 chars",
+  "loops": 3
+ },
+ "quality": "draft",
+ "workers": "auto",
+ "media": {
+  "frames": 1770,
+  "bytes": 256482081,
+  "extractS": 2.41
+ },
+ "preload": {
+  "preloadMs": 19142,
+  "frames": 1770
+ },
+ "before": {
+  "otherRenders": 0,
+  "loadavg": "3.71 3.70 2.40 3/576 400774"
+ },
+ "wallSeconds": 47.13,
+ "mp4": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/spikes/s1-footage/out/s8-b-60s/s1-s8-b-60s.mp4",
+ "report": {
+  "renderSeconds": 43.56,
+  "outputSeconds": 59.6,
+  "ratio": 0.731,
+  "gpuMode": "software",
+  "hyperframes": "0.9.48",
+  "voice": {
+   "provider": "fake",
+   "model": "fake",
+   "voice": "fake"
+  },
+  "quality": "draft",
+  "loudness": {
+   "input": {
+    "i": -9.79,
+    "tp": -7.94,
+    "lra": 0.8
+   },
+   "limiter": null,
+   "normalizationType": "linear",
+   "output": {
+    "i": -13.99,
+    "tp": -12.15
+   }
+  },
+  "totalSeconds": 47.13
+ },
+ "rss": {
+  "peakMB": 9096,
+  "peakChromeMB": 8519
+ },
+ "after": {
+  "otherRenders": 0,
+  "loadavg": "4.40 3.88 2.53 1/570 402244"
+ }
+}

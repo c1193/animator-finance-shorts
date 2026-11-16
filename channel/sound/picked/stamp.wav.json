@@ -1,0 +1,145 @@
+{
+  "source": "freesound",
+  "id": 362623,
+  "name": "Stamp",
+  "username": "kermite607",
+  "url": "https://freesound.org/people/kermite607/sounds/362623/",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseLabel": "CC0 1.0",
+  "licenseClass": "cc0",
+  "commercialOk": true,
+  "attribution": "\"Stamp\" by kermite607 (https://freesound.org/people/kermite607/sounds/362623/), CC0 1.0, via Freesound",
+  "preview": true,
+  "previewUrl": "https://cdn.freesound.org/previews/362/362623_3165091-hq.mp3",
+  "duration": 0.542667,
+  "tags": [
+    "office",
+    "paper",
+    "stamp"
+  ],
+  "descriptors": {
+    "brightness": 76.624,
+    "hardness": 78.37,
+    "depth": 38.811,
+    "roughness": 65.244,
+    "warmth": 23.862,
+    "sharpness": 65.408,
+    "boominess": 23.322,
+    "loudness": -31.359,
+    "single_event": false,
+    "reverbness": false,
+    "pitch": 4198.911,
+    "pitch_salience": 0.552,
+    "pitch_confidence": 0.295,
+    "pitch_min": 43.853,
+    "pitch_max": 22028.488,
+    "spectral_centroid": 1520.577,
+    "spectral_flatness": 0.098,
+    "log_attack_time": -1.461,
+    "duration_effective": 0.135,
+    "tonality": "C minor",
+    "tonality_confidence": 0.393
+  },
+  "fetchedAt": "2026-11-16T11:50:28.572Z",
+  "file": "freesound-362623-stamp.trim.wav",
+  "trim": {
+    "from": "freesound-362623-stamp.mp3",
+    "region": [
+      0,
+      0.3
+    ],
+    "why": "first hit only (lift at 0.38 s dropped)",
+    "startS": 0.025,
+    "endS": 0.205,
+    "lengthS": 0.18,
+    "fadeInS": 0.003,
+    "fadeOutS": 0.02,
+    "rule": "start 5 ms before the first block within 30 dB of the region peak; end 10 ms after the last block within 45 dB of it",
+    "format": "48 kHz stereo s16 wav",
+    "tool": "selection/trim.ts (ffmpeg atrim + afade)",
+    "madeAt": "2026-11-16T11:51:42.349Z"
+  },
+  "picked": {
+    "role": "stamp",
+    "label": "Freesound 362623 'Stamp' by kermite607 (CC0)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/freesound/freesound-362623-stamp.trim.wav",
+    "headCutS": 0,
+    "targetLevelDb": -10,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -23.57,
+    "sourcePeakDb": -2.43,
+    "cueBackgroundLufs": [
+      -13.34,
+      -14.17,
+      -13.73,
+      -14.47,
+      -13.39,
+      -13.26,
+      -14.3,
+      -14.83,
+      -14.08,
+      -14.9
+    ],
+    "cueBackgroundMedian": -14.12,
+    "bakedGainDb": 0.17,
+    "peakCapShortfallDb": 0,
+    "filePeakDb": -2.26,
+    "fileMomentaryMaxLufs": -23.4,
+    "predictedRelativeDb": [
+      {
+        "id": "b01.sfx[2]",
+        "t": 3.95,
+        "rel": -10.78
+      },
+      {
+        "id": "b04.sfx[0]",
+        "t": 31.554958,
+        "rel": -9.95
+      },
+      {
+        "id": "b04.sfx[1]",
+        "t": 34.354958,
+        "rel": -10.39
+      },
+      {
+        "id": "b06.sfx[1]",
+        "t": 68.033083,
+        "rel": -9.65
+      },
+      {
+        "id": "b09.sfx[1]",
+        "t": 94.057374,
+        "rel": -10.73
+      },
+      {
+        "id": "b10.sfx[2]",
+        "t": 109.532791,
+        "rel": -10.86
+      },
+      {
+        "id": "b12.sfx[0]",
+        "t": 118.7695,
+        "rel": -9.82
+      },
+      {
+        "id": "b12.sfx[1]",
+        "t": 122.7695,
+        "rel": -9.29
+      },
+      {
+        "id": "b15.sfx[1]",
+        "t": 140.970208,
+        "rel": -10.04
+      },
+      {
+        "id": "b18.sfx[1]",
+        "t": 173.284707,
+        "rel": -9.22
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -2.99,
+    "engineUse": "{ path: picked/stamp.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav"
+}

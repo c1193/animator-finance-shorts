@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- S2 safe-overlay source (1080x1920, transparent). Figures: ../safe-zones.md. Render: bun tools/shot.ts tools/safe-overlay.html safe-overlay.png 1080 1920 --transparent -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head>
+<body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial, sans-serif">
+  <!-- union UI zones, hatched faintly (outside the union safe area) -->
+  <defs>
+    <pattern id="hatch" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="rgba(213,83,63,0.10)"/>
+      <line x1="0" y1="0" x2="0" y2="24" stroke="rgba(213,83,63,0.35)" stroke-width="3"/>
+    </pattern>
+    <mask id="outside"><rect width="1080" height="1920" fill="white"/>
+      <polygon points="120,288 888,288 888,840 780,840 780,1248 120,1248" fill="black"/></mask>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#hatch)" mask="url(#outside)"/>
+  <!-- union safe area: filled faintly -->
+  <polygon points="120,288 888,288 888,840 780,840 780,1248 120,1248" fill="rgba(62,158,104,0.14)" stroke="#3e9e68" stroke-width="4"/>
+  <!-- per-platform safe boundaries (the inner edge of each platform's UI zones) -->
+  <polygon points="120,240 960,240 960,840 780,840 780,1260 120,1260" fill="none" stroke="#ff2d78" stroke-width="3" stroke-dasharray="18 10"/>
+  <rect x="65" y="269" width="950" height="979" fill="none" stroke="#b05cff" stroke-width="3" stroke-dasharray="6 8"/>
+  <rect x="48" y="288" width="840" height="960" fill="none" stroke="#ff9f1a" stroke-width="3" stroke-dasharray="30 8 6 8"/>
+  <!-- legend, in the bottom UI zone below y=1690 (clear of the stock caption, which ends at 1680) -->
+  <g font-size="26" font-weight="700">
+    <rect x="40" y="1694" width="1000" height="212" rx="16" fill="rgba(20,24,32,0.72)"/>
+    <line x1="70" y1="1734" x2="150" y2="1734" stroke="#3e9e68" stroke-width="8"/><text x="168" y="1743" fill="#fff">union safe 120/192/288/672 (L,R,T,B), R=300 for y&#8805;840</text>
+    <line x1="70" y1="1780" x2="150" y2="1780" stroke="#ff2d78" stroke-width="4" stroke-dasharray="18 10"/><text x="168" y="1789" fill="#fff">TikTok In-Feed std template (x1.5)</text>
+    <line x1="70" y1="1826" x2="150" y2="1826" stroke="#b05cff" stroke-width="4" stroke-dasharray="6 8"/><text x="168" y="1835" fill="#fff">Instagram Reels ads 14% / 35% / 6%</text>
+    <line x1="70" y1="1872" x2="150" y2="1872" stroke="#ff9f1a" stroke-width="4" stroke-dasharray="30 8 6 8"/><text x="168" y="1881" fill="#fff">YouTube vertical video ads 288 / 672 / 48 / 192</text>
+  </g>
+</svg>
+</body></html>

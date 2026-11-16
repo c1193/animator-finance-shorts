@@ -1,0 +1,6 @@
+# on-screen spelling -> what the TTS is sent (screen and SRT keep the original). Only fixes a listen/ASR proved wrong.
+# "S&P" was read as "S และ P" (Gemini ASR, 2026-11-16 build); Thai finance speech says "เอสแอนด์พี".
+"S&P": "เอสแอนด์พี"
+# "guidance" was respelled "ไกด์แดนซ์" for v5.1; v5.2 replaced the word with Thai ("ตัวเลขคาดการณ์") on Shin's ask, so no entry.
+# "Megaspeed" was read with a high-tone "สปี๊ด" (Shin, final-v2 listen); Thai spelling gives "สปีด".
+"Megaspeed": "เมก้าสปีด"

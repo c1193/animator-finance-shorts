@@ -1,0 +1,15 @@
+# s05-thesis: cue anchors + sfx + a longer tail (the last number, "0.3%", lands ~1 s before the line ends).
+lines:
+  - "tail: 0.9"
+cues:
+  b10: { "เงินลงทุน AI": ai, "หุ้นชิปร่วง": fall, "ข่าวของ Nvidia": own }
+  b11: { "ข่าวลาออก": quit, "Nvidia ลง": nv12, "ลงแค่ 0.5%": sox05, "ลงแค่ 0.3%": ndx03 }
+beats:
+  b10:
+    - "sfx:"
+    - "  - { sound: chart_draw, at: fall, offset: -0.05 }"
+  b11:
+    - "sfx:"
+    - "  - { sound: chart_draw, at: nv12, offset: -0.05, gainDb: -2 }"
+    - "  - { sound: number_tick, at: sox05, offset: 0.2 }"
+    - "  - { sound: number_tick, at: ndx03, offset: 0.2 }"

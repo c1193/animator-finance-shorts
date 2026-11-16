@@ -1,0 +1,332 @@
+# ep01-nvidia media register. Sole owner: R2 (Task 6). Schema: plan 2026-11-16-finance-shorts-p0-p2a.md, Task 6.
+# Extra fields (controller addendum): fileIn / fileOut = seconds from the start of `file`, 3 decimals.
+#   soundbite: first word start -> last word end (from the Scribe words JSON, same file-relative clock)
+#   footage:   usable start -> usable end (scene-cut checked with ffmpeg)
+# `in` / `out` = the same points as source-video timecodes (file t=0 == requested section start;
+#   downloads used --force-keyframes-at-cuts, so the mapping is exact to the frame).
+# `notes` is free text (flags for the controller). All files checked 2026-11-16.
+# Speaker titles: credits deliberately carry no job title. See media/README.md "Title check".
+
+- id: sb-01
+  kind: soundbite
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Keynote 2026", url: "https://www.youtube.com/watch?v=jw_o0xr8MWU", published: "2026-03-16" }
+  in: "00:53:42.620"
+  out: "00:53:51.260"
+  file: media/raw/sb-01.mp4
+  fileIn: 1.020
+  fileOut: 9.660
+  codec: "h264 1920x1080 60; aac 44100 2ch"
+  credit: "Jensen Huang · NVIDIA GTC 2026 keynote · 16 Mar 2026"
+  checked: "2026-11-16"
+  transcript:
+    en: "I see through 2027 at least $1 trillion."
+    th: "ผมมองเห็นถึงปี 2027 อย่างน้อย 1 ล้านล้านดอลลาร์"
+    words: media/transcripts/sb-01.json
+  licenceNote: "official company channel (@NVIDIA, live keynote replay); tier 1 per plan; spec §7 also lists short keynote clips as tier 2"
+  notes: "SPOKEN 8.64 s: OVER the 8 s cap, because of a 2.7 s pause after '2027'. No clean cut <= 8 s keeps the thought. The line has no noun: the referent ('very high confidence demand and purchase orders for Blackwell and Rubin', said for $500B through 2026) is at ~00:52:41 (auto-caption time, +-2 s). The lead-in must carry it; the TH sub must not. Audience cheering starts at fileOut."
+
+- id: sb-02
+  kind: soundbite
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Berlin 2026 Keynote With CEO Jensen Huang", url: "https://www.youtube.com/watch?v=v-NGxyPjcrE", published: "2026-10-23" }
+  in: "00:40:54.160"
+  out: "00:40:59.520"
+  file: media/raw/sb-02.mp4
+  fileIn: 0.960
+  fileOut: 6.320
+  codec: "h264 1920x1080 60; aac 44100 2ch"
+  credit: "Jensen Huang · NVIDIA GTC Berlin keynote · 21 Oct 2026"
+  checked: "2026-11-16"
+  transcript:
+    en: "The amount of token consumption has gone through the roof. GPU demand has really gone through the roof."
+    th: "ปริมาณการใช้ token พุ่งทะลุเพดาน ดีมานด์ GPU ก็พุ่งทะลุเพดานจริงๆ"
+    words: media/transcripts/sb-02.json
+  licenceNote: "official company channel (@NVIDIA; VOD re-upload of the 2026-10-21 live stream PvFjbPYEOZI, 119 s longer, so timecodes do not transfer); tier 1 per plan; spec §7 also lists short keynote clips as tier 2; audio track = English original (yt-dlp format 140-1; a Japanese auto-dub track exists, not used)"
+  notes: "Spoken 5.36 s. Jensen is on camera in front of an on-stage chart ('3.9T'). The pre-roll before fileIn holds the tail of the previous clause ('...to think,'): cut at fileIn exactly."
+
+- id: sb-03
+  kind: soundbite
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Berlin 2026 Keynote With CEO Jensen Huang", url: "https://www.youtube.com/watch?v=v-NGxyPjcrE", published: "2026-10-23" }
+  in: "00:20:56.540"
+  out: "00:20:59.580"
+  file: media/raw/sb-03.mp4
+  fileIn: 0.840
+  fileOut: 3.880
+  codec: "h264 1920x1080 60; aac 44100 2ch"
+  credit: "Jensen Huang · NVIDIA GTC Berlin keynote · 21 Oct 2026"
+  checked: "2026-11-16"
+  transcript:
+    en: "So Vera Rubin is in full production. It's nice to kind of see it."
+    th: "Vera Rubin เข้าสู่การผลิตเต็มรูปแบบแล้ว ได้เห็นแบบนี้ก็ดีนะ"
+    words: media/transcripts/sb-03.json
+  licenceNote: "official company channel (@NVIDIA); tier 1 per plan; spec §7 also lists short keynote clips as tier 2; English original audio track"
+  notes: "Spoken 3.04 s. Jensen stands behind Vera Rubin compute trays on stage. Scribe wrote 'Ver Rubin' (raw JSON left as returned). Auto-captions have 'and it's nice'; both Scribe runs have no 'and'. Shorter option: cut after 'production.' at file 2.760 s (1.92 s)."
+
+- id: sb-04
+  kind: soundbite
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Taipei 2026 Keynote | Full Replay", url: "https://www.youtube.com/watch?v=wSp6AiNIrsY", published: "2026-06-01" }
+  in: "00:10:02.200"
+  out: "00:10:10.220"
+  file: media/raw/sb-04.mp4
+  fileIn: 0.800
+  fileOut: 8.820
+  codec: "h264 1920x1080 60; aac 44100 2ch"
+  credit: "Jensen Huang · NVIDIA GTC Taipei keynote · 1 Jun 2026"
+  checked: "2026-11-16"
+  transcript:
+    en: "Because it is now profitable, the AI companies want to build a lot more tokens, generate a lot more tokens, build more AI factories."
+    th: "เพราะตอนนี้ทำกำไรได้แล้ว บริษัท AI ก็อยากสร้าง token เพิ่มอีกเยอะ ผลิต token เพิ่มอีกเยอะ สร้าง AI factory เพิ่มขึ้น"
+    words: media/transcripts/sb-04.json
+  licenceNote: "official company channel (@NVIDIA, live keynote replay); tier 1 per plan; spec §7 also lists short keynote clips as tier 2"
+  notes: "SPOKEN 8.02 s: AT the 8 s cap (silencedetect gives about 8.03 s, and two Scribe runs differ by 20-40 ms). Use only with a waiver. The TH drops the subject, as Thai allows, and adds nothing. 'it' = tokens, from the previous sentence 'Tokens are now profitable units of revenues' at 00:09:57.3-00:10:01.4 (Scribe), outside the cut. The lead-in must name tokens. Jensen is on camera in front of a chart."
+
+- id: sb-05
+  kind: soundbite
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Berlin 2026 Keynote With CEO Jensen Huang", url: "https://www.youtube.com/watch?v=v-NGxyPjcrE", published: "2026-10-23" }
+  in: "00:14:36.940"
+  out: "00:14:42.800"
+  file: media/raw/sb-05.mp4
+  fileIn: 0.840
+  fileOut: 6.700
+  codec: "h264 1920x1080 60; aac 44100 2ch"
+  credit: "Jensen Huang · NVIDIA GTC Berlin keynote · 21 Oct 2026"
+  checked: "2026-11-16"
+  transcript:
+    en: "A 1-gigawatt data center, 1-gigawatt AI factory, costs about $50 billion."
+    th: "data center ขนาด 1 กิกะวัตต์ AI factory ขนาด 1 กิกะวัตต์ ต้นทุนราว 50,000 ล้านดอลลาร์"
+    words: media/transcripts/sb-05.json
+  licenceNote: "official company channel (@NVIDIA); tier 1 per plan; spec §7 also lists short keynote clips as tier 2; English original audio track"
+  notes: "Spoken 5.86 s. WIDE shot: Jensen is small, centred, in front of the 'NVIDIA DSX Full-Stack AI Factory Platform' slide. The face is not readable in 9:16. Next words ('Land, power, shell...') list what the $50B covers."
+
+- id: fx-01
+  kind: footage
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Berlin 2026 Keynote With CEO Jensen Huang", url: "https://www.youtube.com/watch?v=v-NGxyPjcrE", published: "2026-10-23" }
+  in: "00:03:12.000"
+  out: "00:03:33.900"
+  file: media/raw/fx-01.mp4
+  fileIn: 1.000
+  fileOut: 22.900
+  codec: "h264 1920x1080 60; video only"
+  credit: "NVIDIA · GTC Berlin keynote · 21 ต.ค. 2026"
+  checked: "2026-11-16"
+  licenceNote: "official company channel; tier 1 per plan; downloaded video-only, so mute-only"
+  notes: "Keynote venue (Tempodrom, Berlin). File 1.0-19.4 s: crowd, ceiling lights and the stage screen. Hard cut at 19.500 to Jensen walking on stage (19.5-22.9 s; he is centred at 20-21 s). The crowd is dark and unrecognisable."
+
+- id: fx-02
+  kind: footage
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "NVIDIA GTC Berlin 2026 Keynote With CEO Jensen Huang", url: "https://www.youtube.com/watch?v=v-NGxyPjcrE", published: "2026-10-23" }
+  in: "00:21:09.100"
+  out: "00:21:22.900"
+  file: media/raw/fx-02.mp4
+  fileIn: 0.100
+  fileOut: 13.900
+  codec: "h264 1920x1080 60; video only"
+  credit: "NVIDIA · GTC Berlin keynote · 21 ต.ค. 2026"
+  checked: "2026-11-16"
+  licenceNote: "official company channel; tier 1 per plan; downloaded video-only, so mute-only"
+  notes: "Product close-ups: Jensen's hands on a Vera Rubin compute tray, which he pulls out and holds up (8-13.9 s works best in a 9:16 centre crop). Follows sb-03 in the source."
+
+- id: fx-03
+  kind: footage
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "10 Years of NVIDIA DGX: From One System to AI Factories", url: "https://www.youtube.com/watch?v=xAgq8ByWK0M", published: "2026-09-24" }
+  in: "00:02:52.300"
+  out: "00:03:02.900"
+  file: media/raw/fx-03.mp4
+  fileIn: 3.300
+  fileOut: 13.900
+  codec: "h264 1920x1080 30; video only"
+  credit: "NVIDIA · 10 Years of NVIDIA DGX (render)"
+  checked: "2026-11-16"
+  licenceNote: "official company channel; tier 1 per plan; downloaded video-only, so mute-only (the source has a music bed)"
+  notes: "CG RENDER, not a real site; label it as a render if the edit implies a real place. 3.3-8.6 s: DGX rack, then a row of racks. Cut at 8.633. 8.633-13.9 s: aerial over an AI-factory hall of rack rows (best full-bleed 9:16 shot)."
+
+- id: fx-04
+  kind: footage
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "10 Years of NVIDIA DGX: From One System to AI Factories", url: "https://www.youtube.com/watch?v=xAgq8ByWK0M", published: "2026-09-24" }
+  in: "00:01:08.933"
+  out: "00:01:15.500"
+  file: media/raw/fx-04.mp4
+  fileIn: 1.933
+  fileOut: 8.500
+  codec: "h264 1920x1080 30; video only"
+  credit: "NVIDIA · 10 Years of NVIDIA DGX"
+  checked: "2026-11-16"
+  licenceNote: "official company channel; tier 1 per plan; downloaded video-only, so mute-only (the source has a music bed)"
+  notes: "Real data-center footage (NVIDIA DGX racks, NVIDIA logo on racks). The file's 0-1.93 s is a white CG wireframe dissolving into a white hall, ambiguous between render and real, so it is EXCLUDED. Usable cuts at 1.933, 3.367, 4.500, 6.300 and 7.500. In order: aisle doors, DGX close-up, dark aisle (best), rack close-ups. No partner or customer labels in this range. The source labels nearby shots (University of Florida, Berzelius/Linkoping) and those are excluded. The site is not named on screen, so do not caption it as a specific facility."
+
+- id: fx-05
+  kind: footage
+  tier: 1
+  source: { publisher: NVIDIA, channel: "@NVIDIA", title: "10 Years of NVIDIA DGX: From One System to AI Factories", url: "https://www.youtube.com/watch?v=xAgq8ByWK0M", published: "2026-09-24" }
+  in: "00:01:38.400"
+  out: "00:01:43.200"
+  file: media/raw/fx-05.mp4
+  fileIn: 1.400
+  fileOut: 6.200
+  codec: "h264 1920x1080 30; video only"
+  credit: "NVIDIA · 10 Years of NVIDIA DGX"
+  checked: "2026-11-16"
+  licenceNote: "official company channel; tier 1 per plan; downloaded video-only, so mute-only (the source has a music bed)"
+  notes: "Real footage. 1.4-4.3 s: technician pulls a DGX tray from a rack. 4.3-6.2 s: DGX rack aisle. The file has a TOP500 screenshot at 0-1.37 s and black from 6.267 s. Stay inside fileIn/fileOut."
+
+- id: im-01
+  kind: still
+  tier: 1
+  source: { publisher: NVIDIA, channel: "NVIDIA Newsroom (Executive Bios)", title: "Jensen Huang headshot (jensen-1920x1920)", url: "https://nvidianews.nvidia.com/bios/jensen-huang", published: "2026-04" }
+  file: media/raw/im-01.jpg
+  codec: "mjpeg 1920x1920"
+  credit: "Photo: NVIDIA"
+  checked: "2026-11-16"
+  licenceNote: "tier 1 (company newsroom). The page offers 'Download Headshot' for media and states only 'Copyright © 2026 NVIDIA Corporation'. I found no explicit licence text, and the NVIDIA Terms of Service were not read. The published month comes from the asset path (/202604/), not a page date."
+  notes: "Studio portrait, arms crossed, grey background. The square shape suits a 9:16 card."
+
+- id: im-02
+  kind: still
+  tier: 1
+  source: { publisher: "Wikimedia Commons (Anderseidesvik)", channel: "Wikimedia Commons", title: "File:Jensen Huang Stanford 2026-04-30 010 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg", published: "2026-04-30" }
+  file: media/raw/im-02.jpg
+  codec: "mjpeg 1745x2324"
+  credit: "Photo: Anderseidesvik / Wikimedia Commons · CC BY-SA 4.0"
+  checked: "2026-11-16"
+  licenceNote: "CC BY-SA 4.0, own work by Anderseidesvik (Commons API extmetadata, checked 2026-11-16). ShareAlike: whether the video counts as an adaptation that must be shared under SA is a doubt to resolve. Commons flags 'personality' rights. Taken at a Stanford CS 153 fireside chat on 2026-04-30."
+  notes: "Close portrait, 2026, near 3:4 portrait format. It suits a full-height 9:16 shot. The licence is clean, but SA is the catch."
+
+- id: im-03
+  kind: still
+  tier: 1
+  source: { publisher: "Wikimedia Commons (Will Buckner, via Flickr)", channel: "Wikimedia Commons", title: "File:Nvidia sign.jpg", url: "https://commons.wikimedia.org/wiki/File:Nvidia_sign.jpg", published: "2020-10-31" }
+  file: media/raw/im-03.jpg
+  codec: "mjpeg 3711x3020"
+  credit: "Photo: Will Buckner · CC BY 2.0"
+  checked: "2026-11-16"
+  licenceNote: "CC BY 2.0, author Will Buckner, original at https://www.flickr.com/photos/willbuckner/50591924966 (Commons API extmetadata, checked 2026-11-16). No SA or NC. The NVIDIA logo is a trademark, used here only to identify the company."
+  notes: "NVIDIA HQ sign (2800 & 2806 Scott Blvd, Santa Clara). An establishing still with no people."
+
+# ---------------------------------------------------------------------------------------------
+# Rows im-04..im-06 and lg-01..lg-06: added 2026-11-16 by the asset-gathering pass (news photo,
+# NVIDIA newsroom stills, logos). Rows above are untouched.
+# Extra fields on these rows:
+#   caption       = the source's caption text, exactly as printed on the page the file came from
+#   printedCredit = the photographer / agency credit exactly as printed there ("(none printed)" if absent)
+# Tier follows spec §7: company newsroom / own site = 1; news-card mastheads = 2 (like headline
+# screenshots); Reuters / Getty / AP photos = 3 ("ไม่ใช้" unless Shin overrides; see im-04).
+# kind: logo rows are for news cards / identity marks, not for footage().
+
+- id: im-04
+  kind: still
+  tier: 3
+  source: { publisher: CNN, channel: "CNN (article by Stephanie Yang)", title: "What we know about Alice Huang, the alleged spy at the center of the Nvidia scandal", url: "https://www.cnn.com/2026/11/10/china/nvidia-china-spy-scandal-hnk-intl", published: "2026-11-10" }
+  file: media/raw/im-04.jpg
+  codec: "mjpeg 1879x1326"
+  caption: "A screengrab from CTI video footage shows Alice Huang attending a dinner with Nvidia CEO Jensen Huang at a restaurant in Taipei, Taiwan on May 22, 2025."
+  printedCredit: "CTI/Handout/Reuters"
+  credit: "ภาพ: CTI/Reuters ผ่าน CNN"
+  checked: "2026-11-16"
+  licenceNote: "NO LICENCE HELD. News photo used for news reporting: a frame from Taiwanese broadcaster CTI's video, distributed by Reuters as a handout (Reuters ID 2026-11-10T025315Z_781474958_RC2BKOASZBEJ, from the CNN file name), republished by CNN and CBS News. Spec §7 puts Reuters/Getty/AP pictures in tier 3 ('ไม่ใช้'). Shin approved it directly in the session on 2026-11-16 (RULINGS R20): \"ใช้รูป Alice Huang ได้เลย … เราเล่าข่าว ไม่ได้กล่าวหา ใช้รูปที่ publish เห็นกันทั่วไปแล้ว\". That overrides §7 for this row only. Editorial-only by nature. Content ID / rights-manager exposure not checked."
+  notes: "Footage date 22 May 2025 (Taipei restaurant); article date 10 Nov 2026. Jensen seen from behind at left; Alice Huang faces camera at right, behind glass with gold calligraphy across her cheek and shoulder. Soft TV frame, likely upscaled before distribution. 9:16 full-height crop is ~746 px wide: x ~860-1606 holds her face plus Jensen's shoulder. SAME FRAME at CBS News (SSIM 0.97 against CBS's 1240x876 rendition): https://www.cbsnews.com/news/nvidia-alice-huang-jensen-ai-china-singapore-megaspeed/ (2026-11-15), caption 'A screengrab from CTI video footage shows a woman identified by Reuters as Alice Huang attending a dinner with Nvidia CEO Jensen Huang, in black, at a restaurant in Taipei, Taiwan, May 22, 2025.' credit 'CTI via Reuters TV' (Reuters ID ...RC2BKOA12WOP). CBS hedges the identification ('identified by Reuters as'); keep any on-screen label at least as careful. Not used, on purpose: CNBC's Reuters photo (June 2024, native 549x358 only), CNN's two 'From Social Media' images, TRT World's frame credited 'CTI ... obtained via AFPTV on November 9 2026. / AFP' (2800x1867; its caption gives no event date, and it shows bystanders' faces; it looks like the same dinner, but that is my reading of the picture)."
+
+- id: im-05
+  kind: still
+  tier: 1
+  source: { publisher: NVIDIA, channel: "NVIDIA Newsroom (Executive Bios)", title: "Colette Kress headshot (colette-1920x1920)", url: "https://nvidianews.nvidia.com/bios/colette-kress", published: "2026-04" }
+  file: media/raw/im-05.jpg
+  codec: "mjpeg 1920x1920"
+  caption: "(none; bio page heading 'Colette Kress · Interim CEO; EVP and Chief Financial Officer')"
+  printedCredit: "(none printed)"
+  credit: "ภาพ: NVIDIA newsroom"
+  checked: "2026-11-16"
+  licenceNote: "tier 1 (company newsroom). 'Download Headshot' on the bio page (/_gallery/get_file/?file_id=69e6b9443d633260e4c67800). The page states only 'Copyright © 2026 NVIDIA Corporation'; no explicit licence text, same situation as im-01. Published month from the asset path (/202604/)."
+  notes: "Studio headshot, light grey background, square. Title on the bio page (fetched 2026-11-16): 'Interim CEO; EVP and Chief Financial Officer'."
+
+- id: im-06
+  kind: still
+  tier: 1
+  source: { publisher: NVIDIA, channel: "NVIDIA Newsroom (Online Press Kit: GTC Berlin 2026 News)", title: "NVIDIA CEO Jensen Huang Presents Spectrum-X Ethernet", url: "https://nvidianews.nvidia.com/online-press-kit/gtc-berlin-2026-news", published: "2026-10" }
+  file: media/raw/im-06.jpg
+  codec: "mjpeg 7866x5247"
+  caption: "NVIDIA CEO Jensen Huang Presents Spectrum-X Ethernet"
+  printedCredit: "(none printed; no embedded EXIF/IPTC credit)"
+  credit: "ภาพ: NVIDIA · GTC Berlin 2026"
+  checked: "2026-11-16"
+  licenceNote: "tier 1 (company press kit). Downloaded from the kit's Images list (/_gallery/get_file/?file_id=6ad93a233d6332b57a4a8951). No licence text beyond the site copyright line. Published month from the asset path (/202610/); the kit does not give a date or venue per image."
+  notes: "Original bytes kept (27.8 MB). Jensen on stage, medium shot, face clear, presenting a Spectrum-X tray at right. 9:16 full-height crop is ~2951 px wide; centring at x ~0.33 of the width keeps him in. The image title says 'CEO': keep the title out of the on-screen credit (README title check). Other official Jensen photos in the same kit: 'NVIDIA CEO Jensen Huang Delivers GTC Berlin Keynote' (9984x6656, wide, partner-logo wall, file_id 6ad8a26d3d6332aa3f4a8953), 'Unveils DSX POD' (9423x6282, wide, file_id 6ad8a11b3d6332aa3e4a8958), 'Presents RTX Spark Laptops' (2400x1600, file_id 6ad8a1283d6332aa404a8960)."
+
+- id: lg-01
+  kind: logo
+  tier: 1
+  source: { publisher: NVIDIA, channel: "nvidia.com (Logo and Brand Guidelines)", title: "NVIDIA logo horizontal format (nvidia-logo-horz.svg)", url: "https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/", published: "2026-04-13" }
+  file: media/raw/lg-01.svg
+  codec: "svg viewBox 0 0 2560 1440"
+  printedCredit: "(none printed)"
+  credit: "NVIDIA"
+  checked: "2026-11-16"
+  licenceNote: "Trademark of NVIDIA. Official file from NVIDIA's brand-guidelines page (the newsroom has no logo download: /press-kit returned 404, /multimedia has none). The page says: 'These assets may not be used in any manner that isn't expressly authorized in writing by NVIDIA.' Its approved-use list (co-branding, sponsor, logo garden, education/research) does not cover news commentary. Use only to identify the company, unaltered, with clear space, never implying affiliation. Commons alternative: File:Nvidia logo.svg (PD-textlogo + trademark; wordmark only, no eye mark). Published date = asset timestamp in the URL."
+  notes: "Horizontal format. The 2560x1440 viewBox is mostly padding (built-in clear space); trim it when placing. Wordmark paths have no fill (default black), eye mark #76b900: the wordmark disappears on a dark card. The brand page has no download links at all (both SVGs are its own display images); it mentions one-colour versions without offering them, and lists recolouring as misuse. A logo is its own identification: no on-screen credit line needed. URL path: /content/nvidiaGDC/us/en_US/about-nvidia/legal-info/logo-brand-usage/_jcr_content/root/responsivegrid/nv_container_392921705/nv_container_412055486/nv_image.coreimg.svg/1776076920317/nvidia-logo-horz.svg"
+
+- id: lg-02
+  kind: logo
+  tier: 1
+  source: { publisher: NVIDIA, channel: "nvidia.com (Logo and Brand Guidelines)", title: "NVIDIA logo vertical format, the preferred format (nvidia-logo-vert.svg)", url: "https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/", published: "2026-04-13" }
+  file: media/raw/lg-02.svg
+  codec: "svg viewBox 0 0 2560 1440"
+  printedCredit: "(none printed)"
+  credit: "NVIDIA"
+  checked: "2026-11-16"
+  licenceNote: "Same as lg-01 (trademark; brand page reserves use to written authorisation; identification use only)."
+  notes: "Vertical (eye mark above wordmark); NVIDIA calls this the preferred format. Same padding and black-wordmark caveats as lg-01; no on-screen credit line needed. URL path: .../nv_container_392921705/nv_container/nv_image.coreimg.svg/1776076920288/nvidia-logo-vert.svg"
+
+- id: lg-03
+  kind: logo
+  tier: 1
+  source: { publisher: "Megaspeed International Pte. Ltd.", channel: "megaspeed.ai (company site)", title: "MegaSpeed.Ai site logo (static/image/logo.png)", url: "https://megaspeed.ai/", published: "2026-02-03" }
+  file: media/raw/lg-03.png
+  codec: "png 559x292 rgba"
+  printedCredit: "(none printed)"
+  credit: "Megaspeed International"
+  checked: "2026-11-16"
+  licenceNote: "Trademark of Megaspeed International; no licence offered. Use only to identify the company named in the reporting. Published date = the file's HTTP Last-Modified."
+  notes: "File URL https://megaspeed.ai/static/image/logo.png. The site is the company's own: its homepage carries a compliance statement signed 'Tan Yong Pong, James, Chairman & CEO, Megaspeed International Pte. Ltd.'. Identity check: the mark (circled M plus MEGASPEED / INTERNATIONAL) matches the office signage in the Getty photo CBS published ('The logo of data center company Megaspeed International is pictured at its office in the Ocean Financial Centre in Singapore on Nov. 10, 2026. Taryn NG /AFP via Getty Images'). WHITE on transparent: it needs a dark backing. Small: about 1.5x upscale before it softens. A logo is its own identification: no on-screen credit line needed."
+
+- id: lg-04
+  kind: logo
+  tier: 2
+  source: { publisher: "Wikimedia Commons", channel: "Wikimedia Commons", title: "File:NewYorkTimes.svg (masthead of The New York Times)", url: "https://commons.wikimedia.org/wiki/File:NewYorkTimes.svg", published: "2019-03-13" }
+  file: media/raw/lg-04.svg
+  codec: "svg 185x25"
+  printedCredit: "Author: unknown (Commons)"
+  credit: "The New York Times"
+  checked: "2026-11-16"
+  licenceNote: "Copyright: public domain on Commons ({{PD-US-expired|PD-textlogo}}); trademark ({{Trademark}}). Checked in the Commons wikitext on 2026-11-16; file SHA-1 matches Commons. Tier 2 because it is a news-card masthead naming the source we cite, like a headline screenshot. Trademark-only concern: use it only to attribute NYT reporting, without implying endorsement."
+  notes: "Black on transparent: it needs a light card. Vector, so it scales. nytimes.com was not fetched; this masthead has been stable for decades. The masthead is itself the attribution: no extra credit line needed."
+
+- id: lg-05
+  kind: logo
+  tier: 2
+  source: { publisher: "Wikimedia Commons", channel: "Wikimedia Commons", title: "File:CNBC 2025.svg (current CNBC logo, used officially from 13 Dec 2025)", url: "https://commons.wikimedia.org/wiki/File:CNBC_2025.svg", published: "2025-12-13" }
+  file: media/raw/lg-05.svg
+  codec: "svg 632x202"
+  printedCredit: "Author: Versant (Commons)"
+  credit: "CNBC"
+  checked: "2026-11-16"
+  licenceNote: "Copyright: public domain on Commons ({{PD-Textlogo}}); trademark ({{Trademark}}). Checked in the Commons wikitext on 2026-11-16; file SHA-1 matches Commons. Tier 2 news-card masthead. Trademark only: attribution use, no implied endorsement."
+  notes: "Navy wordmark with a blue accent: it needs a light card. Commons says it is the logo since CNBC's separation from NBCUniversal (13 Dec 2025). Not cross-checked against cnbc.com's live header (the site draws its logo from CSS). The older File:CNBC 2023.svg is the peacock-era logo; don't use it. The masthead is itself the attribution: no extra credit line needed."
+
+- id: lg-06
+  kind: logo
+  tier: 2
+  source: { publisher: "Wikimedia Commons", channel: "Wikimedia Commons", title: "File:CBS News logo (2020).svg", url: "https://commons.wikimedia.org/wiki/File:CBS_News_logo_(2020).svg", published: "2021-04-09" }
+  file: media/raw/lg-06.svg
+  codec: "svg viewBox 1000x133.3"
+  printedCredit: "Author: ViacomCBS (Commons)"
+  credit: "CBS News"
+  checked: "2026-11-16"
+  licenceNote: "Copyright: public domain on Commons ({{PD-US-no-notice|1959}} for the eye, {{PD-textlogo}}); trademark ({{Trademarked}}). Checked in the Commons wikitext on 2026-11-16; file SHA-1 matches Commons. Tier 2 news-card masthead. Trademark only: attribution use, no implied endorsement."
+  notes: "Black on transparent: it needs a light card. Still current: it matches the logo in cbsnews.com's own page header (compared 2026-11-16). The masthead is itself the attribution: no extra credit line needed."

@@ -1,0 +1,21 @@
+# s07-close extras (storyboard-v2 row s07-close; owner: the s07-close agent).
+# Cues are inserted before the anchor text (first occurrence in the line); they never change the spoken words.
+# Media: a playing montage of two real NVIDIA clips (register fx-05, fx-04), chained in s07-close.ts:
+#   fx-05 1.4..6.2   (fileIn..fileOut; tray, cut at 4.3, rack aisle; the file is black from 6.267)
+#   fx-04 1.94..8.5  (register fileIn 1.933, "usable cuts at 1.933": aisle doors, DGX close-up, dark aisle, rack
+#                     close-ups, fibre; 1.94 not 1.933 so frame 0 is the first frame after the cut at 58/30 s)
+# 11.37 s of picture, longer than the line, so the cut to the outro card (line end + 0.15) comes while it still plays.
+# s07-close.ts holds the window lengths (FX05_LEN, FX04_LEN): change both together.
+# tail: no end card (Shin, 2026-11-16). After the last line the clip hard-cuts to a clean outro card (the LOGO SLOT in
+# s07-close.ts; for now the open question once more) while the music plays out: make-music.ts lifts the bed
+# (OUTRO_LIFT_DB) over this tail and fades it to silence in the last 1.2 s. The as-of stamp is in s01 only; the
+# disclaimer and the sources pointer live in the description (gen-description.ts -> out/description.txt), not on screen.
+lines: ["tail: 2.6"]
+media:
+  fx-05: "{ file: media/raw/fx-05.mp4, from: 1.4, to: 6.2 }"
+  fx-04: "{ file: media/raw/fx-04.mp4, from: 1.94, to: 8.5 }"
+cues:
+  b18: { "แต่หุ้นชิป": but, "การลงทุน AI": ai, "จะไปต่อ": go }
+# No sting at the end: the music outro replaces it (the end-card sting event is gone).
+beats:
+  b18: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: stamp, at: ai, offset: 0.05 }"]

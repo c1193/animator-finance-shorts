@@ -1,0 +1,62 @@
+# SFX roles for the finance-shorts channel (look B "print": newsprint paper, ink, felt marker, rubber stamps, pasted
+# paper strips; channel/STYLE.md). One entry per sound id in sfx.yaml (sting is the brand sound, not a role here).
+# Each role is a ready `role` argument for tools/sfx-mcp `sfx_rank`: { name, brief, negatives, maxDuration, targetLevelDb }.
+# `when` is for people; the tool ignores it.
+#   maxDuration    longest acceptable AUDIBLE length (s), after trimming
+#   targetLevelDb  the effect's max momentary loudness minus the speech's gated loudness around the cue (dB), i.e.
+#                  sfx_in_context `relativeDb`. Shin (2026-11-16): effects overall are too loud, so all sit under the voice.
+# Negatives: shared by every role. The first two are Shin's by-ear rejections (old card_in = a pitched down-glide
+# "gulp"; chart_draw = a loud rising sine "ปิ้ว"); the last two keep the print look off the old "minimal electronic" kit.
+# Picks and evidence: SFX-PICKS.md (2026-11-16).
+
+shared_negatives: &negatives
+  - a gulp or swallowing sound
+  - a rising sine sweep 'piew'
+  - an electronic UI blip or notification
+  - cartoon
+
+roles:
+  whoosh:
+    name: whoosh
+    when: shot or page changes
+    brief: a soft paper or air swish, like a page being turned or a print slid away; calm editorial
+    negatives: *negatives
+    maxDuration: 0.6
+    targetLevelDb: -9.4   # v4: the level of the whoosh Shin called OK (-8 was 1.4 dB hotter)
+  card_in:
+    name: card_in
+    when: a card or print lands on screen
+    brief: a paper card or photo print placed or slid onto a desk; dry, soft, short
+    negatives: *negatives
+    maxDuration: 0.6
+    targetLevelDb: -10
+  chart_draw:
+    name: chart_draw
+    when: bars draw on a chart
+    brief: a felt-marker or pencil stroke on paper as a bar is drawn; subtle, sits under a voice
+    negatives: *negatives
+    maxDuration: 1.2
+    targetLevelDb: -10
+  number_tick:
+    name: number_tick
+    when: a figure lands
+    brief: a tiny dry paper or pencil tick
+    negatives: *negatives
+    maxDuration: 0.3
+    targetLevelDb: -12
+  chip_in:
+    name: chip_in
+    when: a small source label appears
+    brief: a tiny paper tab or sticker press
+    negatives: *negatives
+    maxDuration: 0.3
+    targetLevelDb: -12
+    # v4 decision: none (picked/silence.wav). Every candidate read as a UI blip in context; re-run the loop only
+    # if a new candidate pool exists (e.g. real paper-tab foley).
+  stamp:
+    name: stamp
+    when: a rubber-stamp graphic lands
+    brief: a soft rubber stamp on paper, muted thud plus paper
+    negatives: *negatives
+    maxDuration: 0.4
+    targetLevelDb: -10

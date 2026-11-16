@@ -1,0 +1,131 @@
+{
+  "source": "freesound",
+  "id": 321137,
+  "name": "Sharpie marker drawing circle 01.wav",
+  "username": "elliott.klein",
+  "url": "https://freesound.org/people/elliott.klein/sounds/321137/",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseLabel": "CC0 1.0",
+  "licenseClass": "cc0",
+  "commercialOk": true,
+  "attribution": "\"Sharpie marker drawing circle 01.wav\" by elliott.klein (https://freesound.org/people/elliott.klein/sounds/321137/), CC0 1.0, via Freesound",
+  "preview": true,
+  "previewUrl": "https://cdn.freesound.org/previews/321/321137_2816253-hq.mp3",
+  "duration": 0.805333,
+  "tags": [
+    "Marker",
+    "Permanent",
+    "circle",
+    "drawing",
+    "pen",
+    "sharpie",
+    "writing"
+  ],
+  "descriptors": {
+    "brightness": 85.542,
+    "hardness": 67.734,
+    "depth": 23.042,
+    "roughness": 79.279,
+    "warmth": 29.347,
+    "sharpness": 82.167,
+    "boominess": 7.108,
+    "loudness": -38.228,
+    "single_event": true,
+    "reverbness": false,
+    "pitch": 3101.677,
+    "pitch_salience": 0.8,
+    "pitch_confidence": 0.322,
+    "pitch_min": 44.013,
+    "pitch_max": 7630.254,
+    "spectral_centroid": 6815.322,
+    "spectral_flatness": 0.133,
+    "log_attack_time": -0.828,
+    "duration_effective": 0.472,
+    "tonality": "C minor",
+    "tonality_confidence": 0.572
+  },
+  "fetchedAt": "2026-11-16T11:50:05.110Z",
+  "file": "freesound-321137-sharpie-marker-drawing-circle-01-wav.trim.wav",
+  "trim": {
+    "from": "freesound-321137-sharpie-marker-drawing-circle-01-wav.mp3",
+    "region": [
+      0,
+      0.81
+    ],
+    "why": "whole circle stroke",
+    "startS": 0,
+    "endS": 0.735,
+    "lengthS": 0.735,
+    "fadeInS": 0.003,
+    "fadeOutS": 0.02,
+    "rule": "start 5 ms before the first block within 30 dB of the region peak; end 10 ms after the last block within 45 dB of it",
+    "format": "48 kHz stereo s16 wav",
+    "tool": "selection/trim.ts (ffmpeg atrim + afade)",
+    "madeAt": "2026-11-16T11:51:41.317Z"
+  },
+  "picked": {
+    "role": "chart_draw",
+    "label": "Freesound 321137 'Sharpie marker drawing circle 01.wav' by elliott.klein (CC0)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/freesound/freesound-321137-sharpie-marker-drawing-circle-01-wav.trim.wav",
+    "headCutS": 0.05,
+    "targetLevelDb": -10,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -33.65,
+    "sourcePeakDb": -25.4,
+    "cueBackgroundLufs": [
+      -13.45,
+      -13.63,
+      -13.94,
+      -12.89,
+      -13.94,
+      -14.75,
+      -14.45
+    ],
+    "cueBackgroundMedian": -13.94,
+    "bakedGainDb": 10.44,
+    "peakCapShortfallDb": 0,
+    "filePeakDb": -14.96,
+    "fileMomentaryMaxLufs": -23.21,
+    "predictedRelativeDb": [
+      {
+        "id": "b07.sfx[1]",
+        "t": 75.458333,
+        "rel": -10.49
+      },
+      {
+        "id": "b08.sfx[1]",
+        "t": 88.936291,
+        "rel": -10.31
+      },
+      {
+        "id": "b09.sfx[2]",
+        "t": 97.317374,
+        "rel": -10
+      },
+      {
+        "id": "b10.sfx[1]",
+        "t": 106.552791,
+        "rel": -11.05
+      },
+      {
+        "id": "b11.sfx[0]",
+        "t": 111.872125,
+        "rel": -10
+      },
+      {
+        "id": "b17.sfx[0]",
+        "t": 158.981457,
+        "rel": -9.19
+      },
+      {
+        "id": "b17.sfx[1]",
+        "t": 163.381457,
+        "rel": -9.49
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -15.69,
+    "engineUse": "{ path: picked/chart_draw.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav"
+}

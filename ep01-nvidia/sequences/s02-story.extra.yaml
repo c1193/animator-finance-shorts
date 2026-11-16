@@ -1,0 +1,24 @@
+# s02-story extras (storyboard-v2 row s02-story; owner: the channel-kit-v2 reference agent).
+# Cues are inserted before the anchor text (first occurrence in the line); they never change the spoken words.
+# Media: stills and one logo drawn through the core media layer (register rows im-04, im-01, im-05, lg-03).
+# The SVG mastheads (lg-01, lg-04, lg-05) are imported as markup by the sequence module.
+# tail 1.0: the −32% lands on "32%", the line's last word (~1.0 s before the line ends); the default 0.45 s tail would
+# leave it ~1.5 s on screen.
+lines: ["tail: 0.8"]
+media:
+  im-04: "{ file: media/raw/im-04.jpg }"
+  im-01: "{ file: media/raw/im-01.jpg }"
+  im-05: "{ file: media/raw/im-05.jpg }"
+  lg-03: "{ file: media/raw/lg-03.png }"
+cues:
+  b03: { "ปลายตุลาคม": oct, "New York Times": nyt, "หน่วยข่าวกรอง": intel, "Alice Huang": alice, "Megaspeed": mega, "ส่งข้อมูล": customer, "ส่งข้อมูลให้จีน": leak, "สนิทสนม": close }
+  b04: { "จีนปฏิเสธ": china, "Megaspeed": megaresp, "ตั้งแต่ปี 2025": left2025 }
+  b05: { "วันที่ 8": d8, "Jensen": jensen, "จดหมาย": letter, "บอร์ดตั้ง": board, "ยังไม่มีเหตุ": noreason, "วันจันทร์": monday, "4.3%": nvda9 }
+  b06: { "สื่อรายงาน": media, "คืนวันที่ 11": d11, "บอร์ดเรียกประชุม": convened, "หลัง New York Times": nyt2, "วันรุ่งขึ้น": d12, "Jensen ลาออก": resign, "โดยไม่บอกเหตุผล": noreason2, "หุ้นวันนั้น": stock12, "4.3%": nvda12 }
+  b07: { "แต่ถ้ามองทั้งภาพ": whole, "ต้นตุลาคม": early, "ก่อนข่าวนี้": before, "ถึงตอนนี้": now, "32%": drawdown }
+beats:
+  b03: ["sfx:", "  - { sound: card_in, at: oct, offset: 0.3 }", "  - { sound: whoosh, at: alice, offset: -0.1 }", "  - { sound: chip_in, at: mega }"]
+  b04: ["sfx:", "  - { sound: stamp, at: china, offset: 0.2 }", "  - { sound: stamp, at: megaresp, offset: 0.2 }"]
+  b05: ["sfx:", "  - { sound: whoosh, at: d8, offset: 0.6 }", "  - { sound: card_in, at: board }", "  - { sound: number_tick, at: nvda9 }"]
+  b06: ["sfx:", "  - { sound: card_in, at: d11 }", "  - { sound: stamp, at: resign }","  - { sound: number_tick, at: nvda12 }"]
+  b07: ["sfx:", "  - { sound: whoosh, at: whole, offset: 0.95 }", "  - { sound: chart_draw, at: early }", "  - { sound: number_tick, at: drawdown }"]

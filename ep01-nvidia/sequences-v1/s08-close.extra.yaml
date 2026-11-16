@@ -1,0 +1,9 @@
+# s08-close extras (owner: T7 agent B). Cues are inserted before the anchor text; they never change the spoken words.
+lines: ["tail: 2.2"]
+# fx-05 window: inside the register's fileIn 1.4 .. fileOut 6.2, the aisle shot only (cut at 4.300).
+media:
+  fx-05: "{ file: media/raw/fx-05.mp4, from: 4.33, to: 6.2 }"
+cues:
+  b18: { "การลงทุน AI": ai, "ดอกเบี้ย": rate, "ซึ่งยังไม่มีใคร": open, "ตอบได้": answer }
+beats:
+  b18: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: chip_in, at: ai }", "  - { sound: chip_in, at: rate }", "  - { sound: stamp, at: open, offset: 0.42 }", "  - { sound: sting, at: answer, offset: 1.65 }"]

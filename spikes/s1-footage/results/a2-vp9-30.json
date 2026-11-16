@@ -1,0 +1,265 @@
+{
+ "variant": {
+  "name": "a2-vp9-30",
+  "route": "a2",
+  "file": "src30.webm",
+  "srcFps": 30,
+  "space": "world"
+ },
+ "media": {},
+ "times": [
+  7.3,
+  1.1,
+  4.6,
+  16.2,
+  14.3,
+  15.5
+ ],
+ "duration": 18.099999999999998,
+ "render": {
+  "seconds": 8.31,
+  "gpuMode": "software",
+  "warnings": [
+   "  Lint: 2 error(s), 0 warning(s) — run `hyperframes lint` for full output.",
+   "  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames",
+   "  ██████████████████████░░░  90%  Assembling final video",
+   "  ██████████████████████░░░  90%  Assembling final video",
+   "  ████████████████████████░  99%  Assembling final video",
+   "   663.4 KB · 18.1s video · rendered in 4.4s",
+   "[INFO] Compiled composition metadata {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"entryFile\":\"index.html\",\"staticDuration\":18.1,\"width\":1920,\"height\":1080,\"videoCount\":0,\"audioCount\":0,\"renderModeHints\":{\"recommendScreenshot\":false,\"reasons\":[]}}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"compile\",\"status\":\"checkpoint\",\"elapsedMs\":27,\"message\":\"composition metadata resolved\",\"width\":1920,\"height\":1080,\"videoCount\":0,\"audioCount\":0,\"imageCount\":0,\"deviceScaleFactor\":1,\"forceScreenshot\":false,\"compositionHash\":\"4157f3fb1bb3f510\"}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"video_extract\",\"status\":\"start\",\"elapsedMs\":36,\"videoCount\":0}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"video_extract\",\"status\":\"end\",\"elapsedMs\":37,\"durationMs\":1,\"videoCount\":0}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"video_extract\",\"status\":\"checkpoint\",\"elapsedMs\":37,\"message\":\"frames resolved\",\"videoCount\":0,\"extractedVideoCount\":0,\"totalFramesExtracted\":0,\"maxFramesPerVideo\":0,\"avgFramesPerExtractedVideo\":null,\"vfrPreflightCount\":null,\"vfrPreflightMs\":null,\"cacheHits\":null,\"cacheMisses\":null,\"transientRetries\":null,\"minVideoFrameCoverageRatio\":null,\"authoredTimedClipCount\":1}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"hdr_detection\",\"status\":\"checkpoint\",\"elapsedMs\":37,\"message\":\"resolved\",\"requestedHdrMode\":\"auto\",\"effectiveHdr\":\"sdr\",\"nativeHdrVideoCount\":0,\"nativeHdrImageCount\":0}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"7808c0af-375a-4158-a678-b8e5b50ee1ab\",\"phase\":\"capture_calibration\",\"status\":\"checkpoint\",\"elapsedMs\":889,\"message\":\"resolved\",\"forceScreenshot\":false,\"multiplier\":1,\"p95Ms\":33,\"medianMs\":18}"
+  ],
+  "decode": {
+   "frames": 543,
+   "clipFrames": 375,
+   "decoded": 369,
+   "blankOrUndecodable": 6,
+   "undecodableReasons": [
+    "no-edge"
+   ],
+   "exact": 0,
+   "off1": 0,
+   "offMoreThan1": 369,
+   "maxAbsErr": 389,
+   "meanErr": -205,
+   "staleRepeats": 368,
+   "backwardSteps": 0,
+   "flashFrames": [
+    {
+     "t": 1,
+     "idx": null
+    },
+    {
+     "t": 1.033333,
+     "idx": null
+    },
+    {
+     "t": 1.066667,
+     "idx": null
+    },
+    {
+     "t": 1.1,
+     "idx": null
+    },
+    {
+     "t": 1.133333,
+     "idx": null
+    },
+    {
+     "t": 1.166667,
+     "idx": null
+    }
+   ],
+   "still": {
+    "frames": 123,
+    "visible": 123,
+    "sharpRatioMin": 0.976,
+    "sharpRatioMean": 0.982
+   }
+  }
+ },
+ "snap": {
+  "seconds": 5.99,
+  "stills": [
+   {
+    "file": "at-7.3s.png",
+    "t": 7.3,
+    "phase": "clip",
+    "idx": 203,
+    "why": "ok",
+    "exp": 204,
+    "err": -1,
+    "flash": false,
+    "luma": 89,
+    "stripW": 1536
+   },
+   {
+    "file": "at-1.1s.png",
+    "t": 1.1,
+    "phase": "clip",
+    "idx": 17,
+    "why": "ok",
+    "exp": 18,
+    "err": -1,
+    "flash": false,
+    "luma": 89,
+    "stripW": 1024
+   },
+   {
+    "file": "at-4.6s.png",
+    "t": 4.6,
+    "phase": "clip",
+    "idx": 122,
+    "why": "ok",
+    "exp": 123,
+    "err": -1,
+    "flash": false,
+    "luma": 89,
+    "stripW": 1328
+   },
+   {
+    "file": "at-16.2s.png",
+    "t": 16.2,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1136,
+    "sharp": 116.4,
+    "sharpRef": 117.3,
+    "sharpRatio": 0.993,
+    "kbZoom": 1.11
+   },
+   {
+    "file": "at-14.3s.png",
+    "t": 14.3,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1040,
+    "sharp": 116.6,
+    "sharpRef": 117.7,
+    "sharpRatio": 0.99,
+    "kbZoom": 1.015
+   },
+   {
+    "file": "at-15.5s.png",
+    "t": 15.5,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1100,
+    "sharp": 116.1,
+    "sharpRef": 117.3,
+    "sharpRatio": 0.989,
+    "kbZoom": 1.075
+   }
+  ]
+ },
+ "check": {
+  "seconds": 0.52,
+  "issues": 0,
+  "stills": [
+   {
+    "file": "at-7.300s.png",
+    "t": 7.3,
+    "phase": "clip",
+    "idx": 0,
+    "why": "ok",
+    "exp": 204,
+    "err": -204,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1536
+   },
+   {
+    "file": "at-1.100s.png",
+    "t": 1.1,
+    "phase": "clip",
+    "idx": 0,
+    "why": "ok",
+    "exp": 18,
+    "err": -18,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1024
+   },
+   {
+    "file": "at-4.600s.png",
+    "t": 4.6,
+    "phase": "clip",
+    "idx": 0,
+    "why": "ok",
+    "exp": 123,
+    "err": -123,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1328
+   },
+   {
+    "file": "at-16.200s.png",
+    "t": 16.2,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1136,
+    "sharp": 116.4,
+    "sharpRef": 117.3,
+    "sharpRatio": 0.993,
+    "kbZoom": 1.11
+   },
+   {
+    "file": "at-14.300s.png",
+    "t": 14.3,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1040,
+    "sharp": 116.6,
+    "sharpRef": 117.7,
+    "sharpRatio": 0.99,
+    "kbZoom": 1.015
+   },
+   {
+    "file": "at-15.500s.png",
+    "t": 15.5,
+    "phase": "still",
+    "idx": 1234,
+    "why": "ok",
+    "exp": 1234,
+    "err": 0,
+    "flash": false,
+    "luma": 90,
+    "stripW": 1100,
+    "sharp": 116.1,
+    "sharpRef": 117.3,
+    "sharpRatio": 0.989,
+    "kbZoom": 1.075
+   }
+  ]
+ }
+}

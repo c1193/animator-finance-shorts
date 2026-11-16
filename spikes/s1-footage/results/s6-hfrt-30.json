@@ -1,0 +1,60 @@
+{
+ "variant": {
+  "name": "s6-hfrt-30",
+  "route": "b",
+  "file": "src30.mp4",
+  "srcFps": 30,
+  "space": "world",
+  "hfAudio": "runtime"
+ },
+ "renderVideoSeconds": 18.15,
+ "final": {
+  "streams": [
+   "codec_name=h264|codec_type=video|start_time=0.000000",
+   "codec_name=aac|codec_type=audio|start_time=0.000000"
+  ],
+  "picture": {
+   "exact": 375,
+   "clipFrames": 375,
+   "offMoreThan1": 0,
+   "blank": 0
+  },
+  "beepCount": 0,
+  "allBursts": 1,
+  "events": [
+   {
+    "event": 45,
+    "expectedMs": 2000,
+    "flashMs": 2000,
+    "beepOnsetsMs": [],
+    "beepLengthsMs": [],
+    "onsetMinusFlashMs": null,
+    "onsetMinusSourceEventMs": null
+   },
+   {
+    "event": 152,
+    "expectedMs": 5566.67,
+    "flashMs": 5566.67,
+    "beepOnsetsMs": [],
+    "beepLengthsMs": [],
+    "onsetMinusFlashMs": null,
+    "onsetMinusSourceEventMs": null
+   },
+   {
+    "event": 301,
+    "expectedMs": 10533.33,
+    "flashMs": 10533.33,
+    "beepOnsetsMs": [],
+    "beepLengthsMs": [],
+    "onsetMinusFlashMs": null,
+    "onsetMinusSourceEventMs": null
+   }
+  ],
+  "pass": false
+ },
+ "hfOwn": {
+  "streams": [
+   "codec_name=h264|codec_type=video|start_time=0.000000"
+  ]
+ }
+}

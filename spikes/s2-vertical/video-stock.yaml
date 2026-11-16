@@ -1,0 +1,37 @@
+# S2 spike (plan 2026-11-16 Task 2): 9:16 safe area + captions, STOCK core tokens (baseline).
+# Throwaway layout test. The numbers are plausible but unverified and this clip is never published.
+# The sequence applies the proposed asymmetric safe area (safe-zones.md) through spike-local overrides:
+# see sequences/s01-vertical.ts. video-stock.yaml is the same clip on the stock core tokens (baseline).
+# Narration is locked: both yamls share it word for word so they share cache/tts (one paid TTS run).
+# Each risky term is placed so a 38-grapheme cue boundary can fall inside it (Review Focus 5).
+meta:
+  title: "S2 Vertical Stock"
+  aspect: "9:16"
+  fps: 30
+  lang: th
+  voice:
+    provider: elevenlabs
+    model: eleven_v4
+    voice: bcdIY58WBBzAMmef52NW   # Zie
+    options: { voice_settings: { stability: 0.0 } }
+sequences:
+  - id: s01-vertical
+    world: sequences/s01-vertical.ts
+    tail: 1.0
+    beats:
+      - id: b01-revenue
+        source: "S2 layout test text, not published (numbers unverified)"
+        params: { layout: stock }
+        narration: |
+          สองไตรมาสล่าสุด {{cue:chip}}Nvidia ทำรายได้ราว {{cue:rev}}108,000 ล้านดอลลาร์
+          รายได้เกือบทั้งหมดนั้นมาจากลูกค้าฝั่ง data center ที่ซื้อชิปไปเทรนและรันโมเดล AI
+      - id: b02-margin
+        source: "S2 layout test text, not published (numbers unverified)"
+        narration: |
+          อัตรากำไรขั้นต้นยังยืนอยู่แถว {{cue:margin}}74% ซึ่งสูงมากสำหรับบริษัทที่ขายฮาร์ดแวร์
+          ทีนี้ สิ่งที่ตลาดรอจริงๆ ในรอบนี้คือ guidance ของไตรมาสหน้า มากกว่าตัวเลขที่ผ่านไปแล้ว
+      - id: b03-demand
+        source: "S2 layout test text, not published (numbers unverified)"
+        narration: |
+          บนเวทีงานเปิดตัวชิปใหม่เมื่อเดือนก่อน Jensen Huang ย้ำว่าความต้องการชิปยังมากกว่าที่ผลิตได้
+          แต่ประเด็นคือลูกค้ารายใหญ่ไม่กี่เจ้าที่ซื้อชิปมากที่สุดก็กำลังทำชิปของตัวเองขึ้นมาใช้แทนบางส่วน และยังไม่มีใครตอบได้ว่าความต้องการระดับนี้จะอยู่ไปอีกนานแค่ไหน

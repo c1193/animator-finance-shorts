@@ -1,0 +1,186 @@
+{
+  "source": "freesound",
+  "id": 397548,
+  "name": "Page Turn 01",
+  "username": "LilMati",
+  "url": "https://freesound.org/people/LilMati/sounds/397548/",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseLabel": "CC0 1.0",
+  "licenseClass": "cc0",
+  "commercialOk": true,
+  "attribution": "\"Page Turn 01\" by LilMati (https://freesound.org/people/LilMati/sounds/397548/), CC0 1.0, via Freesound",
+  "preview": true,
+  "previewUrl": "https://cdn.freesound.org/previews/397/397548_6142149-hq.mp3",
+  "duration": 0.500975,
+  "tags": [
+    "Anime",
+    "Book",
+    "Flip",
+    "Folder",
+    "Game",
+    "Journal",
+    "Magazine",
+    "Newspaper",
+    "Open",
+    "Page",
+    "Paper",
+    "Pewdiepie",
+    "Reading",
+    "Turn",
+    "Turning",
+    "anime",
+    "book",
+    "flip",
+    "folder",
+    "game",
+    "journal",
+    "magazine",
+    "newspaper",
+    "open",
+    "page",
+    "paper",
+    "pewdiepie",
+    "reading",
+    "turn",
+    "turning"
+  ],
+  "descriptors": {
+    "brightness": 72.361,
+    "hardness": 73.912,
+    "depth": 44.726,
+    "roughness": 67.936,
+    "warmth": 30.305,
+    "sharpness": 57.725,
+    "boominess": 22.669,
+    "loudness": -30.515,
+    "single_event": true,
+    "reverbness": false,
+    "pitch": 5786.205,
+    "pitch_salience": 0.63,
+    "pitch_confidence": 0.267,
+    "pitch_min": 43.125,
+    "pitch_max": 22028.488,
+    "spectral_centroid": 6047.611,
+    "spectral_flatness": 0.142,
+    "log_attack_time": -0.796,
+    "duration_effective": 0.356,
+    "tonality": "E minor",
+    "tonality_confidence": 0.493
+  },
+  "fetchedAt": "2026-11-16T11:49:49.560Z",
+  "file": "freesound-397548-page-turn-01.trim.wav",
+  "trim": {
+    "from": "freesound-397548-page-turn-01.mp3",
+    "region": [
+      0,
+      0.51
+    ],
+    "why": "whole page turn",
+    "startS": 0.035,
+    "endS": 0.435,
+    "lengthS": 0.4,
+    "fadeInS": 0.003,
+    "fadeOutS": 0.02,
+    "rule": "start 5 ms before the first block within 30 dB of the region peak; end 10 ms after the last block within 45 dB of it",
+    "format": "48 kHz stereo s16 wav",
+    "tool": "selection/trim.ts (ffmpeg atrim + afade)",
+    "madeAt": "2026-11-16T11:51:42.519Z"
+  },
+  "picked": {
+    "role": "whoosh",
+    "label": "Freesound 397548 'Page Turn 01' by LilMati (CC0)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/freesound/freesound-397548-page-turn-01.trim.wav",
+    "headCutS": 0,
+    "targetLevelDb": -8,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -25.59,
+    "sourcePeakDb": -6.38,
+    "cueBackgroundLufs": [
+      -12.82,
+      -13.85,
+      -13.3,
+      -13.92,
+      -14.8,
+      -14.04,
+      -13.99,
+      -13.64,
+      -15.26,
+      -13.51,
+      -14.54,
+      -14.38
+    ],
+    "cueBackgroundMedian": -13.95,
+    "bakedGainDb": 4.37,
+    "peakCapShortfallDb": 0,
+    "filePeakDb": -2.02,
+    "fileMomentaryMaxLufs": -21.22,
+    "predictedRelativeDb": [
+      {
+        "id": "b01.sfx[1]",
+        "t": 3.3,
+        "rel": -9.13
+      },
+      {
+        "id": "b01.sfx[3]",
+        "t": 7.37,
+        "rel": -8.1
+      },
+      {
+        "id": "b02.sfx[0]",
+        "t": 13.836,
+        "rel": -8.65
+      },
+      {
+        "id": "b03.sfx[1]",
+        "t": 25.3275,
+        "rel": -8.03
+      },
+      {
+        "id": "b05.sfx[0]",
+        "t": 39.550917,
+        "rel": -7.15
+      },
+      {
+        "id": "b07.sfx[0]",
+        "t": 74.091583,
+        "rel": -7.91
+      },
+      {
+        "id": "b08.sfx[0]",
+        "t": 81.708291,
+        "rel": -7.96
+      },
+      {
+        "id": "b09.sfx[0]",
+        "t": 92.337374,
+        "rel": -8.31
+      },
+      {
+        "id": "b13.sfx[0]",
+        "t": 126.175083,
+        "rel": -6.69
+      },
+      {
+        "id": "b15.sfx[0]",
+        "t": 137.070208,
+        "rel": -8.44
+      },
+      {
+        "id": "b15.sfx[2]",
+        "t": 145.560208,
+        "rel": -7.41
+      },
+      {
+        "id": "b18.sfx[0]",
+        "t": 166.062207,
+        "rel": -7.57
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -2.75,
+    "engineUse": "{ path: picked/whoosh.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav",
+  "controllerReLevelDb": -1.4,
+  "controllerNote": "2026-11-16 v4: baked -1.4 dB after selection so it lands at -9.4 vs speech (the level Shin called OK); see RULINGS R25"
+}

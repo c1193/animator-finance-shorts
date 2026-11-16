@@ -1,0 +1,117 @@
+{
+  "source": "freesound",
+  "id": 648387,
+  "name": "SlidePaperOnPaper.mp3",
+  "username": "Korczu",
+  "url": "https://freesound.org/people/Korczu/sounds/648387/",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseLabel": "CC0 1.0",
+  "licenseClass": "cc0",
+  "commercialOk": true,
+  "attribution": "\"SlidePaperOnPaper.mp3\" by Korczu (https://freesound.org/people/Korczu/sounds/648387/), CC0 1.0, via Freesound",
+  "preview": true,
+  "previewUrl": "https://cdn.freesound.org/previews/648/648387_13739319-hq.mp3",
+  "duration": 0.448875,
+  "tags": [
+    "paper",
+    "slide",
+    "sliding"
+  ],
+  "descriptors": {
+    "brightness": 82.881,
+    "hardness": 68.125,
+    "depth": 32.226,
+    "roughness": 81.016,
+    "warmth": 21.075,
+    "sharpness": 75.187,
+    "boominess": 8.62,
+    "single_event": false,
+    "reverbness": false,
+    "tonality": "A# minor",
+    "tonality_confidence": 0.74
+  },
+  "fetchedAt": "2026-11-16T11:49:57.797Z",
+  "file": "freesound-648387-slidepaperonpaper-mp3.trim.wav",
+  "trim": {
+    "from": "freesound-648387-slidepaperonpaper-mp3.mp3",
+    "region": [
+      0,
+      0.45
+    ],
+    "why": "whole slide",
+    "startS": 0,
+    "endS": 0.45,
+    "lengthS": 0.45,
+    "fadeInS": 0.003,
+    "fadeOutS": 0.02,
+    "rule": "start 5 ms before the first block within 30 dB of the region peak; end 10 ms after the last block within 45 dB of it",
+    "format": "48 kHz stereo s16 wav",
+    "tool": "selection/trim.ts (ffmpeg atrim + afade)",
+    "madeAt": "2026-11-16T11:51:41.372Z"
+  },
+  "picked": {
+    "role": "card_in",
+    "label": "Freesound 648387 'SlidePaperOnPaper.mp3' by Korczu (CC0)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/freesound/freesound-648387-slidepaperonpaper-mp3.trim.wav",
+    "headCutS": 0,
+    "targetLevelDb": -10,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -48.66,
+    "sourcePeakDb": -40.97,
+    "cueBackgroundLufs": [
+      -13.53,
+      -13.86,
+      -13.61,
+      -13.27,
+      -13.53,
+      -14.49,
+      -13.77
+    ],
+    "cueBackgroundMedian": -13.61,
+    "bakedGainDb": 25.78,
+    "peakCapShortfallDb": 0,
+    "filePeakDb": -15.19,
+    "fileMomentaryMaxLufs": -22.88,
+    "predictedRelativeDb": [
+      {
+        "id": "b02.sfx[1]",
+        "t": 14.736,
+        "rel": -10.08
+      },
+      {
+        "id": "b03.sfx[0]",
+        "t": 20.0475,
+        "rel": -9.75
+      },
+      {
+        "id": "b05.sfx[1]",
+        "t": 45.190917,
+        "rel": -10
+      },
+      {
+        "id": "b06.sfx[0]",
+        "t": 57.633083,
+        "rel": -10.34
+      },
+      {
+        "id": "b10.sfx[0]",
+        "t": 103.762791,
+        "rel": -10.08
+      },
+      {
+        "id": "b13.sfx[1]",
+        "t": 126.825083,
+        "rel": -9.12
+      },
+      {
+        "id": "b16.sfx[0]",
+        "t": 148.630916,
+        "rel": -9.84
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -15.92,
+    "engineUse": "{ path: picked/card_in.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav"
+}

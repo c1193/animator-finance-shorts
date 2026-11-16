@@ -1,0 +1,73 @@
+{
+ "variant": {
+  "name": "s6-sfx-2397",
+  "route": "b",
+  "file": "src2397.mp4",
+  "srcFps": 23.976023976023978,
+  "space": "world",
+  "sfxBite": true
+ },
+ "bite": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/spikes/s1-footage/src/bite-src2397_mp4.wav",
+ "renderVideoSeconds": 15.71,
+ "final": {
+  "streams": [
+   "codec_name=h264|codec_type=video|start_time=0.000000",
+   "codec_name=aac|codec_type=audio|start_time=0.000000"
+  ],
+  "picture": {
+   "exact": 374,
+   "clipFrames": 375,
+   "offMoreThan1": 0,
+   "blank": 0
+  },
+  "beepCount": 3,
+  "allBursts": 4,
+  "events": [
+   {
+    "event": 45,
+    "expectedMs": 2376.88,
+    "flashMs": 2400,
+    "beepOnsetsMs": [
+     2376.88
+    ],
+    "beepLengthsMs": [
+     43
+    ],
+    "onsetMinusFlashMs": -23.12,
+    "onsetMinusSourceEventMs": 0.01
+   },
+   {
+    "event": 152,
+    "expectedMs": 6839.67,
+    "flashMs": 6866.67,
+    "beepOnsetsMs": [
+     6839.69
+    ],
+    "beepLengthsMs": [
+     43
+    ],
+    "onsetMinusFlashMs": -26.98,
+    "onsetMinusSourceEventMs": 0.02
+   },
+   {
+    "event": 301,
+    "expectedMs": 13054.21,
+    "flashMs": 13066.67,
+    "beepOnsetsMs": [
+     13054.21
+    ],
+    "beepLengthsMs": [
+     42
+    ],
+    "onsetMinusFlashMs": -12.46,
+    "onsetMinusSourceEventMs": 0
+   }
+  ],
+  "pass": true
+ },
+ "hfOwn": {
+  "streams": [
+   "codec_name=h264|codec_type=video|start_time=0.000000"
+  ]
+ }
+}

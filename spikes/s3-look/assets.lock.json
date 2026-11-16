@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "assets": {
+    "fluent:calendar-clock-24-regular": {
+      "id": "fluent:calendar-clock-24-regular",
+      "file": "assets/icons/fluent/calendar-clock-24-regular.svg",
+      "source": "https://api.iconify.design/fluent/calendar-clock-24-regular.svg",
+      "set": "Fluent UI System Icons",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE",
+      "author": "Microsoft Corporation",
+      "authorUrl": "https://github.com/microsoft/fluentui-system-icons",
+      "fetched": "2026-11-16",
+      "sha256": "a84e8c1e9c4dce021e1b39d7d68d21bae2650c767c8b7bd3f8b315caa12a99ce"
+    },
+    "fluent:document-data-24-regular": {
+      "id": "fluent:document-data-24-regular",
+      "file": "assets/icons/fluent/document-data-24-regular.svg",
+      "source": "https://api.iconify.design/fluent/document-data-24-regular.svg",
+      "set": "Fluent UI System Icons",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE",
+      "author": "Microsoft Corporation",
+      "authorUrl": "https://github.com/microsoft/fluentui-system-icons",
+      "fetched": "2026-11-16",
+      "sha256": "3d94734a497bbf444280b96f495f8e2958192e4b9e5c026c5b0d4fdfc11f685c"
+    }
+  },
+  "licenseChecks": {}
+}

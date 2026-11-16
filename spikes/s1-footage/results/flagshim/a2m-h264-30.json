@@ -1,0 +1,81 @@
+{
+ "variant": {
+  "name": "a2m-h264-30",
+  "route": "a2",
+  "file": "src30.mp4",
+  "srcFps": 30,
+  "space": "world",
+  "inlineMarker": true
+ },
+ "media": {},
+ "times": [
+  7.3,
+  1.1,
+  4.6,
+  16.2,
+  14.3,
+  15.5
+ ],
+ "duration": 18.099999999999998,
+ "render": {
+  "seconds": 11.31,
+  "gpuMode": "software",
+  "warnings": [
+   "  Lint: 2 error(s), 0 warning(s) — run `hyperframes lint` for full output.",
+   "  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames",
+   "  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames",
+   "  ████░░░░░░░░░░░░░░░░░░░░░  17%  Extracting video frames",
+   "  █████░░░░░░░░░░░░░░░░░░░░  20%  Extracting video frames",
+   "  ██████████████████████░░░  90%  Assembling final video",
+   "  ██████████████████████░░░  90%  Assembling final video",
+   "  ████████████████████████░  99%  Assembling final video",
+   "   1.0 MB · 18.1s video · rendered in 7.5s",
+   "[INFO] Compiled composition metadata {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"entryFile\":\"index.html\",\"staticDuration\":18.1,\"width\":1920,\"height\":1080,\"videoCount\":0,\"audioCount\":0,\"renderModeHints\":{\"recommendScreenshot\":false,\"reasons\":[]}}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"compile\",\"status\":\"checkpoint\",\"elapsedMs\":24,\"message\":\"composition metadata resolved\",\"width\":1920,\"height\":1080,\"videoCount\":0,\"audioCount\":0,\"imageCount\":0,\"deviceScaleFactor\":1,\"forceScreenshot\":false,\"compositionHash\":\"c92d466297cbc3c3\"}",
+   "[INFO] Launching browser for composition probe... {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"reasons\":[\"runtime-created or source-mutated media\"]}",
+   "[INFO] Discovering media assets from browser DOM... {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\"}",
+   "[INFO] Discovering video visibility windows... {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"videoCount\":1}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"video_extract\",\"status\":\"start\",\"elapsedMs\":790,\"videoCount\":1}",
+   "[INFO] Probing video color spaces... {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"videoCount\":1}",
+   "[INFO] Extracting frames from video 1/1 {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"sourceType\":\"local\"}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"video_extract\",\"status\":\"end\",\"elapsedMs\":1805,\"durationMs\":1015,\"videoCount\":1}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"video_extract\",\"status\":\"checkpoint\",\"elapsedMs\":1806,\"message\":\"frames resolved\",\"videoCount\":1,\"extractedVideoCount\":1,\"totalFramesExtracted\":375,\"maxFramesPerVideo\":375,\"avgFramesPerExtractedVideo\":375,\"vfrPreflightCount\":0,\"vfrPreflightMs\":0,\"cacheHits\":0,\"cacheMisses\":1,\"transientRetries\":0,\"minVideoFrameCoverageRatio\":1,\"authoredTimedClipCount\":1}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"hdr_detection\",\"status\":\"checkpoint\",\"elapsedMs\":1806,\"message\":\"resolved\",\"requestedHdrMode\":\"auto\",\"effectiveHdr\":\"sdr\",\"nativeHdrVideoCount\":0,\"nativeHdrImageCount\":0}",
+   "[INFO] [Render:trace] {\"renderJobId\":\"28e4cdea-89a2-41d1-9620-a8dda07e843c\",\"phase\":\"capture_calibration\",\"status\":\"checkpoint\",\"elapsedMs\":2339,\"message\":\"resolved\",\"forceScreenshot\":false,\"multiplier\":1,\"p95Ms\":46,\"medianMs\":27}"
+  ],
+  "decode": {
+   "frames": 543,
+   "clipFrames": 375,
+   "decoded": 375,
+   "blankOrUndecodable": 0,
+   "undecodableReasons": [],
+   "exact": 375,
+   "off1": 0,
+   "offMoreThan1": 0,
+   "maxAbsErr": 0,
+   "meanErr": 0,
+   "staleRepeats": 0,
+   "backwardSteps": 0,
+   "flashFrames": [
+    {
+     "t": 2,
+     "idx": 45
+    },
+    {
+     "t": 5.566667,
+     "idx": 152
+    },
+    {
+     "t": 10.533333,
+     "idx": 301
+    }
+   ],
+   "still": {
+    "frames": 123,
+    "visible": 123,
+    "sharpRatioMin": 0.976,
+    "sharpRatioMean": 0.982
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# Non-word settings merged into video.yaml by gen-video-yaml.ts (script.md holds the words; per-sequence extras live in
+# sequences/<seq-id>.extra.yaml, one owner each).
+# music: music.wav is channel/sound/bed.mp3 looped to the clip's length with the outro lift after the last line,
+# made from out/timing.json by make-music.ts. Order: build -> make-music.ts -> render (see make-music.ts).
+meta: |
+  timing: { leadIn: 0.35, sentenceGap: 0.2, beatGap: 0.3, sequenceTail: 0.45 }
+  music: { path: music.wav, gainDb: -20 }
+  sfx: { gainDb: -8 }
+  captions: { maxGraphemes: 14, align: frame, fontPx: 68, bottomPx: 480, fit: shrink, breakAt: phrase }
+sequences: {}

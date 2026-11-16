@@ -1,0 +1,92 @@
+{
+  "source": "audition candidate (channel/sound/audition/candidates.json)",
+  "licenseLabel": "ElevenLabs generated: commercial use per the ElevenLabs plan terms",
+  "candidate": {
+    "id": "T2",
+    "role": "number_tick",
+    "kind": "elevenlabs",
+    "label": "soft typewriter key",
+    "recipe": "ElevenLabs eleven_text_to_sound_v2: \"one single soft typewriter key press, one muted dry mechanical click, one hit only, no bell, no music, no voice\" (duration 0.5, influence 0.6)",
+    "file": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/candidates/T2.wav",
+    "rawSource": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/cache/sfx/a0f657d10b7c16b08c300ccdaed360f2dc803b276112fb2238bcecf30b240d88.wav",
+    "cacheKey": "a0f657d10b7c16b08c300ccdaed360f2dc803b276112fb2238bcecf30b240d88",
+    "cutS": [
+      0,
+      0.13
+    ],
+    "peakCapShortfallDb": 4.81,
+    "snippet": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/snippets/T2.flac",
+    "snippetWindowS": [
+      50.32,
+      57.58
+    ],
+    "roleEventsInWindowS": [
+      55.030917
+    ]
+  },
+  "picked": {
+    "role": "number_tick",
+    "label": "T2 soft typewriter key (ElevenLabs)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/candidates/T2.wav",
+    "headCutS": 0,
+    "targetLevelDb": -12,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -25.47,
+    "sourcePeakDb": -1,
+    "cueBackgroundLufs": [
+      -13.25,
+      -14.47,
+      -13.74,
+      -13.47,
+      -13.75,
+      -15.08,
+      -12.82
+    ],
+    "cueBackgroundMedian": -13.74,
+    "bakedGainDb": 0,
+    "peakCapShortfallDb": 0.46,
+    "filePeakDb": -1,
+    "fileMomentaryMaxLufs": -25.47,
+    "predictedRelativeDb": [
+      {
+        "id": "b05.sfx[2]",
+        "t": 55.030917,
+        "rel": -12.95
+      },
+      {
+        "id": "b06.sfx[2]",
+        "t": 71.793083,
+        "rel": -11.73
+      },
+      {
+        "id": "b07.sfx[2]",
+        "t": 79.698333,
+        "rel": -12.46
+      },
+      {
+        "id": "b08.sfx[2]",
+        "t": 89.506291,
+        "rel": -12.73
+      },
+      {
+        "id": "b09.sfx[3]",
+        "t": 101.837374,
+        "rel": -12.45
+      },
+      {
+        "id": "b11.sfx[1]",
+        "t": 114.752125,
+        "rel": -11.12
+      },
+      {
+        "id": "b16.sfx[1]",
+        "t": 151.950916,
+        "rel": -13.38
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -1.73,
+    "engineUse": "{ path: picked/number_tick.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav"
+}

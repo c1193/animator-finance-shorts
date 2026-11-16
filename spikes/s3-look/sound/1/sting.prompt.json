@@ -1,0 +1,10 @@
+{
+  "model": "eleven_text_to_sound_v2",
+  "prompt": "a short sonic logo under one second: one tight low muted synth pulse followed by a single soft low muted piano note, dry, restrained, clean ending, no voice",
+  "duration": 1,
+  "influence": 0.6,
+  "provider": "elevenlabs sound generation",
+  "rawCache": "1/cache/sfx/76b921f2cfef4f0f5d453f0c1e487379f1daecf96683aa89a3e2edadef2f5fb1.wav",
+  "trim": "silenceremove -50dB start, atrim end=1.0, afade out 0.92+0.08",
+  "generatedAt": "2026-11-15T19:59:49.818Z"
+}

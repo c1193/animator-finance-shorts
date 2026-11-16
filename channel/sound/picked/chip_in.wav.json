@@ -1,0 +1,62 @@
+{
+  "source": "audition candidate (channel/sound/audition/candidates.json)",
+  "licenseLabel": "ElevenLabs generated: commercial use per the ElevenLabs plan terms",
+  "candidate": {
+    "id": "C3",
+    "role": "chip_in",
+    "kind": "elevenlabs",
+    "label": "label pressed on card",
+    "recipe": "ElevenLabs eleven_text_to_sound_v2: \"a small paper label slapped flat onto cardboard, one soft muted press, one hit only, close-up, no music, no voice\" (duration 0.5, influence 0.6)",
+    "file": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/candidates/C3.wav",
+    "rawSource": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/cache/sfx/358f2b1db678a80bd869743d0d3fa594de784900579583beafb93d90920ec649.wav",
+    "cacheKey": "358f2b1db678a80bd869743d0d3fa594de784900579583beafb93d90920ec649",
+    "cutS": [
+      0.04,
+      0.155
+    ],
+    "peakCapShortfallDb": 0,
+    "snippet": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/snippets/C3.flac",
+    "snippetWindowS": [
+      24.56,
+      30.46
+    ],
+    "roleEventsInWindowS": [
+      27.1875
+    ]
+  },
+  "picked": {
+    "role": "chip_in",
+    "label": "C3 label pressed (ElevenLabs)",
+    "source": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/channel/sound/audition/candidates/C3.wav",
+    "headCutS": 0,
+    "targetLevelDb": -12,
+    "eventGainDb": -8,
+    "G0": 7.27,
+    "sourceMomentaryMaxLufs": -24.57,
+    "sourcePeakDb": -2.55,
+    "cueBackgroundLufs": [
+      -14.24,
+      -14.37
+    ],
+    "cueBackgroundMedian": -14.3,
+    "bakedGainDb": -1,
+    "peakCapShortfallDb": 0,
+    "filePeakDb": -3.55,
+    "fileMomentaryMaxLufs": -25.58,
+    "predictedRelativeDb": [
+      {
+        "id": "b02.sfx[2]",
+        "t": 16.416,
+        "rel": -12.06
+      },
+      {
+        "id": "b03.sfx[2]",
+        "t": 27.1875,
+        "rel": -11.93
+      }
+    ],
+    "placedPeakInFinalMixDbfs": -4.28,
+    "engineUse": "{ path: picked/chip_in.wav, normalize: false } at sfx bus gainDb -8"
+  },
+  "format": "48 kHz stereo s16 wav"
+}

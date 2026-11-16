@@ -1,0 +1,9 @@
+# s03-weight extras (storyboard-v2 row s03-weight; owner: the Part 2 agent). Cues sit before their anchor text and never
+# change the spoken words. b08 has a lexicon hit ("S&P" -> "เอสแอนด์พี"), so core times these cues by proportion.
+# tail 1.5: the giant 6% lands on "6%", the line's last word; the ranking row and its source follow it, so they need
+# time on screen after the voice ends (the default 0.45 s tail would cut them at ~0.6 s).
+lines: ["tail: 1.0"]
+cues:
+  b08: { "ทีนี้": now, "ลากตลาด": drag, "เหตุผล": reason, "น้ำหนัก": weight, "ในกองทุน": fund, "S&P 500": sp, "หนักราว": heavy, "6%": w6 }
+beats:
+  b08: ["sfx:", "  - { sound: whoosh, at: now, offset: -0.3 }", "  - { sound: chart_draw, at: heavy, offset: -0.05 }", "  - { sound: number_tick, at: w6 }"]

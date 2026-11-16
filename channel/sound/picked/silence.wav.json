@@ -1,0 +1,6 @@
+{
+  "source": "generated",
+  "what": "50 ms of digital silence, 48 kHz stereo",
+  "role": "chip_in",
+  "why": "v4 decision: chip_in = none (every candidate read as a UI blip in context); RULINGS R25"
+}

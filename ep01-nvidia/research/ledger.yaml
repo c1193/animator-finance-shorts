@@ -1,0 +1,1751 @@
+# ep01-nvidia claim ledger (Task 5, agent R1)
+# Every quote was copied from the fetched page text; matching is whitespace-normalised
+# (page line breaks and table cells collapse to single spaces).
+# Exceptions, flagged in the claim's note:
+#   - hfac-letter-huang-2026-11-12 / hfac-letter-teter-2026-11-12 are scanned PDFs with no text layer;
+#     their quotes were transcribed from the rendered page image.
+#   - yahoo-chart-* sources are JSON. Their quotes are raw adjacent tokens from chart.result[0].indicators.quote[0].close.
+#   - ssga-* sources are XLSX. Quotes are the row's cells joined by " | ".
+# Derived numbers (arithmetic on quoted figures) say "DERIVED" in the note, with the formula.
+# One number per row: `value` is always a scalar. Ranges and dates without a single number omit `value`.
+# Nvidia fiscal calendar (from the 10-Q): FY2027 = 53 weeks ending last Sunday of January 2027.
+#   Q2 FY27 = quarter ended 2026-07-26; Q3 FY27 = quarter ended 2026-10-25; Q4 FY27 = 14-week quarter.
+#   Q3 FY26 (year-ago) = quarter ended 2025-10-26.
+asOf: "2026-11-16T03:06:00+07:00"   # US markets closed (Sun 15 Nov ET); last close = Fri 13 Nov 2026. Earnings NOT out yet.
+
+sources:
+  # ---------- NVIDIA primary ----------
+  - id: nvda-q3fy27-call-pr
+    publisher: NVIDIA
+    title: "NVIDIA Sets Conference Call for Third-Quarter Financial Results"
+    url: "https://nvidianews.nvidia.com/news/nvidia-sets-conference-call-for-third-quarter-financial-results-6928873"
+    published: "2026-10-28"
+    accessed: "2026-11-16T02:53:00+07:00"
+    kind: primary
+  - id: nvda-ceo-transition-pr
+    publisher: NVIDIA (Exhibit 99.1 to Form 8-K)
+    title: "NVIDIA Announces CEO Transition"
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:52:00+07:00"
+    kind: primary
+  - id: sec-8k-2026-11-12
+    publisher: NVIDIA / SEC EDGAR
+    title: "Form 8-K, Item 5.02 (date of report November 11, 2026; signed November 12, 2026)"
+    url: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:51:00+07:00"
+    kind: regulator
+  - id: nvda-q2fy27-pr
+    publisher: NVIDIA (Exhibit 99.1 to Form 8-K)
+    title: "NVIDIA Announces Financial Results for Second Quarter Fiscal 2027"
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm"
+    published: "2026-08-26"
+    accessed: "2026-11-16T02:52:00+07:00"
+    kind: primary
+  - id: nvda-q2fy27-cfo
+    publisher: NVIDIA (Exhibit to Form 8-K)
+    title: "CFO Commentary on Second Quarter Fiscal 2027 Results"
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27cfocommentary.htm"
+    published: "2026-08-26"
+    accessed: "2026-11-16T02:52:00+07:00"
+    kind: primary
+  - id: nvda-q2fy27-10q
+    publisher: NVIDIA / SEC EDGAR
+    title: "Form 10-Q for the quarter ended July 26, 2026"
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+    published: "2026-08-26"
+    accessed: "2026-11-16T02:59:00+07:00"
+    kind: regulator
+  - id: nvda-q3fy26-pr
+    publisher: NVIDIA (Exhibit 99.1 to Form 8-K)
+    title: "NVIDIA Announces Financial Results for Third Quarter Fiscal 2026"
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm"
+    published: "2025-11-19"
+    accessed: "2026-11-16T02:59:00+07:00"
+    kind: primary
+  - id: nvda-board-stmt-2026-11-08
+    publisher: NVIDIA
+    title: "Statement From NVIDIA Board of Directors"
+    url: "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors"
+    published: "2026-11-08"
+    accessed: "2026-11-16T02:55:00+07:00"
+    kind: primary
+  - id: nvda-board-indep-2026-11-10
+    publisher: NVIDIA
+    title: "Statement From the Independent Members of the NVIDIA Board"
+    url: "https://nvidianews.nvidia.com/news/statement-from-the-independent-members-of-the-nvidia-board"
+    published: "2026-11-10"
+    accessed: "2026-11-16T03:01:00+07:00"
+    kind: primary
+  - id: nvda-huang-message-2026-11-08
+    publisher: NVIDIA
+    title: "A Message to Our Company (Jensen Huang email to employees)"
+    url: "https://nvidianews.nvidia.com/news/a-message-to-our-company"
+    published: "2026-11-08"
+    accessed: "2026-11-16T03:01:00+07:00"
+    kind: primary
+  # ---------- US Congress / government ----------
+  - id: hfac-pr-2026-11-05
+    publisher: House Committee on Foreign Affairs (Republican majority)
+    title: "Chairmen Mast, Moolenaar, and Crawford Request Jensen Huang Brief Congress on Link to Chinese Intelligence Asset"
+    url: "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-moolenaar-and-crawford-request-jensen-huang-brief-congress-on-link-to-chinese-intelligence-asset"
+    published: "2026-11-05"
+    accessed: "2026-11-16T02:56:00+07:00"
+    kind: gov
+  - id: hfac-letter-2026-11-04
+    publisher: House Committee on Foreign Affairs
+    title: "Letter to Jensen Huang, November 4, 2026 (Mast, Moolenaar, Crawford)"
+    url: "https://foreignaffairs.house.gov/sites/evo-subsites/republicans-foreignaffairs.house.gov/files/evo-media-document/11.4.26nvidialetter.pdf"
+    published: "2026-11-04"
+    accessed: "2026-11-16T02:57:00+07:00"
+    kind: gov
+  - id: hfac-pr-2026-11-12
+    publisher: House Committee on Foreign Affairs (Republican majority)
+    title: "Chairmen Mast, Moolenaar, and Crawford Send Second Request to Jensen Huang and NVIDIA to Brief Congress on the Chinese Intelligence Asset"
+    url: "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-moolenaar-and-crawford-send-second-request-to-jensen-huang-and-nvidia-to-brief-congress-on-the-chinese-intelligence-asset"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:56:00+07:00"
+    kind: gov
+  - id: hfac-letter-huang-2026-11-12
+    publisher: House Committee on Foreign Affairs
+    title: "Letter to former NVIDIA CEO Jensen Huang, November 12, 2026 (scanned PDF, no text layer)"
+    url: "https://foreignaffairs.house.gov/sites/evo-subsites/republicans-foreignaffairs.house.gov/files/evo-media-document/11.12.26-chairmen-letter-to-mr-jensen-huang.pdf"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:58:00+07:00"
+    kind: gov
+  - id: hfac-letter-teter-2026-11-12
+    publisher: House Committee on Foreign Affairs
+    title: "Letter to NVIDIA General Counsel Tim Teter, November 12, 2026 (scanned PDF, no text layer)"
+    url: "https://foreignaffairs.house.gov/sites/evo-subsites/republicans-foreignaffairs.house.gov/files/evo-media-document/11.12.26-chairmen-letter-to-nvidia-gc.pdf"
+    published: "2026-11-12"
+    accessed: "2026-11-16T03:05:00+07:00"
+    kind: gov
+  - id: fed-fomc-calendar
+    publisher: Federal Reserve Board
+    title: "Meeting calendars and information (2026 FOMC meetings), live page"
+    url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    published: null
+    accessed: "2026-11-16T03:03:00+07:00"
+    kind: gov
+  - id: anthropic-s1a2
+    publisher: Anthropic, PBC / SEC EDGAR
+    title: "Form S-1/A (Amendment No. 2)"
+    url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+    published: "2026-11-10"
+    accessed: "2026-11-16T03:02:00+07:00"
+    kind: regulator
+  # ---------- News ----------
+  - id: cbs-ftn-moolenaar-2026-11-15
+    publisher: CBS News
+    title: "Transcript: Rep. John Moolenaar on \"Face the Nation with Margaret Brennan,\" Nov. 15, 2026"
+    url: "https://www.cbsnews.com/news/john-moolenaar-michigan-republican-face-the-nation-transcript-11-15-2026/"
+    published: "2026-11-15"
+    accessed: "2026-11-16T02:59:00+07:00"
+    kind: news
+  - id: cbs-gop-testify-2026-11-12
+    publisher: CBS News
+    title: "GOP lawmakers push Jensen Huang and Howard Lutnick to appear before Congress amid Nvidia controversy"
+    url: "https://www.cbsnews.com/news/jensen-huang-nvidia-congress-testify/"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:55:00+07:00"
+    kind: news
+  - id: cbs-megaspeed-2026-11-15
+    publisher: CBS News
+    title: "Megaspeed says Alice Huang left company in 2025, denies wrongdoing amid Nvidia scandal"
+    url: "https://www.cbsnews.com/news/nvidia-alice-huang-jensen-ai-china-singapore-megaspeed/"
+    published: "2026-11-15"
+    accessed: "2026-11-16T03:00:00+07:00"
+    kind: news
+  - id: cbs-lutnick-2026-11-13
+    publisher: CBS News
+    title: "Lutnick agrees to testify as Bessent blames him for not banning Nvidia chip exports to China-linked firm"
+    url: "https://www.cbsnews.com/news/howard-lutnick-scott-bessent-nvidia-megaspeed-testimony/"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:00:00+07:00"
+    kind: news
+  - id: cnbc-brief-2026-11-05
+    publisher: CNBC
+    title: "Nvidia's Huang is asked to brief Congress on reported Chinese spy relationship"
+    url: "https://www.cnbc.com/2026/11/05/nvidia-jensen-huang-china-spy-congress.html"
+    published: "2026-11-05"
+    accessed: "2026-11-16T02:54:00+07:00"
+    kind: news
+  - id: cnbc-scrutiny-2026-11-08
+    publisher: CNBC
+    title: "Nvidia CEO Jensen Huang faces bipartisan congressional scrutiny over reported China spy link"
+    url: "https://www.cnbc.com/2026/11/08/jensen-huang-nvidia-china-spy-congress.html"
+    published: "2026-11-08"
+    accessed: "2026-11-16T02:54:00+07:00"
+    kind: news
+  - id: cnbc-washington-2026-11-13
+    publisher: CNBC
+    title: "Nvidia is done with Jensen Huang. The fallout in Washington is just beginning"
+    url: "https://www.cnbc.com/2026/11/13/nvidia-jensen-huang-washington-congress.html"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:54:00+07:00"
+    kind: news
+  - id: cnbc-streak-2026-11-13
+    publisher: CNBC (Ari Levy)
+    title: "Nvidia stock suffers longest weekly losing streak since 2012 as market value sinks by $1.7 trillion (updated Nov 13, 5:18 PM EST)"
+    url: "https://www.cnbc.com/2026/11/13/nvidia-stock-jensen-affair-ai.html"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:50:00+07:00"
+    kind: news
+  - id: cnbc-live-2026-11-12
+    publisher: CNBC
+    title: "Nvidia live updates: CEO Jensen Huang resigns, Colette Kress named interim chief"
+    url: "https://www.cnbc.com/2026/11/12/nvidia-jensen-huang-ceo-live-updates.html"
+    published: "2026-11-12"
+    accessed: "2026-11-16T03:01:00+07:00"
+    kind: news
+  - id: cnbc-meltdown-2026-11-05
+    publisher: CNBC
+    title: "AI meltdown: Nvidia and Qualcomm drop more than 9%, pushing Nasdaq to worst day since April 2025"
+    url: "https://www.cnbc.com/2026/11/05/qualcomm-earnings-chip-stocks-election.html"
+    published: "2026-11-05"
+    accessed: "2026-11-16T03:02:00+07:00"
+    kind: news
+  - id: cnbc-capex-2026-10-29
+    publisher: CNBC
+    title: "AI buildout hits snag as Google and Microsoft put off raising capex forecasts"
+    url: "https://www.cnbc.com/2026/10/29/microsoft-google-ai-capex-estimates.html"
+    published: "2026-10-29"
+    accessed: "2026-11-16T03:02:00+07:00"
+    kind: news
+  - id: ap-fbi-2026-11-09
+    publisher: Associated Press (syndicated by Anchorage Daily News)
+    title: "Trump says FBI is looking at Nvidia CEO Jensen Huang's affair with alleged Chinese agent"
+    url: "https://www.adn.com/nation-world/2026/11/09/china-dismisses-as-a-smear-campaign-claims-of-a-spy-plot-involving-nvidia-ceo/"
+    published: "2026-11-09"
+    accessed: "2026-11-16T03:00:00+07:00"
+    kind: news
+  - id: sfstandard-2026-11-08
+    publisher: The San Francisco Standard
+    title: "Nvidia launches probe as Jensen Huang admits affair with suspected Chinese spy"
+    url: "https://sfstandard.com/2026/11/08/nvidia-jensen-huang-affair-board-investigation-chinese-spy/"
+    published: "2026-11-08"
+    accessed: "2026-11-16T03:00:00+07:00"
+    kind: news
+  - id: yahoo-week-2026-11-15
+    publisher: Yahoo Finance
+    title: "Nvidia's first post-Jensen earnings and Anthropic's IPO: What to watch this week"
+    url: "https://finance.yahoo.com/markets/article/nvidias-first-post-jensen-earnings-and-anthropics-ipo-what-to-watch-this-week-110000732.html"
+    published: "2026-11-15"
+    accessed: "2026-11-16T03:01:00+07:00"
+    kind: news
+  - id: yahoo-live-2026-11-13
+    publisher: Yahoo Finance
+    title: "Stock market today: Dow rises, S&P 500 and Nasdaq slip to cap volatile week, Nvidia stock plunge deepens"
+    url: "https://finance.yahoo.com/markets/live/stock-market-today-friday-november-13-dow-sp-500-nasdaq-nvidia-ppi-141451558.html"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:02:00+07:00"
+    kind: news
+  - id: wgbh-2026-11-12
+    publisher: GBH News
+    title: "Nvidia spurs selloff in technology stocks, but experts warn 'don't panic' with your 401K"
+    url: "https://www.wgbh.org/news/local/2026-11-12/nvidia-spurs-selloff-in-technology-stocks-but-experts-warn-dont-panic-with-your-401k"
+    published: "2026-11-12"
+    accessed: "2026-11-16T03:04:00+07:00"
+    kind: news
+  - id: trt-bessent-2026-11-15
+    publisher: TRT World (Reuters wire)
+    title: "Bessent calls for 'dramatic shakeup' at Nvidia, as Huang agrees to testify"
+    url: "https://www.trtworld.com/article/ee551e55aef0"
+    published: "2026-11-15"
+    accessed: "2026-11-16T02:58:00+07:00"
+    kind: news
+  # ---------- Analysis / data ----------
+  - id: zacks-preview-2026-11-12
+    publisher: Zacks (via TradingView News)
+    title: "NVIDIA Gears Up for Q3 Earnings: Should Investors Buy the Stock?"
+    url: "https://www.tradingview.com/news/zacks:58c899221094b:0-nvidia-gears-up-for-q3-earnings-should-investors-buy-the-stock/"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:59:00+07:00"
+    kind: analysis
+  - id: marketpulse-preview-2026-11-11
+    publisher: MarketPulse (OANDA)
+    title: "Nvidia (NVDA) Q3 earnings preview: AI spending risks and governance concerns threaten major uptrend"
+    url: "https://www.marketpulse.com/markets/nvidia-nvda-q3-earnings-preview-ai-spending-risks-and-governance-concerns-threaten-major-uptrend/"
+    published: "2026-11-11"
+    accessed: "2026-11-16T02:59:00+07:00"
+    kind: analysis
+  - id: ssga-spy-holdings-2026-11-12
+    publisher: State Street Global Advisors
+    title: "SPDR S&P 500 ETF Trust (SPY) daily holdings, as of 12-Nov-2026 (xlsx)"
+    url: "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:58:00+07:00"
+    kind: data
+  - id: ssga-xlk-holdings-2026-11-12
+    publisher: State Street Global Advisors
+    title: "Technology Select Sector SPDR ETF (XLK) daily holdings, as of 12-Nov-2026 (xlsx)"
+    url: "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+    published: "2026-11-12"
+    accessed: "2026-11-16T02:58:00+07:00"
+    kind: data
+  - id: yahoo-chart-nvda
+    publisher: Yahoo Finance chart API
+    title: "NVDA daily OHLC through 2026-11-13 close"
+    url: "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1765731600&period2=1794762000&interval=1d"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:57:00+07:00"
+    kind: data
+  - id: yahoo-chart-spx
+    publisher: Yahoo Finance chart API
+    title: "S&P 500 (^GSPC) daily closes through 2026-11-13"
+    url: "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1765731600&period2=1794762000&interval=1d"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:57:00+07:00"
+    kind: data
+  - id: yahoo-chart-ndx
+    publisher: Yahoo Finance chart API
+    title: "Nasdaq-100 (^NDX) daily closes through 2026-11-13"
+    url: "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=1765731600&period2=1794762000&interval=1d"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:57:00+07:00"
+    kind: data
+  - id: yahoo-chart-ixic
+    publisher: Yahoo Finance chart API
+    title: "Nasdaq Composite (^IXIC) daily closes through 2026-11-13"
+    url: "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1765731600&period2=1794762000&interval=1d"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:05:00+07:00"
+    kind: data
+  - id: yahoo-chart-sox
+    publisher: Yahoo Finance chart API
+    title: "PHLX Semiconductor (^SOX) daily closes through 2026-11-13"
+    url: "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=1765731600&period2=1794762000&interval=1d"
+    published: "2026-11-13"
+    accessed: "2026-11-16T02:57:00+07:00"
+    kind: data
+  - id: stockanalysis-nvda-history
+    publisher: StockAnalysis.com
+    title: "NVIDIA (NVDA) Stock Price History (At close: Nov 13, 2026, 4:00 PM EST)"
+    url: "https://stockanalysis.com/stocks/nvda/history/"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:03:00+07:00"
+    kind: data
+
+  # --- added by the controller from the Task 8 fact-check (factcheck.md), 2026-11-16 ---
+  - id: nst-2026-11-10
+    publisher: New Straits Times (wire copy)
+    title: "Wall Street jumps as oil slide cools inflation worries; Nvidia slumps"
+    url: "https://www.nst.com.my/amp/business/corporate/2026/11/1574335/wall-street-jumps-oil-slide-cools-inflation-worries-nvidia"
+    published: "2026-11-10"
+    accessed: "2026-11-16T03:40:00+07:00"
+    kind: news
+  - id: 247wallst-2026-11-10
+    publisher: 24/7 Wall St.
+    title: "The Nasdaq-100 just had its best day since March without Nvidia's help"
+    url: "https://247wallst.com/investing/2026/11/10/the-nasdaq-100-just-had-its-best-day-since-march-without-nvidias-help/"
+    published: "2026-11-10"
+    accessed: "2026-11-16T03:40:00+07:00"
+    kind: news
+  - id: investing-sox-history
+    publisher: Investing.com
+    title: "PHLX Semiconductor historical data"
+    url: "https://ca.investing.com/indices/phlx-semiconductor-historical-data"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:40:00+07:00"
+    kind: data
+  - id: investing-ndx-history
+    publisher: Investing.com
+    title: "Nasdaq 100 historical data"
+    url: "https://www.investing.com/indices/nq-100-historical-data"
+    published: "2026-11-13"
+    accessed: "2026-11-16T03:40:00+07:00"
+    kind: data
+claims:
+  # =====================================================================
+  # A. EVENT TIMING
+  # =====================================================================
+  - id: c-earnings-date
+    text: "NVIDIA will report Q3 FY2027 results on Tuesday, November 17, 2026 at approximately 1:20 p.m. PT, followed by its earnings call at 2 p.m. PT (5 p.m. ET); the schedule was reconfirmed after the CEO change."
+    kind: event
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-ceo-transition-pr, nvda-q3fy27-call-pr]
+    quote: "NVIDIA will report its third-quarter fiscal 2027 financial results on Tuesday, November 17, at approximately 1:20 p.m. PT, as previously scheduled, followed by its earnings call at 2 p.m. PT."
+    status: verified
+    note: "Call-set release (2026-10-28) says: 'NVIDIA will host a conference call on Tuesday, November 17, at 2 p.m. PT (5 p.m. ET)'. CFO commentary is posted immediately after results."
+  - id: c-earnings-thai-time
+    text: "In Thai time (ICT, UTC+7) the results land at about 04:20 on Wednesday, November 18, 2026, and the call starts at 05:00 ICT the same morning."
+    kind: event
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-ceo-transition-pr]
+    quote: "NVIDIA will report its third-quarter fiscal 2027 financial results on Tuesday, November 17, at approximately 1:20 p.m. PT, as previously scheduled, followed by its earnings call at 2 p.m. PT."
+    status: verified
+    note: "DERIVED: on 2026-11-17, Pacific time is PST (UTC-8; US DST ended 2026-11-01), so 13:20 PST = 21:20 UTC = 04:20 ICT Wed 18 Nov, and 14:00 PST = 05:00 ICT. Checked with the tz database. The test script's 'คืนวันอังคารที่ 17' is WRONG for a Thai viewer. Safe phrasing: 'เช้ามืดวันพุธที่ 18 พฤศจิกายน ตามเวลาไทย'."
+  - id: c-q3fy27-period
+    text: "NVIDIA's Q3 FY2027 ended October 25, 2026."
+    kind: event
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q3fy27-call-pr]
+    quote: "NVIDIA will host a conference call on Tuesday, November 17, at 2 p.m. PT (5 p.m. ET) to discuss its financial results for the third quarter of fiscal year 2027, which ended October 25, 2026."
+    status: verified
+    note: "Nvidia's fiscal Q3 covers roughly Aug-Oct 2026 (13 weeks after Q2 ended 2026-07-26). Never call it 'Q3 2026' or 'ไตรมาส 3 ปี 2026' in the script."
+  - id: c-fy27-53wk-q4-14wk
+    text: "Fiscal 2027 is a 53-week year; Q4 FY2027 (the quarter the upcoming guidance covers) will be a 14-week quarter, versus 13 weeks for a normal quarter."
+    value: 14
+    unit: "weeks in Q4 FY2027"
+    kind: statement
+    period: "Q4 FY2027 (14 weeks, ends last Sunday of January 2027)"
+    sources: [nvda-q2fy27-10q]
+    quote: "Fiscal year 2027 is a 53-week year, and fiscal year 2026 was a 52-week year, both ending on the last Sunday in January. The second quarters of fiscal years 2027 and 2026 were both 13-week quarters. The fourth quarter of fiscal year 2027 will be a 14-week quarter."
+    status: verified
+    note: "Matters for reading the Q4 guide: one extra week of revenue flatters the sequential comparison."
+
+  # =====================================================================
+  # B. LAST QUARTER'S OWN GUIDANCE + ACTUALS
+  # =====================================================================
+  - id: c-q3-rev-guide
+    text: "NVIDIA guided Q3 FY2027 revenue to $108.0 billion, plus or minus 2%."
+    value: 108.0
+    unit: "USD bn"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25); guidance issued 2026-08-26"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "Revenue is expected to be $108.0 billion, plus or minus 2%."
+    status: verified
+  - id: c-q3-rev-guide-low
+    text: "The bottom of NVIDIA's Q3 FY2027 revenue guide range (−2%) is about $105.8 billion."
+    value: 105.84
+    unit: "USD bn"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr]
+    quote: "Revenue is expected to be $108.0 billion, plus or minus 2%."
+    status: verified
+    note: "DERIVED: 108.0 x 0.98."
+  - id: c-q3-rev-guide-high
+    text: "The top of NVIDIA's Q3 FY2027 revenue guide range (+2%) is about $110.2 billion."
+    value: 110.16
+    unit: "USD bn"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr]
+    quote: "Revenue is expected to be $108.0 billion, plus or minus 2%."
+    status: verified
+    note: "DERIVED: 108.0 x 1.02."
+  - id: c-guide-implied-yoy
+    text: "NVIDIA's $108.0 billion Q3 FY2027 guide implies about 89% year-over-year revenue growth versus $57.0 billion in Q3 FY2026."
+    value: 89.5
+    unit: "% YoY"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25) vs Q3 FY2026 (quarter ended 2025-10-26)"
+    sources: [nvda-q2fy27-pr, nvda-q3fy26-pr]
+    quote: "Revenue is expected to be $108.0 billion, plus or minus 2%."
+    status: verified
+    note: "DERIVED: 108.0 / 57.0 - 1 = 0.895. Year-ago base: c-q3fy26-rev."
+  - id: c-q3-no-china
+    text: "NVIDIA's Q3 FY2027 outlook assumes no Data Center compute revenue from China."
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "NVIDIA is not assuming any Data Center compute revenue from China in its outlook."
+    status: verified
+  - id: c-q3-gm-guide
+    text: "NVIDIA guided Q3 FY2027 GAAP and non-GAAP gross margins to 74.0%, plus or minus 50 basis points."
+    value: 74.0
+    unit: "%"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "GAAP and non-GAAP gross margins are expected to be 74.0%, plus or minus 50 basis points."
+    status: verified
+    note: "Guide is ~1 point below Q2's actual 75.0% (c-q2-gm). No fetched primary text explains why; do not claim 'because of memory costs' in the script."
+  - id: c-q3-opex-guide-gaap
+    text: "NVIDIA guided Q3 FY2027 GAAP operating expenses to about $9.2 billion."
+    value: 9.2
+    unit: "USD bn"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr]
+    quote: "GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion, respectively."
+    status: verified
+  - id: c-q3-opex-guide-nongaap
+    text: "NVIDIA guided Q3 FY2027 non-GAAP operating expenses to about $9.0 billion."
+    value: 9.0
+    unit: "USD bn"
+    kind: guidance
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [nvda-q2fy27-pr]
+    quote: "GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion, respectively."
+    status: verified
+  - id: c-q2-rev
+    text: "Q2 FY2027 revenue was $96.2 billion."
+    value: 96.2
+    unit: "USD bn"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "NVIDIA (NASDAQ: NVDA) today reported revenue for the second quarter ended July 26, 2026, of $96.2 billion, up 18% from the previous quarter and up 106% from a year ago."
+    status: verified
+  - id: c-q2-rev-yoy
+    text: "Q2 FY2027 revenue grew 106% year over year."
+    value: 106
+    unit: "% YoY"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26) vs Q2 FY2026"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "Revenue for the second quarter was a record $96.2 billion, up 106% from a year ago and up 18% sequentially."
+    status: verified
+  - id: c-q2-rev-qoq
+    text: "Q2 FY2027 revenue grew 18% sequentially."
+    value: 18
+    unit: "% QoQ"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26) vs Q1 FY2027"
+    sources: [nvda-q2fy27-pr]
+    quote: "of $96.2 billion, up 18% from the previous quarter"
+    status: verified
+  - id: c-q2-gm
+    text: "Q2 FY2027 GAAP and non-GAAP gross margins were both 75.0%."
+    value: 75.0
+    unit: "%"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr]
+    quote: "For the quarter, GAAP and non-GAAP gross margins were both 75.0%."
+    status: verified
+  - id: c-q2-dc-rev
+    text: "Q2 FY2027 Data Center revenue was $89.0 billion."
+    value: 89.0
+    unit: "USD bn"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "Data Center revenue for the second quarter was a record $89.0 billion, up 117% from a year ago and up 18% sequentially, driven by the ramp of our Blackwell Ultra infrastructure."
+    status: verified
+    note: "FY27 reporting uses 'Data Center' and 'Edge Computing' platforms. Don't compare with the old FY26 'Data Center $51.2B' figure."
+  - id: c-q2-dc-rev-yoy
+    text: "Q2 FY2027 Data Center revenue grew 117% year over year."
+    value: 117
+    unit: "% YoY"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26) vs Q2 FY2026 (recast)"
+    sources: [nvda-q2fy27-pr, nvda-q2fy27-cfo]
+    quote: "Data Center revenue of $89.0 billion, up 117% from a year ago"
+    status: verified
+    note: "Year-ago comparison is on NVIDIA's recast segment basis."
+  - id: c-q2-dc-share
+    text: "Data Center was about 92.5% of NVIDIA's Q2 FY2027 revenue."
+    value: 92.5
+    unit: "%"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr]
+    quote: "Data Center revenue of $89.0 billion, up 117% from a year ago"
+    status: verified
+    note: "DERIVED: 89.0 / 96.2 = 0.925."
+  - id: c-q2-hyperscale-yoy
+    text: "In Q2 FY2027, Hyperscale revenue more than doubled year over year and rose 13% sequentially."
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Hyperscale revenue more than doubled from a year ago and increased 13% sequentially on the strength of Blackwell Ultra."
+    status: verified
+  - id: c-q2-acie-yoy
+    text: "In Q2 FY2027, AI Clouds, Industrial & Enterprise (ACIE) revenue rose 138% year over year."
+    value: 138
+    unit: "% YoY"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "ACIE revenue increased 138% from a year ago and 25% sequentially"
+    status: verified
+  - id: c-q2-eps-gaap
+    text: "Q2 FY2027 GAAP diluted EPS was $2.46."
+    value: 2.46
+    unit: "USD per share"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr]
+    quote: "GAAP and non-GAAP earnings per diluted share were $2.46 and $2.22, respectively."
+    status: verified
+    note: "GAAP is above non-GAAP because of equity-securities gains (c-q2-equity-gains)."
+  - id: c-q2-eps-nongaap
+    text: "Q2 FY2027 non-GAAP diluted EPS was $2.22 (non-GAAP now includes stock-based compensation)."
+    value: 2.22
+    unit: "USD per share"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-pr]
+    quote: "GAAP and non-GAAP earnings per diluted share were $2.46 and $2.22, respectively."
+    status: verified
+  - id: c-q2-equity-gains
+    text: "Net gains from equity securities were $7.8 billion in Q2 FY2027."
+    value: 7.8
+    unit: "USD bn"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Net gains from equity securities for the second quarter were $7.8 billion."
+    status: verified
+  - id: c-nongaap-sbc
+    text: "Starting in Q1 FY2027, NVIDIA's non-GAAP measures no longer exclude stock-based compensation expense."
+    kind: statement
+    period: "from Q1 FY2027"
+    sources: [nvda-q2fy27-pr]
+    quote: "Beginning in the first quarter of fiscal 2027, NVIDIA’s non-GAAP financial measures no longer exclude stock-based compensation expense."
+    status: verified
+    note: "So third-party EPS consensus may be on a different basis. See c-consensus-eps."
+  - id: c-q2-china-hopper
+    text: "Shipments of Data Center Hopper products to China in Q2 FY2027 were less than 1% of Data Center revenue."
+    value: 1
+    unit: "% of Data Center revenue (upper bound)"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Shipments of Data Center Hopper products to China during the quarter were less than 1% of Data Center revenue."
+    status: verified
+  - id: c-h200-charge
+    text: "NVIDIA took a $0.4 billion H200 charge in the first half of FY2027 because demand diminished and the PRC government restricted sales."
+    value: 0.4
+    unit: "USD bn"
+    kind: actual
+    period: "H1 FY2027 (six months ended 2026-07-26)"
+    sources: [nvda-q2fy27-10q]
+    quote: "During the first half of fiscal year 2027, we incurred a $0.4 billion charge associated with H200 for excess inventory and purchase obligations, as the demand for H200 products diminished."
+    status: verified
+  - id: c-q3fy26-rev
+    text: "Year-ago Q3 FY2026 revenue was $57.0 billion."
+    value: 57.0
+    unit: "USD bn"
+    kind: actual
+    period: "Q3 FY2026 (quarter ended 2025-10-26)"
+    sources: [nvda-q3fy26-pr]
+    quote: "NVIDIA (NASDAQ: NVDA) today reported record revenue for the third quarter ended October 26, 2025, of $57.0 billion"
+    status: verified
+  - id: c-q2-top-customer
+    text: "One direct customer was 16% of NVIDIA's Q2 FY2027 revenue."
+    value: 16
+    unit: "% of revenue"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-10q]
+    quote: "For the second quarter of fiscal year 2027, one direct customer represented 16% of total revenue, which was primarily attributable to the Compute & Networking segment."
+    status: verified
+    note: "Direct customers are often ODMs/OEMs/distributors, not the end hyperscaler. The 10-Q does not name them."
+  - id: c-h1-top-customers
+    text: "In the first half of FY2027, three direct customers were 16%, 15% and 13% of NVIDIA's revenue."
+    kind: actual
+    period: "H1 FY2027 (six months ended 2026-07-26)"
+    sources: [nvda-q2fy27-10q]
+    quote: "For the first half of fiscal year 2027, three direct customers represented 16%, 15%, and 13% of total revenue"
+    status: verified
+    note: "Don't sum them into 'three hyperscalers = 44%'. They are direct customers, which are often intermediaries."
+  - id: c-q2-ai-lab-indirect
+    text: "NVIDIA estimates that one AI research and deployment company contributed a meaningful amount of its revenue by buying cloud services from NVIDIA's customers."
+    kind: statement
+    period: "Q2 FY2027 and H1 FY2027"
+    sources: [nvda-q2fy27-10q]
+    quote: "We estimate that one AI research and deployment company contributed a meaningful amount of our revenue by purchasing cloud services from our customers in the second quarter and first half of fiscal year 2027."
+    status: verified
+    note: "The 10-Q does not name the company. Do not name it in the script."
+  - id: c-q2-ar
+    text: "Accounts receivable were $63.1 billion at the end of Q2 FY2027."
+    value: 63.1
+    unit: "USD bn"
+    kind: actual
+    period: "as of 2026-07-26"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Accounts receivable was $63.1 billion with 60 days sales outstanding (DSO)"
+    status: verified
+  - id: c-q2-dso
+    text: "NVIDIA's DSO rose to 60 days from 45 days sequentially, due to extended payment terms on large multi-quarter agreements."
+    value: 60
+    unit: "days sales outstanding (prior quarter: 45)"
+    kind: actual
+    period: "Q2 FY2027 (as of 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Accounts receivable was $63.1 billion with 60 days sales outstanding (DSO), up from 45 days sequentially, due to extended payment terms on large, multi-quarter agreements with certain investment-grade customers."
+    status: verified
+  - id: c-q2-inventory
+    text: "Inventory rose to $31.6 billion from $25.8 billion sequentially, ahead of the Vera Rubin introduction in Q3."
+    value: 31.6
+    unit: "USD bn (prior quarter: 25.8)"
+    kind: actual
+    period: "Q2 FY2027 (as of 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Inventory was $31.6 billion, up from $25.8 billion sequentially, as we prepare for the introduction of Vera Rubin in the third quarter."
+    status: verified
+  - id: c-supply-commitments
+    text: "NVIDIA's supply commitments rose to $279 billion from $119 billion a quarter earlier, mainly for memory."
+    value: 279
+    unit: "USD bn (prior quarter: 119)"
+    kind: actual
+    period: "Q2 FY2027 (as of 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Our commitments increased from $119 billion last quarter to $279 billion, primarily related to the procurement of memory."
+    status: verified
+  - id: c-ports-pike-guarantee
+    text: "NVIDIA agreed to credit-support guarantees, capped at $105 billion, for the land, power and shell buildout at SB Energy's PORTS-Pike campus in Ohio, which will host NVIDIA infrastructure under 20-year leases to OpenAI."
+    value: 105
+    unit: "USD bn (guarantee cap)"
+    kind: actual
+    period: "entered August 2026 (Q3 FY2027); first phase expected effective in fiscal 2029"
+    sources: [nvda-q2fy27-cfo]
+    quote: "Our guarantee obligations are capped at a total of $105 billion and become effective in phases as certain conditions are met, including data centers becoming ready for service, with the first expected in fiscal 2029."
+    status: verified
+    note: "The same paragraph says 'which will exclusively host NVIDIA infrastructure under 20-year leases to OpenAI, subject to limited exceptions' and 'Our guarantee exposure declines as OpenAI fulfills lease payments.' This is a contingent exposure, not a loss."
+  - id: c-ai-cloud-guarantee
+    text: "NVIDIA guarantees some AI-cloud partners' data center lease obligations if they default, with a maximum gross exposure of $3.5 billion."
+    value: 3.5
+    unit: "USD bn"
+    kind: actual
+    period: "as of 2026-07-26"
+    sources: [nvda-q2fy27-cfo]
+    quote: "We have land, power, and shell guarantees for certain AI cloud partners’ data center lease obligations in the event of their default. The maximum gross exposure under all agreements is $3.5 billion."
+    status: verified
+  - id: c-q2-notes-issued
+    text: "NVIDIA issued $25.0 billion of senior unsecured notes in Q2 FY2027."
+    value: 25.0
+    unit: "USD bn"
+    kind: actual
+    period: "Q2 FY2027 (quarter ended 2026-07-26)"
+    sources: [nvda-q2fy27-cfo]
+    quote: "We issued $25.0 billion of senior unsecured notes in the second quarter to be used for general corporate purposes."
+    status: verified
+  - id: c-vera-rubin-full-production
+    text: "In August 2026, NVIDIA said Vera Rubin was in full production, ramping with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, OCI and Nebius."
+    kind: statement
+    period: "as of 2026-08-26"
+    sources: [nvda-q2fy27-pr]
+    quote: "Announced the NVIDIA Vera Rubin platform is ramping into full production with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius."
+    status: verified
+  - id: c-shares-outstanding
+    text: "NVIDIA had 24.1 billion shares outstanding as of August 21, 2026."
+    value: 24.1
+    unit: "bn shares"
+    kind: actual
+    period: "as of 2026-08-21"
+    sources: [nvda-q2fy27-10q]
+    quote: "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion."
+    status: verified
+    note: "Used only for DERIVED market-cap checks. Buybacks since then make the derived caps approximate (±1%)."
+
+  # =====================================================================
+  # C. CONSENSUS / WHAT THE MARKET WAITS FOR
+  # =====================================================================
+  - id: c-consensus-rev-lseg
+    text: "Analysts expect Q3 FY2027 revenue of $108.9 billion (LSEG consensus, via CNBC, Nov 13)."
+    value: 108.9
+    unit: "USD bn"
+    kind: consensus
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [cnbc-streak-2026-11-13, zacks-preview-2026-11-12, marketpulse-preview-2026-11-11]
+    quote: "Analysts are projecting 91% year-over-year revenue growth to $108.9 billion, according to LSEG."
+    status: verified
+    note: "Cross-checked: Zacks $108.99B (c-consensus-rev-zacks) and MarketPulse 'US$108.84 billion' (2026-11-11) agree within $0.15B."
+  - id: c-consensus-rev-yoy
+    text: "The LSEG consensus implies 91% year-over-year revenue growth for Q3 FY2027."
+    value: 91
+    unit: "% YoY"
+    kind: consensus
+    period: "Q3 FY2027 (quarter ended 2026-10-25) vs Q3 FY2026"
+    sources: [cnbc-streak-2026-11-13, nvda-q3fy26-pr]
+    quote: "Analysts are projecting 91% year-over-year revenue growth to $108.9 billion, according to LSEG."
+    status: verified
+    note: "DERIVED check: 108.9 / 57.0 - 1 = 0.911."
+  - id: c-consensus-rev-zacks
+    text: "The Zacks consensus for Q3 FY2027 revenue is $108.99 billion."
+    value: 108.99
+    unit: "USD bn"
+    kind: consensus
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [zacks-preview-2026-11-12]
+    quote: "The Zacks Consensus Estimate is pegged at $108.99 billion, which indicates a whopping 91.2% increase from the year-ago reported figure."
+    status: verified
+    note: "Agrees with LSEG via CNBC ($108.9B) and MarketPulse ($108.84B)."
+  - id: c-consensus-vs-guide-mid
+    text: "Revenue consensus ($108.9 billion) sits about 0.8% above NVIDIA's $108.0 billion guide midpoint, and inside the top of its range ($110.16 billion)."
+    value: 0.8
+    unit: "% above guide midpoint"
+    kind: consensus
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [cnbc-streak-2026-11-13, nvda-q2fy27-pr]
+    quote: "Analysts are projecting 91% year-over-year revenue growth to $108.9 billion, according to LSEG."
+    status: verified
+    note: "DERIVED: 108.9 / 108.0 - 1 = 0.0083."
+  - id: c-consensus-eps
+    text: "Zacks's EPS consensus for Q3 FY2027 is $2.49. The GAAP versus non-GAAP basis is not stated."
+    value: 2.49
+    unit: "USD per share"
+    kind: consensus
+    period: "Q3 FY2027 (quarter ended 2026-10-25)"
+    sources: [zacks-preview-2026-11-12, marketpulse-preview-2026-11-11]
+    quote: "The Zacks Consensus Estimate for quarterly earnings has been revised upward by a penny over the past 60 days to $2.49."
+    status: single-source
+    note: "MarketPulse cites 'US$2.47'. Zacks's year-ago base of $1.30 does not reveal the basis, because Q3 FY26 GAAP and non-GAAP EPS were both $1.30. Since Q1 FY27, NVIDIA's non-GAAP includes SBC (c-nongaap-sbc), so whether these consensus figures are comparable is unclear. Keep EPS consensus out of the script."
+  - id: c-implied-move
+    text: "Options-implied earnings move for NVDA."
+    kind: market-data
+    sources: []
+    quote: ""
+    status: UNV
+    note: "No named, credible source could be fetched. Benzinga (~9.6%) blocked the fetch; the other figures (9.3%, ±10.8%, ±10.6%, ±4.5%) came only from low-credibility sites via search snippets. DROP from the script."
+  - id: c-analyst-oppenheimer
+    text: "Oppenheimer analysts expect solid results but wrote that 'we expect fundamentals to take a backseat near term'. They also warned Huang's departure could mean a 'lingering share overhang'."
+    kind: statement
+    sources: [cnbc-streak-2026-11-13]
+    quote: "\"The departure of Mr. Huang could, in our view, translate to a lingering share overhang,\" they wrote."
+    status: single-source
+  - id: c-analyst-dadavidson
+    text: "D.A. Davidson's Gil Luria cut his price target to $200 from $300 and kept a buy rating."
+    value: 200
+    unit: "USD price target (prior: 300)"
+    kind: statement
+    sources: [cnbc-streak-2026-11-13]
+    quote: "Luria lowered his price target to $200 from $300, but maintained his buy rating."
+    status: single-source
+  - id: c-analyst-hsbc
+    text: "HSBC downgraded NVIDIA to Hold and cut its price target to $170 from $365 (Nov 13)."
+    value: 170
+    unit: "USD price target (prior: 365)"
+    kind: statement
+    sources: [yahoo-live-2026-11-13]
+    quote: "Nvidia (NVDA) shares were downgraded to Hold at HSBC on Friday amid the fallout from Jensen Huang's exit as CEO. The firm also cut its price target to $170 from $365."
+    status: single-source
+    note: "HSBC also wrote: 'one possible outcome could be enhanced export restrictions'."
+  - id: c-analyst-baird-headwinds
+    text: "Baird's Tristan Gerra listed headwinds: further senior departures, H200 write-down charges, possible channel revenue adjustments, litigation or fines, uncertainty until a new CEO is named, possible share loss in 2029 from customer contingency plans, and the next CEO's view on customer financings."
+    kind: statement
+    sources: [yahoo-week-2026-11-15]
+    quote: "\"Headwinds include potential incremental senior management departures, H200 write-down charges, potential risk channel revenue adjustments, potential litigation [and] fines, uncertainties until [a] new CEO is announced"
+    status: single-source
+  - id: c-sales-locked-in
+    text: "Yahoo Finance's tech editor wrote that the upheaval won't hit earnings this quarter or next, because NVIDIA's sales are locked in well in advance."
+    kind: statement
+    sources: [yahoo-week-2026-11-15]
+    quote: "this past week's upheaval won't impact earnings this quarter or next. Nvidia has sales locked in well in advance, meaning its bottom line won't take a hit for some time, if at all."
+    status: single-source
+    note: "Journalist analysis, not company guidance. Attribute it if used."
+
+  # =====================================================================
+  # D. WHY ONE STOCK DRAGS US TECH (weights + index moves)
+  # =====================================================================
+  - id: c-spy-weight
+    text: "As of November 12, 2026, NVIDIA was 6.14% of the SPDR S&P 500 ETF (SPY), the fund's second-largest holding."
+    value: 6.14
+    unit: "% of SPY (S&P 500 proxy)"
+    kind: market-data
+    period: "as of 2026-11-12"
+    sources: [ssga-spy-holdings-2026-11-12]
+    quote: "NVIDIA CORP | NVDA | 67066G104 | 2379504 | 6.137977"
+    status: single-source
+    note: "This is the ETF's holding weight, a proxy for the S&P 500 index weight; it is not the index provider's own figure. Cells joined by ' | ' from the xlsx."
+  - id: c-spy-weight-apple
+    text: "As of November 12, 2026, Apple was SPY's largest holding at 7.90%, ahead of NVIDIA."
+    value: 7.90
+    unit: "% of SPY"
+    kind: market-data
+    period: "as of 2026-11-12"
+    sources: [ssga-spy-holdings-2026-11-12]
+    quote: "APPLE INC | AAPL | 037833100 | 2046251 | 7.904389"
+    status: single-source
+  - id: c-xlk-weight
+    text: "As of November 12, 2026, NVIDIA was 12.62% of the Technology Select Sector SPDR ETF (XLK)."
+    value: 12.62
+    unit: "% of XLK"
+    kind: market-data
+    period: "as of 2026-11-12"
+    sources: [ssga-xlk-holdings-2026-11-12]
+    quote: "NVIDIA CORP | NVDA | 67066G104 | 2379504 | 12.620105"
+    status: single-source
+    note: "XLK is a capped sector fund, so its weights differ from uncapped index weights."
+  - id: c-voo-weight-sep30
+    text: "The Vanguard S&P 500 ETF (VOO) held about 8.4% in NVIDIA as of September 30, 2026."
+    value: 8.4
+    unit: "% of VOO"
+    kind: market-data
+    period: "as of 2026-09-30"
+    sources: [cnbc-live-2026-11-12]
+    quote: "the Vanguard S&P 500 ETF (VOO), a roughly $1.7 trillion fund, had a stake of about 8.4% in Nvidia as of Sept. 30, according to most recent Vanguard data."
+    status: single-source
+    note: "Read with c-spy-weight, this suggests NVIDIA's S&P 500 weight shrank from ~8.4% to ~6.1% in about six weeks. That is indicative only: different funds tracking the same index."
+  - id: c-weight-math
+    text: "Experiential Wealth's arithmetic: at an ~8.4% weight, a 5% fall in NVIDIA alone cuts an S&P 500 fund by 0.42%, all else equal."
+    value: 0.42
+    unit: "% fund impact per 5% NVDA drop"
+    kind: statement
+    sources: [cnbc-live-2026-11-12]
+    quote: "With such a weighting, a 5% decline in Nvidia's stock would lead the fund to lose just 0.42% of its value, all else equal, according to an analysis by Experiential Wealth."
+    status: single-source
+  - id: c-ndx-weight
+    text: "NVIDIA's current weight in the Nasdaq-100."
+    kind: market-data
+    sources: []
+    quote: ""
+    status: UNV
+    note: "Not available from a primary or credible fetchable source. The Invesco QQQ holdings endpoints refused automated access, and Nasdaq.com returned 403. Search snippets disagree (6.53%, 8.18%, 9.91%) with unclear dates. DROP; use c-spy-weight / c-xlk-weight instead."
+  - id: c-below-apple
+    text: "The six-week slide pushed NVIDIA's market value below Apple's."
+    kind: market-data
+    period: "as of 2026-11-13 close"
+    sources: [cnbc-streak-2026-11-13, ssga-spy-holdings-2026-11-12]
+    quote: "That's a drop of roughly $1.7 trillion in market cap and it pushed the company below Apple."
+    status: verified
+    note: "SPY weights on Nov 12 corroborate this (c-spy-weight-apple > c-spy-weight)."
+  # --- Nov 5 (sector-wide day) ---
+  - id: c-nov5-nvda
+    text: "On November 5, 2026, NVIDIA fell 9.26% to close at $181.60."
+    value: -9.26
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-05 close"
+    sources: [stockanalysis-nvda-history, yahoo-chart-nvda, cnbc-meltdown-2026-11-05]
+    quote: "Nov 5, 2026 196.07 196.25 181.46 181.60 181.60 -9.26%"
+    status: verified
+  - id: c-nov5-nvda-mcap-loss
+    text: "NVIDIA lost almost $450 billion of market value on November 5, 2026."
+    value: 450
+    unit: "USD bn (approx.)"
+    kind: market-data
+    period: "2026-11-05"
+    sources: [cnbc-meltdown-2026-11-05, stockanalysis-nvda-history]
+    quote: "Qualcomm and Nvidia both dropped more than 9%, with the latter losing almost $450 billion in market cap."
+    status: verified
+    note: "DERIVED check: (200.13 - 181.60) x 24.1bn ≈ $447bn."
+  - id: c-nov5-nasdaq
+    text: "On November 5, 2026, the Nasdaq Composite fell 5.5%, its worst day since April 2025."
+    value: -5.5
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-05 close"
+    sources: [cnbc-meltdown-2026-11-05, yahoo-chart-ixic]
+    quote: "The Nasdaq plunged 5.5% on Thursday, its worst day since April 2025."
+    status: verified
+    note: "Yahoo ^IXIC: 25736.51 -> 24315.0 = -5.52% (DERIVED)."
+  - id: c-nov5-ndx
+    text: "On November 5, 2026, the Nasdaq-100 fell about 6.4%."
+    value: -6.36
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-05 close"
+    sources: [yahoo-chart-ndx]
+    quote: "28437.169921875,26629.810546875"
+    status: single-source
+    note: "DERIVED from Yahoo ^NDX closes for Nov 4 and Nov 5 (raw tokens quoted)."
+  - id: c-nov5-spx
+    text: "On November 5, 2026, the S&P 500 fell about 4.4%."
+    value: -4.36
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-05 close"
+    sources: [yahoo-chart-spx]
+    quote: "7688.6201171875,7353.72998046875"
+    status: single-source
+    note: "DERIVED from Yahoo ^GSPC closes for Nov 4 and Nov 5."
+  - id: c-nov5-sox
+    text: "On November 5, 2026, the PHLX Semiconductor index (SOX) fell about 12.2%."
+    value: -12.25
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-05 close"
+    sources: [yahoo-chart-sox]
+    quote: "10268.650390625,9011.1396484375"
+    status: single-source
+    note: "DERIVED from Yahoo ^SOX closes for Nov 4 and Nov 5. CNBC (same day) says AMD, Micron and Applied Materials had 'double-digit percentage drops'."
+  # --- Week of Nov 9-13: split into Monday rebound and resignation window ---
+  - id: c-week-nvda
+    text: "In the week ending November 13, 2026, NVIDIA fell about 13%, its sixth straight weekly decline."
+    value: -12.75
+    unit: "% (week)"
+    kind: market-data
+    period: "week 2026-11-09..13 (close Nov 6 $186.64 -> close Nov 13 $162.85)"
+    sources: [cnbc-streak-2026-11-13, yahoo-live-2026-11-13, stockanalysis-nvda-history]
+    quote: "Nvidia shares plunged 13% this week, and just wrapped their sixth straight weekly decline."
+    status: verified
+    note: "DERIVED: 162.85/186.64 - 1 = -12.75%. Yahoo rounds to 'roughly 12%' and CNBC to 13%; same move, different rounding."
+  - id: c-week-spx
+    text: "In the week ending November 13, 2026, the S&P 500 rose about 2.5%."
+    value: 2.5
+    unit: "% (week)"
+    kind: market-data
+    period: "week 2026-11-09..13"
+    sources: [yahoo-live-2026-11-13, yahoo-chart-spx]
+    quote: "The S&P 500 (^GSPC) declined 0.4% but also rose roughly 2.5% for the past five sessions."
+    status: verified
+    note: "Yahoo closes 7376.86 -> 7561.67 = +2.51% (DERIVED). Almost all of the gain came on Monday, Nov 9 (c-nov9-spx)."
+  - id: c-week-ixic
+    text: "In the week ending November 13, 2026, the Nasdaq Composite rose more than 2%."
+    value: 2.27
+    unit: "% (week)"
+    kind: market-data
+    period: "week 2026-11-09..13"
+    sources: [yahoo-live-2026-11-13, yahoo-chart-ixic]
+    quote: "The tech-heavy Nasdaq Composite (^IXIC) fell 0.9% but gained more than 2% over the past week."
+    status: verified
+    note: "Yahoo closes 24579.43 -> 25136.27 = +2.27% (DERIVED)."
+  - id: c-week-sox
+    text: "In the week ending November 13, 2026, the SOX rose about 8%."
+    value: 8.05
+    unit: "% (week)"
+    kind: market-data
+    period: "week 2026-11-09..13"
+    sources: [yahoo-chart-sox]
+    quote: "9390.25,10033.9296875,9998.330078125,10564.1103515625,10506.669921875,10146.3203125"
+    status: single-source
+    note: "DERIVED from Yahoo ^SOX closes Nov 6..Nov 13 (raw tokens quoted): 9390.25 -> 10146.32."
+  - id: c-nov9-nvda
+    text: "On Monday, November 9, 2026, NVIDIA fell about 4.3%, the day after Huang's memo and the board's investigation announcement."
+    value: -4.27
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-09 close"
+    sources: [yahoo-chart-nvda, ap-fbi-2026-11-09]
+    quote: "186.63999938964844,178.6699981689453"
+    status: verified
+    note: "DERIVED from Yahoo (Nov 6 -> Nov 9). AP that day: 'Nvidia shares dropped more than 4% in trading Monday.'"
+  - id: c-nov9-spx
+    text: "On Monday, November 9, 2026, the S&P 500 rose about 2.3%."
+    value: 2.35
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-09 close"
+    sources: [yahoo-chart-spx]
+    quote: "7376.85986328125,7549.93994140625"
+    status: single-source
+    note: "DERIVED from Yahoo closes (Nov 6 -> Nov 9). No fetched source explains the rally; don't explain it in the script."
+  - id: c-nov9-ndx
+    text: "On Monday, November 9, 2026, the Nasdaq-100 rose about 3.4%."
+    value: 3.40
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-09 close"
+    sources: [yahoo-chart-ndx]
+    quote: "26989.990234375,27907.630859375"
+    status: single-source
+    note: "DERIVED from Yahoo closes (Nov 6 -> Nov 9)."
+  - id: c-nov9-sox
+    text: "On Monday, November 9, 2026, the SOX rose about 6.9%."
+    value: 6.85
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-09 close"
+    sources: [yahoo-chart-sox]
+    quote: "9390.25,10033.9296875"
+    status: single-source
+    note: "DERIVED from Yahoo closes (Nov 6 -> Nov 9)."
+  - id: c-resign-window-nvda
+    text: "From the November 11 close to the November 13 close (resignation announced Nov 12), NVIDIA fell about 6.3%."
+    value: -6.26
+    unit: "% (2 sessions)"
+    kind: market-data
+    period: "2026-11-11 close -> 2026-11-13 close"
+    sources: [stockanalysis-nvda-history, yahoo-chart-nvda]
+    quote: "173.72999572753906,166.19000244140625,162.85000610351562"
+    status: verified
+    note: "DERIVED: 162.85/173.73 - 1. Both data sources agree on the closes."
+  - id: c-resign-window-spx
+    text: "From the November 11 close to the November 13 close, the S&P 500 fell about 0.8%."
+    value: -0.76
+    unit: "% (2 sessions)"
+    kind: market-data
+    period: "2026-11-11 close -> 2026-11-13 close"
+    sources: [yahoo-chart-spx]
+    quote: "7619.3798828125,7592.39990234375,7561.669921875"
+    status: single-source
+    note: "DERIVED from Yahoo closes."
+  - id: c-resign-window-ndx
+    text: "From the November 11 close to the November 13 close, the Nasdaq-100 fell about 1.5%."
+    value: -1.52
+    unit: "% (2 sessions)"
+    kind: market-data
+    period: "2026-11-11 close -> 2026-11-13 close"
+    sources: [yahoo-chart-ndx]
+    quote: "28374.25,28289.189453125,27943.740234375"
+    status: single-source
+    note: "DERIVED from Yahoo closes."
+  - id: c-resign-window-sox
+    text: "From the November 11 close to the November 13 close, the SOX fell about 4.0%."
+    value: -3.95
+    unit: "% (2 sessions)"
+    kind: market-data
+    period: "2026-11-11 close -> 2026-11-13 close"
+    sources: [yahoo-chart-sox, yahoo-live-2026-11-13]
+    quote: "10564.1103515625,10506.669921875,10146.3203125"
+    status: single-source
+    note: "DERIVED from Yahoo closes. Yahoo live (Nov 13) describes 'a chip-sector sell-off'; GBH (Nov 12) says NVIDIA 'dragged down other technology stocks'."
+  - id: c-nov12-nvda
+    text: "On November 12, 2026, the day Huang's resignation was announced, NVIDIA closed down 4.3% at $166.19."
+    value: -4.34
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-12 close"
+    sources: [stockanalysis-nvda-history, wgbh-2026-11-12, cnbc-live-2026-11-12]
+    quote: "Nov 12, 2026 151.01 167.14 148.80 166.19 166.19 -4.34%"
+    status: verified
+    note: "CNBC live: 'Shares of Nvidia declined 4.3% Thursday'. GBH: 'end the day down 4.4%'. The intraday open/low figures conflict with GBH's 'began the day down 10%' (StockAnalysis open 151.01 = -13% vs prior close), so leave intraday out."
+  - id: c-nov12-ndx
+    text: "The Nasdaq-100's move on November 12, 2026."
+    kind: market-data
+    period: "2026-11-12"
+    sources: [wgbh-2026-11-12, yahoo-chart-ndx]
+    quote: "It also dragged down other technology stocks, causing the Nasdaq 100 technology index to fall 1.1%."
+    status: conflicting
+    note: "CONFLICT: GBH says -1.1%; Yahoo ^NDX closes 28374.25 -> 28289.19 give -0.30% (DERIVED). GBH probably used an intraday figure. Don't use."
+  - id: c-nov13-spx
+    text: "On Friday, November 13, 2026, the S&P 500 fell 0.4%."
+    value: -0.4
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-13 close"
+    sources: [yahoo-live-2026-11-13, yahoo-chart-spx]
+    quote: "The Dow Jones Industrial Average (^DJI) rose 0.1%, while the S&P 500 (^GSPC) declined 0.4%."
+    status: verified
+    note: "Yahoo closes 7592.40 -> 7561.67 = -0.40% (DERIVED)."
+  - id: c-nov13-ixic
+    text: "On Friday, November 13, 2026, the Nasdaq Composite fell 0.9%."
+    value: -0.9
+    unit: "% (1-day)"
+    kind: market-data
+    period: "2026-11-13 close"
+    sources: [yahoo-live-2026-11-13, yahoo-chart-ixic]
+    quote: "The tech-heavy Nasdaq Composite (^IXIC) fell 0.9%."
+    status: verified
+    note: "Yahoo closes 25366.09 -> 25136.27 = -0.91% (DERIVED)."
+  # --- Since the Oct 6 NVDA peak ---
+  - id: c-since-peak-spx
+    text: "From October 6 to November 13, 2026, the S&P 500 fell about 3.3%."
+    value: -3.29
+    unit: "% (2026-10-06 close -> 2026-11-13 close)"
+    kind: market-data
+    period: "2026-10-06 .. 2026-11-13"
+    sources: [yahoo-chart-spx]
+    quote: "7818.93017578125"
+    status: single-source
+    note: "DERIVED: 7561.67 / 7818.93 - 1 (Oct 6 close token quoted). Compare with NVDA -31.9% (c-drawdown)."
+  - id: c-since-peak-ndx
+    text: "From October 6 to November 13, 2026, the Nasdaq-100 fell about 10.5%."
+    value: -10.51
+    unit: "% (2026-10-06 close -> 2026-11-13 close)"
+    kind: market-data
+    period: "2026-10-06 .. 2026-11-13"
+    sources: [yahoo-chart-ndx]
+    quote: "31224.470703125"
+    status: single-source
+    note: "DERIVED: 27943.74 / 31224.47 - 1."
+  - id: c-since-peak-sox
+    text: "From October 6 to November 13, 2026, the SOX fell about 23.2%."
+    value: -23.24
+    unit: "% (2026-10-06 close -> 2026-11-13 close)"
+    kind: market-data
+    period: "2026-10-06 .. 2026-11-13"
+    sources: [yahoo-chart-sox]
+    quote: "13217.8203125"
+    status: single-source
+    note: "DERIVED: 10146.32 / 13217.82 - 1. Oct 6 is not SOX's 2026 peak (its peak close was earlier in the year)."
+
+  # =====================================================================
+  # E. THE SELLOFF (NVDA)
+  # =====================================================================
+  - id: c-peak
+    text: "NVIDIA's highest close of the past 52 weeks was $239.24 on October 6, 2026."
+    value: 239.24
+    unit: "USD (close)"
+    kind: market-data
+    period: "2026-10-06"
+    sources: [stockanalysis-nvda-history, yahoo-chart-nvda]
+    quote: "Oct 6, 2026 242.10 243.37 238.93 239.24 239.24 0.14%"
+    status: verified
+    note: "Yahoo's max close in the series is 239.24 on 2026-10-06 (its 52-week intraday high, 243.37, was the same day). NOT checked as an all-time high."
+  - id: c-close-1113
+    text: "NVIDIA closed at $162.85 on Friday, November 13, 2026."
+    value: 162.85
+    unit: "USD (close)"
+    kind: market-data
+    period: "2026-11-13 close (16:00 ET = 04:00 ICT Sat 14 Nov)"
+    sources: [stockanalysis-nvda-history, yahoo-chart-nvda]
+    quote: "Nov 13, 2026 169.91 170.00 158.39 162.85 162.85 -2.01%"
+    status: verified
+  - id: c-drawdown
+    text: "From the October 6 close to the November 13 close, NVIDIA fell about 32% ($239.24 → $162.85)."
+    value: -31.93
+    unit: "%"
+    kind: market-data
+    period: "2026-10-06 close -> 2026-11-13 close"
+    sources: [stockanalysis-nvda-history, yahoo-chart-nvda]
+    quote: "Nov 13, 2026 169.91 170.00 158.39 162.85 162.85 -2.01%"
+    status: verified
+    note: "DERIVED: 162.85/239.24 - 1. CNBC's '30%' measures the six-week streak from the Oct 2 close (c-streak-pct), not from the peak."
+  - id: c-streak-pct
+    text: "During its six-week losing streak, NVIDIA lost about 30% of its value."
+    value: -30
+    unit: "%"
+    kind: market-data
+    period: "weekly closes 2026-10-02 -> 2026-11-13"
+    sources: [cnbc-streak-2026-11-13, stockanalysis-nvda-history]
+    quote: "The chip giant, which spent most of the year as the world's most valuable company, has lost 30% of its value during the losing streak."
+    status: verified
+    note: "DERIVED check: Oct 2 close 233.95 -> 162.85 = -30.4%."
+  - id: c-streak-mcap-lost
+    text: "NVIDIA lost roughly $1.7 trillion of market value during the six-week streak."
+    value: 1.7
+    unit: "USD tn"
+    kind: market-data
+    period: "weekly closes 2026-10-02 -> 2026-11-13"
+    sources: [cnbc-streak-2026-11-13, nvda-q2fy27-10q]
+    quote: "That's a drop of roughly $1.7 trillion in market cap and it pushed the company below Apple."
+    status: verified
+    note: "DERIVED check: (233.95 - 162.85) x 24.1bn ≈ $1.71tn. CNBC's page <title> says '$1.6 trillion' while its headline and body say $1.7tn; use $1.7tn."
+  - id: c-streak-longest-since-2012
+    text: "Six straight weekly declines is NVIDIA's longest losing streak since 2012."
+    kind: market-data
+    period: "through week ending 2026-11-13"
+    sources: [cnbc-streak-2026-11-13]
+    quote: "That's the longest losing streak since 2012."
+    status: single-source
+  - id: c-mcap-below-4t
+    text: "NVIDIA's market cap closed below $4 trillion on November 13, 2026."
+    value: 4.0
+    unit: "USD tn (threshold)"
+    kind: market-data
+    period: "2026-11-13 close"
+    sources: [yahoo-live-2026-11-13, cnbc-live-2026-11-12]
+    quote: "US stocks mostly fell Friday as chip stocks sold off and Nvidia's (NVDA) market capitalization closed below $4 trillion, but the major averages still posted gains for the week."
+    status: verified
+    note: "CNBC live (Nov 12): 'For much of the trading session Nvidia was on track to close below $4 trillion in market cap for the first time since July 2025'."
+  - id: c-mcap-1113-derived
+    text: "At the November 13 close, NVIDIA's market cap was about $3.9 trillion."
+    value: 3.92
+    unit: "USD tn (approx.)"
+    kind: market-data
+    period: "2026-11-13 close"
+    sources: [stockanalysis-nvda-history, nvda-q2fy27-10q]
+    quote: "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion."
+    status: verified
+    note: "DERIVED: 162.85 x 24.1bn. Approximate (share count as of Aug 21). Consistent with 'closed below $4 trillion' (c-mcap-below-4t)."
+  - id: c-mcap-peak-derived
+    text: "At the October 6 close, NVIDIA's market cap was about $5.8 trillion."
+    value: 5.77
+    unit: "USD tn (approx.)"
+    kind: market-data
+    period: "2026-10-06 close"
+    sources: [stockanalysis-nvda-history, nvda-q2fy27-10q]
+    quote: "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion."
+    status: single-source
+    note: "DERIVED: 239.24 x 24.1bn. No outlet states this figure; approximate."
+  - id: c-mcap-lost-from-peak-derived
+    text: "From the October 6 close to the November 13 close, NVIDIA lost about $1.8 trillion of market value."
+    value: 1.84
+    unit: "USD tn (approx.)"
+    kind: market-data
+    period: "2026-10-06 close -> 2026-11-13 close"
+    sources: [stockanalysis-nvda-history, nvda-q2fy27-10q]
+    quote: "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion."
+    status: single-source
+    note: "DERIVED: (239.24 - 162.85) x 24.1bn. Prefer CNBC's '$1.7 trillion during the streak' (c-streak-mcap-lost) in the script."
+  - id: c-ytd
+    text: "NVIDIA is down about 12.7% year to date (Dec 31, 2025 close $186.50 to Nov 13, 2026 close $162.85)."
+    value: -12.68
+    unit: "% YTD"
+    kind: market-data
+    period: "2025-12-31 close -> 2026-11-13 close"
+    sources: [yahoo-chart-nvda]
+    quote: "186.5,"
+    status: single-source
+    note: "DERIVED from Yahoo's 2025-12-31 close token '186.5'. Only one data source was fetched for the Dec 31 close."
+  - id: c-ytd-at-peak
+    text: "At its October 6 close, NVIDIA was up about 28% for 2026."
+    value: 28.3
+    unit: "% YTD"
+    kind: market-data
+    period: "2025-12-31 close -> 2026-10-06 close"
+    sources: [yahoo-chart-nvda, stockanalysis-nvda-history]
+    quote: "Oct 6, 2026 242.10 243.37 238.93 239.24 239.24 0.14%"
+    status: single-source
+    note: "DERIVED: 239.24/186.50 - 1. The Dec 31 base comes from Yahoo only."
+  - id: c-ytd-erased-date
+    text: "NVIDIA's first close below its 2025 year-end level since the October 6 peak came on November 5, 2026, about one month (30 days) after the peak."
+    kind: market-data
+    period: "2026-10-06 -> 2026-11-05"
+    sources: [yahoo-chart-nvda, stockanalysis-nvda-history]
+    quote: "Nov 5, 2026 196.07 196.25 181.46 181.60 181.60 -9.26%"
+    status: single-source
+    note: "DERIVED: the Nov 4 close (200.13) was above 186.50 and the Nov 5 close (181.60) below it. Checked only from Oct 6 onward. Supports the test-script hook; prefer 'ราวหนึ่งเดือน' over 'ไม่ถึงเดือน'."
+  - id: c-huang-unfaithful
+    text: "In his November 8 email (posted on NVIDIA's newsroom), Huang wrote that he was unfaithful to his wife. The email names no one."
+    kind: response
+    period: "2026-11-08 (Sunday, US)"
+    sources: [nvda-huang-message-2026-11-08, sfstandard-2026-11-08, cnbc-streak-2026-11-13]
+    quote: "I was unfaithful to my wife."
+    status: verified
+    note: "Added 2026-11-16 for script v5 (Shin approved the personal line at G-script; it overrides notes §5 for this episode). SF Standard: 'The memo did not name the woman involved or directly address the spying allegations.' CNBC Nov 13: 'Huang sent a letter to employees apologizing for being \"unfaithful to my wife.\"' Never link it to a named person on screen beyond what NYT reporting says, attributed."
+  - id: c-driver-bearish-before-scandal
+    text: "CNBC: investors had turned bearish on NVIDIA before the Huang saga, and selling accelerated in the final days of the week."
+    kind: statement
+    sources: [cnbc-streak-2026-11-13]
+    quote: "Nvidia investors turned bearish before this week's Jensen Huang saga. But the selling on Wall Street accelerated in the past few days"
+    status: single-source
+    note: "Second quote, same article (subhead, re-fetched by the v5 fact-check): 'The chip giant has lost roughly $1.7 trillion in market cap since the slide began in early October.' Backs 'ลงมาตั้งแต่ต้นตุลาคม ก่อนข่าวนี้' (NYT story Oct 29; NVDA already -10.0% from the Oct 6 peak by the Oct 28 close of 215.38, StockAnalysis)."
+  - id: c-driver-rates-neoclouds
+    text: "Before the midterms, NVIDIA slid with the AI trade on worries that rising rates would hurt debt-heavy companies, notably neocloud customers that rely on debt markets."
+    kind: statement
+    sources: [cnbc-streak-2026-11-13, cnbc-capex-2026-10-29]
+    quote: "In the weeks before the election, Nvidia's stock was sliding alongside the rest of the AI trade on concerns that rising interest rates would punish debt-heavy companies. While Nvidia is wildly profitable, big customers like neoclouds are reliant on the debt markets."
+    status: single-source
+    note: "Two CNBC articles, one outlet. Oct 29 CNBC: 'With interest rates rising and concerns about their debt loads mounting, lenders are pulling out of the market.'"
+  - id: c-msft-capex-2026
+    text: "In late October, Microsoft cut its 2026 capex forecast to $170 billion from $175 billion, and its capex came in below analysts' estimates."
+    value: 170
+    unit: "USD bn (prior forecast: 175)"
+    kind: event
+    period: "reported 2026-10-28"
+    sources: [cnbc-capex-2026-10-29]
+    quote: "Microsoft reduced its capex forecast for the year to $170 billion from $175 billion, and Alphabet held its guidance at $195 billion to $205 billion."
+    status: single-source
+    note: "Same article: Microsoft's CFO 'sees capital spending accelerating in the first half of 2027'. Don't frame this as a capex cut by all hyperscalers."
+  - id: c-googl-capex-2026
+    text: "In late October, Alphabet held its 2026 capex guidance at $195–205 billion instead of raising it, and its capex came in below estimates."
+    kind: event
+    period: "reported 2026-10-28"
+    sources: [cnbc-capex-2026-10-29]
+    quote: "Microsoft reduced its capex forecast for the year to $170 billion from $175 billion, and Alphabet held its guidance at $195 billion to $205 billion."
+    status: single-source
+    note: "Range, so no single value. CNBC also says 'hyperscaler capex is expected to top $1 trillion next year'."
+  - id: c-driver-midterms
+    text: "The November 5 selloff followed midterm results (a Democratic sweep) that raised Wall Street concerns that the AI buildout would slow."
+    kind: statement
+    period: "2026-11-05"
+    sources: [cnbc-meltdown-2026-11-05, cnbc-streak-2026-11-13, sfstandard-2026-11-08]
+    quote: "Chipmakers plummeted on Thursday, with Nvidia pushing the Nasdaq to its worst day in 19 months, after this week's midterm election results raised concerns on Wall Street that the artificial intelligence buildout is poised to slow down."
+    status: verified
+    note: "SF Standard: 'Chipmaker stocks plummeted in the days after the election.' The same CNBC piece also cites rising rates, ballooning capital needs and Qualcomm's weak forecast."
+  - id: c-ballot-measures
+    text: "Voters rejected data centers in 40 of 41 local ballot measures across 10 states on November 3 (Ballotpedia, via CNBC)."
+    value: 41
+    unit: "ballot measures (40 went against data centers)"
+    kind: event
+    period: "2026-11-03 election"
+    sources: [cnbc-meltdown-2026-11-05, sfstandard-2026-11-08]
+    quote: "There were 41 local ballot measures in 10 states up for a vote on Tuesday that would place restrictions on the construction of data centers in different ways, according to Ballotpedia. Voters sided against data centers in each measure except one in Harwood, North Dakota"
+    status: verified
+    note: "SF Standard: 'voters rejected data center development in all but one of 41 ballot measures throughout the U.S.'"
+  - id: c-ppi-oct
+    text: "U.S. producer prices (PPI) were up 6.5% year over year in October 2026."
+    value: 6.5
+    unit: "% YoY"
+    kind: actual
+    period: "October 2026"
+    sources: [yahoo-live-2026-11-13]
+    quote: "The reading was less than the 0.4% economists expected, but the annual rate of 6.5% highlighted persistent inflation pressures, which likely keep the Federal Reserve on track to hike interest rates next month."
+    status: single-source
+  - id: c-fed-hike-expected
+    text: "Yahoo Finance reports the Federal Reserve is likely to stay on track to raise rates in December."
+    kind: statement
+    period: "FOMC December 2026"
+    sources: [yahoo-live-2026-11-13]
+    quote: "which likely keep the Federal Reserve on track to hike interest rates next month."
+    status: single-source
+    note: "This is the market's expectation as described by Yahoo, not a Fed statement."
+
+  # =====================================================================
+  # F. CEO CHANGE (primary)
+  # =====================================================================
+  - id: c-resignation-accepted
+    text: "On November 11, 2026, NVIDIA's board accepted Jensen Huang's resignation as President, CEO and director, effective immediately."
+    kind: event
+    period: "2026-11-11 (accepted); 8-K signed 2026-11-12"
+    sources: [sec-8k-2026-11-12]
+    quote: "On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang, as NVIDIA’s President, Chief Executive Officer and member of the Board, effective immediately."
+    status: verified
+    note: "Accepted Nov 11 per the 8-K; publicly announced in the Nov 12 press release (c-resignation-announced). Media say he 'resigned Thursday' (Nov 12). Neither the 8-K nor the press release gives a reason: see c-resignation-reason-media."
+  - id: c-resignation-announced
+    text: "On November 12, 2026, NVIDIA announced that Jensen Huang had resigned. CFO Colette Kress is interim CEO and remains CFO, and the board will consider internal and external candidates for a permanent CEO."
+    kind: event
+    period: "2026-11-12"
+    sources: [nvda-ceo-transition-pr, sec-8k-2026-11-12]
+    quote: "Colette Kress, current Executive Vice President and Chief Financial Officer of NVIDIA, has agreed to serve as Interim Chief Executive Officer. Kress will continue to serve as Executive Vice President and Chief Financial Officer while serving as Interim Chief Executive Officer until a permanent successor has been named. The Board is initiating a search for a permanent Chief Executive Officer and will consider internal and external candidates."
+    status: verified
+  - id: c-jones-chair
+    text: "Harvey C. Jones, a board member since 1993, was named NVIDIA's first-ever Chair of the Board."
+    kind: event
+    period: "2026-11-11"
+    sources: [nvda-ceo-transition-pr, sec-8k-2026-11-12]
+    quote: "The Board of Directors appointed Harvey C. Jones as its first-ever Chair of the Board."
+    status: verified
+  - id: c-board-continuity
+    text: "Board chair Harvey Jones said the board expects operations, customer commitments and the product roadmap to continue without interruption."
+    kind: response
+    period: "2026-11-12"
+    sources: [nvda-ceo-transition-pr]
+    quote: "The Board has full confidence in Colette and the leadership team, and we expect the company’s operations, customer commitments and product roadmap to continue without interruption."
+    status: verified
+  - id: c-resignation-reason-media
+    text: "News outlets report that Huang resigned after extramarital affairs were made public, one of them with a woman U.S. intelligence reportedly suspects is a Chinese spy. NVIDIA's own filings give no reason."
+    kind: statement
+    sources: [cnbc-streak-2026-11-13, cbs-gop-testify-2026-11-12]
+    quote: "Huang, who co-founded Nvidia and led it for 33 years, resigned on Thursday after two separate extramarital affairs — one with an alleged Chinese spy and the other with an employee — were made public."
+    status: verified
+    note: "CBS: Nvidia 'announced on Thursday that Huang had stepped down following a scandal over his affair with Alice Huang'. ATTRIBUTE this to the reporting (CNBC/CBS), not to NVIDIA. Outlets differ on how many employee relationships there were (CNBC: 'an employee'; Yahoo: 'two Nvidia employees'). Do NOT identify or name any employee in the script."
+  - id: c-board-convened
+    text: "The board convened late Wednesday (Nov 11) after a New York Times report on a second affair; by early Thursday Huang was out."
+    kind: event
+    period: "2026-11-11 to 2026-11-12"
+    sources: [cnbc-streak-2026-11-13]
+    quote: "The board convened late Wednesday after The New York Times reported on the other affair"
+    status: single-source
+    timing: "Late Wednesday Nov 11 US Eastern = Thursday Nov 12 morning in Thailand; the resignation was announced Thursday morning US time (CBS Nov 12: 'Moments before Nvidia announced Huang's resignation, ... said on CNBC on Thursday morning'). Say 'ตามเวลาสหรัฐฯ'."
+    note: "Leave out the second person's identity (see c-resignation-reason-media)."
+
+  # =====================================================================
+  # G. CONGRESS x JENSEN: allegation chain + responses (keep speakers separate)
+  # =====================================================================
+  - id: c-nyt-intel-report
+    text: "The New York Times reported (late October) that U.S. intelligence found Alice Huang, a Chinese citizen and Megaspeed executive, had been funneling information to Beijing and had 'developed a close relationship' with Jensen Huang."
+    kind: allegation
+    period: "NYT report dated 2026-10-29 per SF Standard; relayed by CNBC 2026-11-05"
+    sources: [cnbc-brief-2026-11-05, ap-fbi-2026-11-09, sfstandard-2026-11-08]
+    quote: "The New York Times reported last week that U.S. intelligence found Alice Huang, a Chinese citizen determined to be funneling information to Beijing, had \"developed a close relationship\" with Jensen Huang."
+    status: verified
+    note: "Verified as REPORTING (several outlets relay the NYT). The intelligence itself is not public. Always attribute it, e.g. 'NYT รายงานว่า หน่วยข่าวกรองสหรัฐฯ ประเมินว่า…'. Pair with c-china-denial, c-megaspeed-response and c-huang-message."
+  - id: c-intel-mss-assessment
+    text: "U.S. intelligence reportedly assessed that China's Ministry of State Security recruited Alice Huang to gather information on Jensen Huang."
+    kind: allegation
+    sources: [cnbc-scrutiny-2026-11-08, cbs-megaspeed-2026-11-15]
+    quote: "U.S. intelligence reportedly assessed that China’s Ministry of State Security recruited Megaspeed executive Alice Huang to gather information on Nvidia CEO Jensen Huang."
+    status: verified
+    note: "CBS: 'She is suspected by U.S. intelligence of being an asset of China's Ministry of State Security, which China denies.' This is a reported assessment. CNBC live quotes an investor saying 'the U.S. government has not presented proof of espionage'."
+  - id: c-china-denial
+    text: "China's foreign ministry (spokesperson Guo Jiakun) denied the allegation: 'The so-called Chinese spy allegation is unsubstantiated. It is nothing but smears against China.'"
+    kind: response
+    period: "2026-11-09"
+    sources: [ap-fbi-2026-11-09, cbs-megaspeed-2026-11-15, sfstandard-2026-11-08]
+    quote: "“The so-called Chinese spy allegation is unsubstantiated. It is nothing but smears against China,” Ministry of Foreign Affairs spokesperson Guo Jiakun said."
+    status: verified
+    note: "Earlier response (per SF Standard): Beijing dismissed the allegations as 'groundless speculation'."
+  - id: c-megaspeed-response
+    text: "Megaspeed told CBS (Nov 15) that Alice Huang left the company in August 2025 and has no current role. It denied wrongdoing, saying it 'conducts legitimate and lawful business', and did not comment on the spy allegation."
+    kind: response
+    period: "2026-11-15"
+    sources: [cbs-megaspeed-2026-11-15]
+    quote: "In a statement to CBS News, Megaspeed International said Alice Huang, also known as Huang Le, left the company in August 2025 and has no current role. It did not comment on the allegations that Alice Huang is a suspected Chinese spy."
+    status: single-source
+    note: "Same article: Megaspeed says recent assertions are 'not supported by verifiable evidence' and it has hired outside counsel for an internal investigation."
+  - id: c-nvda-spokesperson-1105
+    text: "Before the resignation, an NVIDIA spokesperson said regional cloud customers receive ordinary business information, not sensitive trade secrets, and 'zero information relevant to national security'."
+    kind: response
+    period: "2026-11-05 (pre-resignation)"
+    sources: [cnbc-brief-2026-11-05]
+    quote: "\"Our regional cloud customers receive ordinary business information — not sensitive NVIDIA trade secrets—and zero information relevant to national security,\" the spokesperson said in the statement."
+    status: single-source
+    note: "DATED: made before the Nov 8 admission and the Nov 12 resignation. Label it with its date if used."
+  - id: c-board-stmt-1108
+    text: "On November 8, 2026, NVIDIA's board opened an independent investigation, overseen by independent directors with outside counsel, after reports that Huang had been the target of a foreign intelligence effort. It said it had 'no reason to believe' national security or NVIDIA secrets were compromised."
+    kind: response
+    period: "2026-11-08"
+    sources: [nvda-board-stmt-2026-11-08, cnbc-scrutiny-2026-11-08]
+    quote: "While the Board has no reason to believe that either national security or NVIDIA secrets were compromised, the Board's inquiry will examine all available information."
+    status: verified
+    note: "DATED Nov 8. It predates the Nov 12 House letters and the resignation. The investigation itself continues (c-board-counsel)."
+  - id: c-board-confidence-superseded
+    text: "The November 8 board statement said the board 'has confidence in Jensen'; this was superseded when he resigned three days later."
+    kind: response
+    period: "2026-11-08 (superseded 2026-11-11/12)"
+    sources: [nvda-board-stmt-2026-11-08, sec-8k-2026-11-12]
+    quote: "The Board has confidence in Jensen and his leadership team and will provide further updates as appropriate."
+    status: verified
+    note: "DO NOT present as the board's current position."
+  - id: c-board-counsel
+    text: "The independent board members retained Joon H. Kim (former acting U.S. Attorney, SDNY) and Wachtell, Lipton, Rosen & Katz to run the investigation."
+    kind: event
+    period: "2026-11-10"
+    sources: [nvda-board-indep-2026-11-10]
+    quote: "The independent members of the NVIDIA Board have retained former acting U.S. Attorney of the Southern District of New York Joon H. Kim and his firm Wachtell, Lipton, Rosen & Katz to conduct a thorough and independent investigation as was announced on Sunday."
+    status: verified
+  - id: c-huang-message
+    text: "In a November 8 email posted on NVIDIA's newsroom, Huang admitted being unfaithful to his wife (without naming anyone) and said he supports the board's investigation and will cooperate fully."
+    kind: response
+    period: "2026-11-08"
+    sources: [nvda-huang-message-2026-11-08]
+    quote: "Regarding the national security concerns raised in news reports, NVIDIA’s Board of Directors has initiated an independent investigation. I support the investigation and will cooperate fully. I love our country and our company. I am committed to protecting NVIDIA and supporting America’s national security."
+    status: verified
+    note: "The personal content of the letter (family) is NOT investor-relevant. Use only the investigation and national-security lines."
+  - id: c-trump-relays-huang
+    text: "President Trump said Huang told him he 'had absolutely no idea that the person in question was a spy'."
+    kind: response
+    period: "2026-11-09"
+    sources: [ap-fbi-2026-11-09]
+    quote: "“He said he had absolutely no idea that the person in question was a spy.”"
+    status: single-source
+    note: "SECOND-HAND: this is Trump relaying Huang's words, not Huang's own statement; attribute it to Trump. AP only."
+  - id: c-trump-fbi
+    text: "President Trump said the FBI is looking into the matter."
+    kind: statement
+    period: "2026-11-09"
+    sources: [ap-fbi-2026-11-09, cbs-megaspeed-2026-11-15]
+    quote: "“I know the FBI is looking into it in terms of something else, and I think that he’ll be in good shape,” Trump said at a White House briefing."
+    status: verified
+    note: "CBS: 'President Trump said last week the FBI was investigating the romantic and business ties'. The FBI itself did not confirm in any fetched source."
+  - id: c-house-letter-1104
+    text: "On November 4, 2026, House Foreign Affairs Chair Brian Mast (R-FL), Select Committee on the CCP Chair John Moolenaar (R-MI) and House Intelligence Chair Rick Crawford (R-AR) asked Huang to attend a joint closed-door briefing on November 18. The topics were his interactions with Megaspeed executive Alice Huang, whom they called a 'publicly reported' PRC intelligence asset, and NVIDIA's anti-espionage protocols. They asked for a reply by November 11."
+    kind: event
+    period: "letter dated 2026-11-04; released 2026-11-05"
+    sources: [hfac-letter-2026-11-04, hfac-pr-2026-11-05, cnbc-brief-2026-11-05]
+    quote: "We are writing to request that you appear before our committees for a joint, closed-door briefing on NVIDIA’s security protocols against foreign adversary espionage and your interactions with a publicly reported People’s Republic of China (PRC) intelligence asset: Megaspeed executive Alice Huang."
+    status: verified
+    note: "This was a REQUEST, not a subpoena. The Nov 18 date was superseded by the Nov 12 letters (c-house-letter-1112)."
+  - id: c-house-letter-1112
+    text: "On November 12, 2026, the same three chairs asked Huang to sit for a closed-door, transcribed interview on December 1, 2026. They warned that failure to cooperate would lead the House Foreign Affairs Committee to subpoena him, and demanded written acceptance by 8 p.m. EST on November 13."
+    kind: event
+    period: "letter dated 2026-11-12; deadline 2026-11-13 20:00 EST (= 08:00 ICT Sat 14 Nov)"
+    sources: [hfac-letter-huang-2026-11-12, hfac-pr-2026-11-12, cbs-gop-testify-2026-11-12]
+    quote: "Failure to cooperate with this request will result in the House Foreign Affairs Committee issuing a subpoena to compel your testimony in a format of the committee's choosing."
+    status: verified
+    note: "Scanned PDF with no text layer; quote transcribed from the rendered page image. The same letter says 'we request that you appear for a closed-door, transcribed interview on December 1, 2026' and 'We request written confirmation of your acceptance of this request by 8 p.m. EST on November 13, 2026, or a subpoena will be issued.' It is addressed to Huang c/o his counsel at Paul, Weiss. CBS corroborates: 'They said if he does not accept their request by Friday evening, the House Foreign Affairs Committee will issue a subpoena.'"
+  - id: c-house-letter-teter
+    text: "The chairs also asked NVIDIA General Counsel Tim Teter for a closed-door transcribed interview on December 2, 2026, about AI chip smuggling, adversary military use of NVIDIA products, and 'recent public reports regarding NVIDIA's interference in U.S. export control policies and investigations, including those involving Megaspeed'. They made the same subpoena warning."
+    kind: allegation
+    period: "letter dated 2026-11-12"
+    sources: [hfac-letter-teter-2026-11-12, hfac-pr-2026-11-12]
+    quote: "This letter is to request your appearance for a closed-door transcribed interview on December 2, 2026, regarding AI chip smuggling, adversary military use of NVIDIA products, and recent public reports regarding NVIDIA's interference in U.S. export control policies and investigations, including those involving Megaspeed."
+    status: verified
+    note: "Scanned PDF; quote transcribed from the rendered image. The letter itself is verified. The 'interference' framing cites 'public reports' (NYT via CNBC: Teter claimed in emails to Commerce investigators he'd been in touch with BIS head Jeffrey Kessler). NO NVIDIA response specific to the 'interference' allegation was found. The script must not use it unless one is found."
+  - id: c-house-chairs-statement-1112
+    text: "The three chairs said: 'We need to know the full extent to which our national security has been put at risk.' They urged passage of the AI OVERWATCH Act, Chip Security Act, MATCH Act and Remote Access Security Act in the NDAA."
+    kind: statement
+    period: "2026-11-12"
+    sources: [hfac-pr-2026-11-12, cbs-gop-testify-2026-11-12]
+    quote: "We need to know the full extent to which our national security has been put at risk. This situation is a prime example of why Congress must immediately pass the AI OVERWATCH Act, Chip Security Act, MATCH Act, and Remote Access Security Act in the NDAA."
+    status: verified
+  - id: c-house-kessler
+    text: "The chairs also requested testimony from Under Secretary of Commerce Jeffrey Kessler, who leads the Bureau of Industry and Security (BIS)."
+    kind: event
+    period: "2026-11-12"
+    sources: [hfac-pr-2026-11-12, cbs-gop-testify-2026-11-12]
+    quote: "sent letters to former NVIDIA CEO Jensen Huang, NVIDIA General Counsel Tim Teter, and Under Secretary of Commerce Jeffrey Kessler requesting their appearance before Congress."
+    status: verified
+  - id: c-moolenaar-agreed
+    text: "On CBS's Face the Nation (Nov 15), Moolenaar said Huang and NVIDIA representatives had agreed to the closed-door interview, with exact dates still being discussed, so no subpoena is needed for now."
+    kind: statement
+    period: "2026-11-15"
+    sources: [cbs-ftn-moolenaar-2026-11-15, trt-bessent-2026-11-15]
+    quote: "Yes, he has, and also representatives from Nvidia. We are in the process of discussing exact dates, but yes, they said they will be forthcoming and work with the committee."
+    status: single-source
+    note: "Only Moolenaar's account. No statement from Huang, his counsel or NVIDIA confirming it was found. TRT and Türkiye Today rewrote the same CBS interview; they are not independent. Brennan: 'So you won't have to issue this subpoena. Mr. Huang will come in and sit with you sometime in the next few weeks. You just don't have a date?' Moolenaar: 'Yes, that's correct.' Script wording: 'Moolenaar บอกว่า Huang ตกลงแล้ว แต่ยังไม่มีวันที่แน่นอน'."
+  - id: c-mast-willing
+    text: "On November 12, House Foreign Affairs Chair Mast told reporters Huang had indicated he is willing to appear. Mast wanted it 'in a week', before Thanksgiving, and said he would subpoena Huang if he did not appear willingly."
+    kind: statement
+    period: "2026-11-12"
+    sources: [cnbc-washington-2026-11-13, cbs-gop-testify-2026-11-12]
+    quote: "\"We want to see him basically in a week … Sooner rather than later,\" Mast told reporters Thursday, adding that he believed it would happen before Thanksgiving."
+    status: verified
+    note: "CBS: 'Mast said Huang indicated he's willing to appear.' CNBC: 'If Huang doesn't willingly appear, Mast said he will subpoena him.'"
+  - id: c-testimony-date
+    text: "The date of Huang's House closed-door interview is not settled."
+    kind: event
+    sources: [hfac-letter-huang-2026-11-12, cnbc-washington-2026-11-13, cbs-ftn-moolenaar-2026-11-15]
+    quote: "We are in the process of discussing exact dates"
+    status: conflicting
+    note: "CONFLICT: the letter requests 2026-12-01; Mast (Nov 12) said before Thanksgiving (2026-11-26); Moolenaar (Nov 15) says dates are still being discussed. Script: 'ต้นเดือนธันวาคมหรือเร็วกว่านั้น ยังไม่มีวันที่แน่นอน'. Don't state Dec 1 as fixed."
+  - id: c-moolenaar-accusation
+    text: "Moolenaar said Huang's relationship with Alice Huang was 'simply irresponsible and a direct threat to our national security', and that it is 'outrageous' for NVIDIA and Huang not to view it as a national security risk."
+    kind: allegation
+    period: "2026-11-15"
+    sources: [cbs-ftn-moolenaar-2026-11-15]
+    quote: "And for Jensen Huang to be in a relationship like that, knowing that every Chinese national can be pressured by the Chinese Communist Party to comply whatever directives they have from the intelligence, that was simply irresponsible and a direct threat to our national security."
+    status: verified
+    note: "Primary transcript. This is an opinion and accusation by a named lawmaker. If used, attribute it to Moolenaar and pair it with responses (c-huang-message, c-board-stmt-1108 with its date, c-china-denial, c-megaspeed-response)."
+  - id: c-megaspeed-chip-value
+    text: "How many NVIDIA chips Megaspeed acquired."
+    kind: allegation
+    sources: [cbs-ftn-moolenaar-2026-11-15, cbs-megaspeed-2026-11-15]
+    quote: "she's a Chinese national, set up a company that has been able to access over $12 billion of high-end chips"
+    status: conflicting
+    note: "CONFLICT or different scopes. Moolenaar (Nov 15) says 'over $12 billion of high-end chips'. CBS, citing the NYT: 'In the past three years, Megaspeed has been one of Nvidia's biggest foreign customers, purchasing nearly $5 billion in AI chips and advanced hardware'. CBS separately: 'U.S. investigators say Alice Huang used industry contacts and a series of shell companies to access 240,000 chips'. Don't put a dollar figure in the script."
+  - id: c-megaspeed-probe
+    text: "Megaspeed is under investigation in the U.S. and Singapore for allegedly smuggling restricted NVIDIA chips into China, which Megaspeed denies. A Commerce probe was reportedly transferred to the Justice Department."
+    kind: allegation
+    sources: [cbs-gop-testify-2026-11-12, cnbc-washington-2026-11-13, cbs-megaspeed-2026-11-15]
+    quote: "Megaspeed is under investigation in the U.S. and Singapore for allegedly smuggling those chips into China — allegations Megaspeed has denied."
+    status: verified
+    note: "CNBC (citing NYT): 'The Commerce investigation into Megaspeed, which allegedly smuggled restricted chips to China, was then transferred to the Justice Department.'"
+  - id: c-senate-scott
+    text: "Senate Banking Chair Tim Scott (R-SC) asked Huang to testify publicly on December 3, warning that the committee is prepared to use subpoenas if Huang does not appear voluntarily."
+    kind: event
+    period: "request made 2026-11-12; hearing requested 2026-12-03"
+    sources: [cnbc-live-2026-11-12, cbs-gop-testify-2026-11-12, cnbc-washington-2026-11-13]
+    quote: "\"Should you fail to appear before the Committee on a voluntary basis, the Committee is prepared to use all tools at our disposal, including subpoenas, to conduct this legitimate and necessary oversight.\""
+    status: verified
+    note: "CNBC live: 'testify publicly before the Senate Banking Committee on December 3rd and December 10th, respectively' (Huang, Lutnick). CBS: 'asked Huang to testify voluntarily before the panel in the first week of December'. The primary letter on banking.senate.gov returned 403 and was not fetched. No public acceptance by Huang of the Senate request was found."
+  - id: c-lutnick-dec10
+    text: "Commerce Secretary Howard Lutnick agreed to testify before Senate Banking on December 10."
+    kind: event
+    period: "2026-12-10"
+    sources: [cbs-lutnick-2026-11-13, cnbc-washington-2026-11-13]
+    quote: "Commerce Secretary Howard Lutnick has agreed to testify before the Senate Banking Committee on Dec. 10, according to a U.S. official"
+    status: verified
+    note: "CNBC: a Commerce spokesperson said Lutnick had 'proactively agreed to appear voluntarily before the Banking Committee'."
+  - id: c-bessent-commerce-pen
+    text: "Treasury Secretary Bessent said Treasury, War, USTR and State had favored putting Megaspeed on the Entity List for months, but 'Commerce has the pen'."
+    kind: statement
+    period: "2026-11-13"
+    sources: [cbs-lutnick-2026-11-13]
+    quote: "\"Treasury, War, [the U.S. Trade Representative] and State, they were in favor of putting Megaspeed on the Entity List for months, but Commerce has the pen,\" Bessent told CNBC."
+    status: single-source
+    note: "Commerce did not immediately respond (CBS). This is intra-administration blame. Keep it out of a short unless the response is included."
+  - id: c-bessent-outside-ceo
+    text: "Bessent said on Fox News Sunday (Nov 15) that NVIDIA's board should look outside the company for its next CEO and that a 'dramatic shakeup' is needed."
+    kind: statement
+    period: "2026-11-15"
+    sources: [trt-bessent-2026-11-15]
+    quote: "\"This makes me think that as the board conducts a search for a new leader, they need to go outside the company; with what was going on inside the company, they need a dramatic shakeup,\" Bessent told Fox News on Sunday."
+    status: single-source
+    note: "Only TRT World (Reuters wire) was fetched; a Fox or Reuters original was not found."
+  - id: c-bessent-10-days
+    text: "Bessent said he wants answers from NVIDIA and its internal investigation within the next 10 days."
+    value: 10
+    unit: "days"
+    kind: statement
+    period: "said 2026-11-15"
+    sources: [trt-bessent-2026-11-15]
+    quote: "Bessent said he wanted answers from Nvidia and its internal investigation of Jensen Huang's behaviour within the next 10 days"
+    status: single-source
+  - id: c-trump-tim-cook
+    text: "President Trump posted that Apple's Tim Cook should replace Huang as NVIDIA CEO."
+    kind: statement
+    period: "2026-11-12"
+    sources: [cbs-gop-testify-2026-11-12, trt-bessent-2026-11-15]
+    quote: "\"NOW THAT Nvidia CEO JENSEN HUANG, who has done a fantastic job, has resigned, there is only one man to take his place — TIM COOK of Apple,\" the president posted to Truth Social."
+    status: verified
+  - id: c-dems-take-control
+    text: "Democrats take control of both the House and Senate in January 2027, which shifts who holds subpoena power over the NVIDIA probe."
+    kind: event
+    period: "January 2027"
+    sources: [cbs-gop-testify-2026-11-12, cnbc-washington-2026-11-13]
+    quote: "Democrats will take control of both the House and Senate in January."
+    status: verified
+    note: "CNBC: Republicans have 'their last six weeks controlling both chambers of Congress'."
+  - id: c-schumer
+    text: "Senate Minority Leader Chuck Schumer said Congress must demand answers from Huang and others at NVIDIA despite the resignation."
+    kind: statement
+    period: "2026-11-12"
+    sources: [cbs-gop-testify-2026-11-12, cnbc-washington-2026-11-13]
+    quote: "\"Despite Jensen Huang's resignation, Congress must demand answers from Mr. Huang and others at Nvidia about how they may have put U.S. national security at risk,\" Schumer said on X."
+    status: verified
+    note: "Shows the scrutiny is bipartisan."
+
+  # =====================================================================
+  # H. WATCH POINTS (dated, after the earnings)
+  # =====================================================================
+  - id: c-anthropic-ipo-range
+    text: "Anthropic expects to price its IPO at $70–78 per share and has applied to list on Nasdaq as 'ANT'."
+    kind: event
+    period: "S-1/A dated 2026-11-10"
+    sources: [anthropic-s1a2, yahoo-week-2026-11-15]
+    quote: "It is currently estimated that the initial public offering price per share will be between $70.00 and $78.00. We have applied to list our Class A common stock on the Nasdaq Global Select Market under the symbol “ANT.”"
+    status: verified
+    note: "Range, so no single value. Primary source."
+  - id: c-anthropic-ipo-dates
+    text: "Yahoo Finance reports Anthropic will price its IPO on Wednesday, November 18 and begin trading on Thursday, November 19."
+    kind: event
+    period: "2026-11-18 (pricing) / 2026-11-19 (first trade; 21:30 ICT)"
+    sources: [yahoo-week-2026-11-15]
+    quote: "Anthropic will price its initial public offering (IPO) on Wednesday, Nov. 18, the company announced Thursday."
+    status: single-source
+    note: "The S-1/A gives no date."
+  - id: c-nvda-anthropic-placement
+    text: "NVIDIA will buy about $10.0 billion of Anthropic Class N stock in a private placement immediately after the IPO, subject to conditions."
+    value: 10.0
+    unit: "USD bn"
+    kind: event
+    period: "immediately after the Anthropic IPO (Nov 2026)"
+    sources: [anthropic-s1a2, yahoo-week-2026-11-15]
+    quote: "NVIDIA Corporation (“NVIDIA”) would purchase 135,135,135 shares of our Class N common stock for approximately $10.0 billion"
+    status: verified
+    note: "The prospectus bases the figure on an assumed $74.00 midpoint price."
+  - id: c-anthropic-placement-total
+    text: "The Anthropic post-IPO private placement totals $26.0 billion across Google, NVIDIA, AMD, Broadcom, Micron, Microsoft and TSMC Partners."
+    value: 26.0
+    unit: "USD bn"
+    kind: event
+    period: "immediately after the Anthropic IPO (Nov 2026)"
+    sources: [anthropic-s1a2]
+    quote: "will purchase, severally and not jointly, an aggregate of $26.0 billion of our Class N common stock from us in a private placement at a price per share equal to the initial public offering price."
+    status: verified
+  - id: c-trump-apec
+    text: "President Trump travels to China for the APEC leaders' meeting in Shenzhen on November 18."
+    kind: event
+    period: "2026-11-18"
+    sources: [cnbc-live-2026-11-12, ap-fbi-2026-11-09]
+    quote: "President Donald Trump's arrival in the southern Chinese city of Shenzhen for the Asia-Pacific Economic Cooperation leadership meeting on Nov. 18."
+    status: verified
+    note: "AP: 'Trump is slated to meet next week with Chinese leader Xi Jinping in Shenzhen, China, at the Asia-Pacific Economic Cooperation summit'."
+  - id: c-trilateral-thursday
+    text: "Trump is expected to hold a trilateral meeting with Xi Jinping and Vladimir Putin on Thursday (Nov 19) to discuss reducing nuclear weapons."
+    kind: event
+    period: "2026-11-19"
+    sources: [cbs-ftn-moolenaar-2026-11-15]
+    quote: "He's expected to have a trilateral meeting with Xi Jinping as well as Vladimir Putin on Thursday to discuss the reduction of nuclear weapons."
+    status: single-source
+    note: "This comes only from the interviewer's (Brennan's) question. It is about nuclear weapons, not chips, and its relevance to NVIDIA is not stated by any source."
+  - id: c-fomc-dec
+    text: "The next FOMC meeting is December 8–9, 2026."
+    kind: event
+    period: "2026-12-08/09"
+    sources: [fed-fomc-calendar]
+    quote: "December 8-9*"
+    status: verified
+    note: "The asterisk marks a meeting with a Summary of Economic Projections. A 14:00 ET decision on Dec 9 = 02:00 ICT Dec 10."
+
+  # =====================================================================
+  # I. ADDED FROM THE TASK 8 FACT-CHECK (controller, 2026-11-16 ~03:45; quotes as fetched by the checker)
+  # =====================================================================
+  - id: c-nov9-context
+    text: "On Monday, November 9, 2026, US stocks rallied as a drop in oil prices tempered inflation fears, and chip stocks rebounded after the SOX lost more than 12% in the week ended November 6."
+    kind: statement
+    period: "2026-11-09"
+    sources: [nst-2026-11-10, 247wallst-2026-11-10]
+    quote: "US stocks rallied on Monday, as a drop in oil prices tempered inflation fears and helped the S&P 500 rebound from its biggest weekly drop since April 2025, while technology shares jumped even as AI heavyweight Nvidia slumped amid controversy surrounding chief executive officer (CEO) Jensen Huang."
+    status: verified
+    note: "Second source (247wallst): 'The Philadelphia Semiconductor Index rose 6.85% to 10,033.93 after losing more than 12% in the week ended November 6.'"
+  - id: c-nov9-only-decliner
+    text: "Nvidia was the only stock in the PHLX Semiconductor index (SOX) to fall on November 9, 2026."
+    kind: market-data
+    period: "2026-11-09"
+    sources: [247wallst-2026-11-10, nst-2026-11-10]
+    quote: "Nvidia was the only stock in that index to fall."
+    status: verified
+    note: "NST: 'Nvidia was the sole decliner in the index on Monday'."
+  - id: c-nov12-sox
+    text: "On November 12, 2026, the day Huang's resignation was announced, the SOX fell about 0.54%."
+    kind: market-data
+    period: "2026-11-12"
+    sources: [investing-sox-history, yahoo-chart-sox]
+    quote: "Nov 12, 2026 SOX −0.54% (Investing.com historical data, read by the Task 8 checker; agrees with the Yahoo chart closes)"
+    status: verified
+    value: -0.54
+    unit: "%"
+  - id: c-nov12-ndx-close
+    text: "On November 12, 2026, the Nasdaq-100 closed down about 0.30%."
+    kind: market-data
+    period: "2026-11-12"
+    sources: [investing-ndx-history, yahoo-chart-ndx]
+    quote: "Nov 12, 2026 NDX −0.30% (Investing.com historical data, read by the Task 8 checker; agrees with the Yahoo chart closes)"
+    status: verified
+    value: -0.30
+    unit: "%"
+    note: "Resolves c-nov12-ndx: GBH's −1.1% looks intraday."
+  - id: c-kress-helms-call
+    text: "Interim CEO Colette Kress is set to lead NVIDIA's Q3 FY2027 earnings call."
+    kind: event
+    period: "2026-11-17 (US)"
+    sources: [yahoo-week-2026-11-15]
+    quote: "with interim CEO Colette Kress set to helm the management call"
+    status: single-source
+  - id: c-megaspeed-nvda-customer
+    text: "Megaspeed is a Singapore-based NVIDIA customer."
+    kind: statement
+    period: "2026-11"
+    sources: [sfstandard-2026-11-08]
+    quote: "an executive at Singapore-based Nvidia customer Megaspeed"
+    status: single-source
+  - id: c-fed-hike-80
+    text: "Expectations for a Fed rate hike at the December meeting were above 80% (CME FedWatch), as of November 9–10."
+    kind: market-data
+    period: "2026-11-10"
+    sources: [nst-2026-11-10]
+    quote: "expectations for a rate hike at the Federal Reserve's December policy meeting remain above 80 per cent, according to CME FedWatch"
+    status: single-source

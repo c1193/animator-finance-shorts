@@ -1,0 +1,10 @@
+{
+  "model": "eleven_text_to_sound_v2",
+  "prompt": "a short sonic logo under one second: a clean two-note rising synth pluck motif with a short airy shimmer, minimal, clean ending, no voice",
+  "duration": 1,
+  "influence": 0.6,
+  "provider": "elevenlabs sound generation",
+  "rawCache": "3/cache/sfx/f5a741b94b09d44b73e0d1582bcd8046401020aa66ecd282e1ff5114106852b5.wav",
+  "trim": "silenceremove -50dB start, atrim end=1.0, afade out 0.92+0.08",
+  "generatedAt": "2026-11-15T19:59:53.601Z"
+}

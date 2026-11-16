@@ -1,0 +1,10 @@
+{
+  "model": "eleven_text_to_sound_v2",
+  "prompt": "a short sonic logo under one second: two warm soft electric piano notes rising, with a soft low marimba tap, gentle and warm, clean ending, no voice",
+  "duration": 1,
+  "influence": 0.6,
+  "provider": "elevenlabs sound generation",
+  "rawCache": "2/cache/sfx/f643d999af62df04c9ad041ebf305cd4089e80774c465ad0031d21948873581b.wav",
+  "trim": "silenceremove -50dB start, atrim end=1.0, afade out 0.92+0.08",
+  "generatedAt": "2026-11-15T19:59:51.633Z"
+}

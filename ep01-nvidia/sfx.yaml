@@ -1,0 +1,12 @@
+# ep01 sfx library (2026-11-16 v4): evidence-based picks from tools/sfx-mcp (channel/sound/SFX-PICKS.md, roles.yaml).
+# Each picked/<role>.wav is pre-levelled for { normalize: false } at sfx bus -8 to its role target vs speech
+# (whoosh -9.4 = the level Shin called OK; card_in/chart_draw/stamp -10; number_tick -12). chip_in = none: its only
+# candidate read as a UI blip in context (HOLD in SFX-PICKS.md), so it maps to 50 ms of silence.
+# The superseded v3 entries are kept as comments in channel/sound/sfx.yaml.
+chip_in:     { path: ../channel/sound/picked/silence.wav, normalize: false }
+chart_draw:  { path: ../channel/sound/picked/chart_draw.wav, normalize: false }
+number_tick: { path: ../channel/sound/picked/number_tick.wav, normalize: false }
+card_in:     { path: ../channel/sound/picked/card_in.wav, normalize: false }
+whoosh:      { path: ../channel/sound/picked/whoosh.wav, normalize: false }
+stamp:       { path: ../channel/sound/picked/stamp.wav, normalize: false }
+sting:       { path: ../channel/sound/sting.wav }

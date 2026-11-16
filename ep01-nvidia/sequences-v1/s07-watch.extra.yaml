@@ -1,0 +1,9 @@
+# s07-watch extras (owner: T7 agent B). Cues are inserted before the anchor text; they never change the spoken words.
+cues:
+  b15: { "Nvidia จะประกาศงบ": what }
+  b16: { "108,000": guide, "ส่วนนักวิเคราะห์": analysts, "108,900": cons }
+  b17: { "ไตรมาส 4": q4, "14 สัปดาห์": w14, "ปกติ": normal }
+beats:
+  b15: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: card_in, offset: -0.1 }", "  - { sound: number_tick, at: what }"]
+  b16: ["sfx:", "  - { sound: chart_draw, at: guide }", "  - { sound: chart_draw, at: cons }"]
+  b17: ["sfx:", "  - { sound: chip_in, at: q4 }", "  - { sound: number_tick, at: w14 }"]

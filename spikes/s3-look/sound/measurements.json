@@ -1,0 +1,414 @@
+{
+  "1": {
+    "mood": "restrained newsroom pulse",
+    "bed": {
+      "duration": 75.049792,
+      "lufs": -16.6,
+      "lra": 0.3,
+      "truePeak": -0.8,
+      "mean": -17.3,
+      "max": -0.8,
+      "band": {
+        "fullDb": -17.5,
+        "bandDb": -59,
+        "relDb": -41.5,
+        "sharePct": 0.0070794578438413735,
+        "above300RelDb": -27.9
+      },
+      "shortTerm": {
+        "min": -17.9,
+        "minAt": 3.09998,
+        "max": -16.3,
+        "gaps": []
+      },
+      "loop": {
+        "first3sDb": -19.5,
+        "last3sDb": -17.8
+      }
+    },
+    "take1": null,
+    "sting": {
+      "duration": 1,
+      "lufs": -8.9,
+      "lra": 0,
+      "truePeak": 0.5,
+      "mean": -11.6,
+      "max": 0
+    },
+    "sfx": {
+      "chip_in": {
+        "file": "1/cache/sfx/dca3a8fd6f00d5bb322c3cdea3845bb9ea61dded02ce62cf376f9d5a12fcb112.wav",
+        "duration": 0.497396,
+        "lufs": -26.3,
+        "lra": 0,
+        "truePeak": -0.2,
+        "mean": -33,
+        "max": -0.7
+      },
+      "chart_draw": {
+        "file": "1/cache/sfx/36341698af8694ca0318cb8783e2bacafcd6f99ea5f974bfda04e52ea62da37a.wav",
+        "duration": 1.490063,
+        "lufs": -5.3,
+        "lra": 0,
+        "truePeak": -0.9,
+        "mean": -6.7,
+        "max": -0.9
+      },
+      "number_tick": {
+        "file": "1/cache/sfx/99d83c3f6f08f12f4ae35e41204293f4cd757e09757d4d18839584e386b4792d.wav",
+        "duration": 0.497396,
+        "lufs": -28.3,
+        "lra": 0,
+        "truePeak": -7.4,
+        "mean": -35,
+        "max": -7.4
+      },
+      "card_in": {
+        "file": "1/cache/sfx/7d0b56ab07f8a64374402eac995aa4926a272f61675b62587bb2b42e2dccf435.wav",
+        "duration": 0.601896,
+        "lufs": -41,
+        "lra": 0,
+        "truePeak": -19.6,
+        "mean": -43.7,
+        "max": -19.6
+      },
+      "whoosh": {
+        "file": "1/cache/sfx/f6d2177ddf5cdc4c04d553630fae4623b3cf11e513ab0ffd46bd618622bd378d.wav",
+        "duration": 0.706375,
+        "lufs": -22.4,
+        "lra": 0,
+        "truePeak": -0.3,
+        "mean": -14.7,
+        "max": -0.3
+      },
+      "stamp": {
+        "file": "1/cache/sfx/1e4db4b2977ed759ecdeb9c2ea68b4869055c1cb39e62e804fa81921973fbee1.wav",
+        "duration": 0.601896,
+        "lufs": -28.5,
+        "lra": 0,
+        "truePeak": -5.2,
+        "mean": -33.6,
+        "max": -5.7
+      }
+    },
+    "reel": {
+      "duration": 31.224,
+      "lufs": -18.3,
+      "lra": 11.4,
+      "truePeak": -4.8,
+      "mean": -20.4,
+      "max": -4.8,
+      "gainsDb": {
+        "sting": -6,
+        "bed": -3.2,
+        "sfx-chip_in": -5.3,
+        "sfx-chart_draw": -5.1,
+        "sfx-number_tick": 1.4,
+        "sfx-card_in": 13.6,
+        "sfx-whoosh": -5.7,
+        "sfx-stamp": -0.3
+      }
+    }
+  },
+  "2": {
+    "mood": "warm analytical",
+    "bed": {
+      "duration": 75.049796,
+      "lufs": -16,
+      "lra": 5.1,
+      "truePeak": -1.5,
+      "mean": -18.9,
+      "max": -1.6,
+      "band": {
+        "fullDb": -19.4,
+        "bandDb": -52.3,
+        "relDb": -32.9,
+        "sharePct": 0.05128613839913648,
+        "above300RelDb": -9.200000000000003
+      },
+      "shortTerm": {
+        "min": -26.2,
+        "minAt": 7.99998,
+        "max": -14.9,
+        "gaps": [
+          "6.9–8.0",
+          "23.5–24.0",
+          "38.9–40.0",
+          "55.0–56.0",
+          "71.4–72.0"
+        ]
+      },
+      "loop": {
+        "first3sDb": -17.1,
+        "last3sDb": -18
+      }
+    },
+    "take1": {
+      "duration": 75.049792,
+      "lufs": -16.6,
+      "lra": 1.8,
+      "truePeak": -1.3,
+      "mean": -17.9,
+      "max": -1.5,
+      "band": {
+        "fullDb": -18.2,
+        "bandDb": -60.2,
+        "relDb": -42,
+        "sharePct": 0.006309573444801929,
+        "above300RelDb": -15.7
+      },
+      "shortTerm": {
+        "min": -30,
+        "minAt": 75,
+        "max": -15.2,
+        "gaps": [
+          "0.2–0.7",
+          "72.6–75.0"
+        ]
+      },
+      "loop": {
+        "first3sDb": -28.8,
+        "last3sDb": -34.7
+      }
+    },
+    "sting": {
+      "duration": 1,
+      "lufs": -33.9,
+      "lra": 0,
+      "truePeak": -18.1,
+      "mean": -35.9,
+      "max": -18.1
+    },
+    "sfx": {
+      "chip_in": {
+        "file": "2/cache/sfx/df613d8bfacdc70292c07d92583e2068f96131071a438b7dd5fd7edba32f9173.wav",
+        "duration": 0.497396,
+        "lufs": -31.7,
+        "lra": 0,
+        "truePeak": -12.9,
+        "mean": -35.3,
+        "max": -12.9
+      },
+      "chart_draw": {
+        "file": "2/cache/sfx/2bfb6dc5b0b08344496b58506a5f630471cffd5e0db87bb29ca10f77a3d8015b.wav",
+        "duration": 1.490063,
+        "lufs": -23,
+        "lra": 0,
+        "truePeak": -12,
+        "mean": -26.7,
+        "max": -12
+      },
+      "number_tick": {
+        "file": "2/cache/sfx/42242f4714357c4297da20ad435daff3faf06d8ce7bfbd73e65a4a4da7c5dd66.wav",
+        "duration": 0.497396,
+        "lufs": -36.1,
+        "lra": 0,
+        "truePeak": -16.7,
+        "mean": -41.9,
+        "max": -16.7
+      },
+      "card_in": {
+        "file": "2/cache/sfx/2401b8d8cf99c7a4c6ecfecde2c7964c06e66bd6f7aba573e557a4c35c409402.wav",
+        "duration": 0.601896,
+        "lufs": -37.1,
+        "lra": 0,
+        "truePeak": -27.2,
+        "mean": -43.5,
+        "max": -27.3
+      },
+      "whoosh": {
+        "file": "2/cache/sfx/96a7b509c1a31473120593f7cec1dcf1cf0b178ffa3d9c1596b58403c8b12d19.wav",
+        "duration": 0.706375,
+        "lufs": -25.3,
+        "lra": 0,
+        "truePeak": -0.1,
+        "mean": -8.5,
+        "max": -0.1
+      },
+      "stamp": {
+        "file": "2/cache/sfx/b89ae4a8e0fb2db141800d618242a857bf7179a729ee7c7a6ac2f80c2563a110.wav",
+        "duration": 0.601896,
+        "lufs": -54.3,
+        "lra": 0,
+        "truePeak": -36.1,
+        "mean": -54.6,
+        "max": -36.1
+      }
+    },
+    "reel": {
+      "duration": 31.224,
+      "lufs": -20.2,
+      "lra": 7,
+      "truePeak": -6,
+      "mean": -23.3,
+      "max": -6.1,
+      "gainsDb": {
+        "sting": 12.1,
+        "bed": -4.3,
+        "sfx-chip_in": 6.9,
+        "sfx-chart_draw": 6,
+        "sfx-number_tick": 10.7,
+        "sfx-card_in": 21.3,
+        "sfx-whoosh": -5.9,
+        "sfx-stamp": 30.1
+      }
+    }
+  },
+  "3": {
+    "mood": "minimal electronic",
+    "bed": {
+      "duration": 75.049796,
+      "lufs": -18,
+      "lra": 1,
+      "truePeak": -2.8,
+      "mean": -20.2,
+      "max": -2.8,
+      "band": {
+        "fullDb": -21.2,
+        "bandDb": -63,
+        "relDb": -41.8,
+        "sharePct": 0.006606934480075965,
+        "above300RelDb": -9.5
+      },
+      "shortTerm": {
+        "min": -18.8,
+        "minAt": 15.3,
+        "max": -17.1,
+        "gaps": []
+      },
+      "loop": {
+        "first3sDb": -21.8,
+        "last3sDb": -21.3
+      }
+    },
+    "take1": {
+      "duration": 75.049792,
+      "lufs": -16.3,
+      "lra": 1,
+      "truePeak": -1.4,
+      "mean": -18.6,
+      "max": -1.4,
+      "band": {
+        "fullDb": -19.2,
+        "bandDb": -53.8,
+        "relDb": -34.599999999999994,
+        "sharePct": 0.0346736850452532,
+        "above300RelDb": -10.400000000000002
+      },
+      "shortTerm": {
+        "min": -37.7,
+        "minAt": 73.1,
+        "max": -15.4,
+        "gaps": [
+          "70.4–73.1",
+          "73.9–75.0"
+        ]
+      },
+      "loop": {
+        "first3sDb": -19.8,
+        "last3sDb": -31.1
+      }
+    },
+    "sting": {
+      "duration": 1,
+      "lufs": -14.3,
+      "lra": 0,
+      "truePeak": -0.6,
+      "mean": -17.8,
+      "max": -0.6
+    },
+    "sfx": {
+      "chip_in": {
+        "file": "3/cache/sfx/bf5ef67d898bb0f4c7f1134d54d264353e5d52b97d10490ac133f0a442c87e93.wav",
+        "duration": 0.497396,
+        "lufs": -24.5,
+        "lra": 0,
+        "truePeak": -11.6,
+        "mean": -27.8,
+        "max": -11.9
+      },
+      "chart_draw": {
+        "file": "3/cache/sfx/1b04d1d2d0240b49a23aef6c5ec0a3b287ae1b6ec79faa21473a16110c18a1d3.wav",
+        "duration": 1.490063,
+        "lufs": -6.6,
+        "lra": 0,
+        "truePeak": -4.3,
+        "mean": -10.7,
+        "max": -4.3
+      },
+      "number_tick": {
+        "file": "3/cache/sfx/f9761ae95d03cdb09f0a5212c04f08ce91f99e3e68f13e69d883c2e10761dcd6.wav",
+        "duration": 0.497396,
+        "lufs": -8.8,
+        "lra": 0,
+        "truePeak": -3.9,
+        "mean": -15.6,
+        "max": -3.9
+      },
+      "card_in": {
+        "file": "3/cache/sfx/9f0447775438d6821101b6f4bdfeb13bdbbd8931edab2c926cefcec2b6403140.wav",
+        "duration": 0.601896,
+        "lufs": -16.4,
+        "lra": 0,
+        "truePeak": -2.8,
+        "mean": -17,
+        "max": -2.8
+      },
+      "whoosh": {
+        "file": "3/cache/sfx/f8f5743924d7a820f8bc8373c91f6134958cb61e7918955f8291976d34f0b16b.wav",
+        "duration": 0.706375,
+        "lufs": -19.7,
+        "lra": 0,
+        "truePeak": -0.5,
+        "mean": -21.7,
+        "max": -0.5
+      },
+      "stamp": {
+        "file": "3/cache/sfx/522588efb2728e3c504e0a1fd4cc78fb3203eea01f54e6d7f9c4ff8759c5bdc7.wav",
+        "duration": 0.601896,
+        "lufs": -34.4,
+        "lra": 0,
+        "truePeak": -10.2,
+        "mean": -28.7,
+        "max": -10.5
+      }
+    },
+    "reel": {
+      "duration": 31.224,
+      "lufs": -17.6,
+      "lra": 11.4,
+      "truePeak": -5.5,
+      "mean": -21.5,
+      "max": -5.5,
+      "gainsDb": {
+        "sting": -5.4,
+        "bed": -2,
+        "sfx-chip_in": 5.9,
+        "sfx-chart_draw": -1.7,
+        "sfx-number_tick": -2.1,
+        "sfx-card_in": -3.2,
+        "sfx-whoosh": -5.5,
+        "sfx-stamp": 4.5
+      }
+    }
+  },
+  "reference": {
+    "speech": {
+      "file": "project/voice-casting/out/round2/2-zie-expressive.wav",
+      "band": {
+        "fullDb": -23.5,
+        "bandDb": -33.2,
+        "relDb": -9.700000000000003,
+        "sharePct": 10.715193052376057,
+        "above300RelDb": -2.8999999999999986
+      }
+    },
+    "pinkNoise": {
+      "fullDb": -30.7,
+      "bandDb": -40.9,
+      "relDb": -10.2,
+      "sharePct": 9.549925860214358,
+      "above300RelDb": -3.599999999999998
+    }
+  }
+}

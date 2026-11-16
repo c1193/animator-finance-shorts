@@ -1,0 +1,14 @@
+# s02-context extras (owner: T7 agent B). Cues are inserted before the anchor text; they never change the spoken words.
+# fx-01 window: inside the register's fileIn 1.0 .. fileOut 22.9, after the 19.500 cut, ending facing the camera.
+media:
+  fx-01: "{ file: media/raw/fx-01.mp4, from: 19.55, to: 20.95 }"
+cues:
+  b03: { "ทั้งตลาดเด้งแรง": bounce, "ราคาน้ำมันลง": oil, "หุ้นชิปเด้งกลับ": chips }
+  b04: { "4.3%": nvda, "บอร์ดตั้งการสอบสวน": board }
+  b05: { "ลาออก": resign }
+  b06: { "ขอให้ Jensen": ask, "John Moolenaar": moolenaar, "ตกลงแล้ว": agreed, "ยังไม่ได้กำหนดวัน": nodate }
+beats:
+  b03: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: chip_in, at: bounce }"]
+  b04: ["sfx:", "  - { sound: number_tick, at: nvda }", "  - { sound: chip_in, at: board }"]
+  b05: ["sfx:", "  - { sound: stamp, at: resign }"]
+  b06: ["sfx:", "  - { sound: card_in, offset: -0.05 }", "  - { sound: stamp, at: agreed }", "  - { sound: chip_in, at: ask, offset: 1.6 }"]

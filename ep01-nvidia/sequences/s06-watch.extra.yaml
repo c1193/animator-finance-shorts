@@ -1,0 +1,12 @@
+# s06-watch extras (storyboard-v2 row s06-watch; owner: the Part 3 agent).
+# Cues are inserted before the anchor text (first occurrence in the line); they never change the spoken words.
+# No media: the NVIDIA logo (lg-01) is SVG markup imported by the sequence module.
+# tail 1.0 (as s02-story): the 108.9 bar lands on "108,900", the line's last number (~1.2 s before the line ends);
+# the default 0.45 s tail would leave it and its source chip barely on screen.
+lines: ["tail: 0.7"]
+cues:
+  b16: { "วันพุธที่ 18": wed, "ตีสี่ยี่สิบ": time, "เวลาไทย": thai, "Nvidia จะประกาศงบ": what }
+  b17: { "ให้ไว้เอง": own, "108,000": g108, "ส่วนนักวิเคราะห์": analysts, "108,900": c108 }
+beats:
+  b16: ["sfx:", "  - { sound: card_in, offset: -0.2 }", "  - { sound: number_tick, at: time }"]
+  b17: ["sfx:", "  - { sound: chart_draw, at: g108 }", "  - { sound: chart_draw, at: c108 }"]

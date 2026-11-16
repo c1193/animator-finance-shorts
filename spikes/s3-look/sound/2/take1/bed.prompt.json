@@ -1,0 +1,10 @@
+{
+  "prompt": "Warm, thoughtful and curious, unhurried. Soft electric piano chords with a gentle tremolo, a mellow marimba playing a sparse low pattern, a round warm bass, and light brushed drums with a laid-back gentle groove. 88 bpm, major-seventh harmony. Instrumental background bed for a calm, analytical finance explainer, with a male voice-over on top the whole time. Leave room for speech: no lead melody, nothing bright or busy in the midrange, no busy hi-hats; the energy sits in the low end with a little soft high air. Constant energy from the first bar to the last: no intro, no build-up, no drop, no breakdown, no outro, no fade-out; it ends mid-groove so the track loops back to its start seamlessly. No vocals, no choir, no spoken words. Not a TV news theme: no brass fanfare, no timpani, no cinematic hits, no risers, no hype EDM.",
+  "music_length_ms": 75000,
+  "model_id": "music_v1",
+  "force_instrumental": true,
+  "outputFormat": "mp3_44100_192",
+  "provider": "elevenlabs music_v1",
+  "generatedAt": "2026-11-15T19:59:03.259Z",
+  "probedDuration": 75.049792
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Minimal, clean and modern, precise and calm. Sparse clean synth plucks in a slow low-register arpeggio, a soft airy pad held underneath, a gentle sub bass, and minimal soft electronic percussion: a muted kick and a very soft shaker. 110 bpm, neutral mood. It starts at full groove on the very first beat, with every instrument already playing. Instrumental background bed for a calm, analytical finance explainer, with a male voice-over on top the whole time. Leave room for speech: no lead melody, nothing bright or busy in the midrange, no busy hi-hats; the energy sits in the low end with a little soft high air. Constant energy from the first bar to the last: no intro, no build-up, no drop, no breakdown, no outro, no fade-out; it ends mid-groove so the track loops back to its start seamlessly. No vocals, no choir, no spoken words. Not a TV news theme: no brass fanfare, no timpani, no cinematic hits, no risers, no hype EDM.",
+  "music_length_ms": 80000,
+  "model_id": "music_v1",
+  "force_instrumental": true,
+  "outputFormat": "mp3_44100_192",
+  "provider": "elevenlabs music_v1",
+  "generatedAt": "2026-11-15T20:04:40.330Z",
+  "rawDuration": 80.091417,
+  "raw": "bed.raw.mp3",
+  "cut": "atrim=end=75,afade=t=out:st=74.95:d=0.05",
+  "probedDuration": 75.049796
+}

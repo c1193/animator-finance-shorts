@@ -1,0 +1,11 @@
+# s03-weight: cue anchors + sfx + a longer tail ("Apple" is the line's last word; its figure needs time to read).
+# b07 cues are proportional estimates (lexicon hit on "S&P"); these anchors measured within 0.15 s of the voice.
+lines:
+  - "tail: 1.0"
+cues:
+  b07: { "เหตุผลแรก": reason, "ในกองทุน": fund, "หนักราว": nvw, "6%": w6, "Apple": apple }
+beats:
+  b07:
+    - "sfx:"
+    - "  - { sound: chart_draw, at: nvw, offset: -0.1 }"
+    - "  - { sound: number_tick, at: apple, offset: 0.1 }"

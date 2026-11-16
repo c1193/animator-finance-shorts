@@ -1,0 +1,30 @@
+# animator-finance-shorts: SOURCE ONLY (scripts, ledger, register, kit, sequences, style, playbook, picked sounds, stills).
+# Kept local, not in git:
+#   - renders, builds and checks (regenerate)
+#   - caches, incl. the paid TTS cache: back up the caches of published episodes separately, since stability 0 never re-voices the same
+#   - spike outputs, the SFX audition pool
+#   - raw footage (re-fetch from media/register.yaml URLs)
+#   - generated music/video.yaml
+**/out/*
+!/out/REPORT.md
+**/out-*/
+**/cache/
+**/build/
+**/check/
+**/node_modules/
+channel/sound/audition/
+p1-patches/
+**/music.wav
+ep*/video.yaml
+spikes/**/video.yaml
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.flac
+*.m4a
+*.log
+.DS_Store
+# spikes keep their reports and code, not their audio takes
+spikes/**/*.mp3
+spikes/**/*.wav

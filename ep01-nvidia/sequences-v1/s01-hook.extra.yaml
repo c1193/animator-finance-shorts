@@ -1,0 +1,13 @@
+# s01-hook: cue anchors + sfx (merged into video.yaml by gen-video-yaml.ts; never changes the spoken text).
+cues:
+  b01: { "พุ่งเกือบ": sox, "คือ Nvidia": nvda }
+  b02: { "Nvidia ตัวเดียว": ask }
+beats:
+  b01:
+    - "sfx:"
+    - "  - { sound: sting, offset: -0.35 }"
+    - "  - { sound: chart_draw, at: sox, offset: -0.05 }"
+    - "  - { sound: chip_in, at: nvda, offset: 0.45 }"
+  b02:
+    - "sfx:"
+    - "  - { sound: card_in, at: ask, offset: -0.1 }"

@@ -1,0 +1,23 @@
+# Channel sound v4 (2026-11-16): evidence-based picks (SFX-PICKS.md). Picked files are pre-levelled for sfx bus -8.
+chip_in:     { path: picked/silence.wav, normalize: false }
+chart_draw:  { path: picked/chart_draw.wav, normalize: false }
+number_tick: { path: picked/number_tick.wav, normalize: false }
+card_in:     { path: picked/card_in.wav, normalize: false }
+whoosh:      { path: picked/whoosh.wav, normalize: false }
+stamp:       { path: picked/stamp.wav, normalize: false }
+sting:       { path: sting.wav }
+# --- v3 library (superseded), kept for reference ---
+# # Channel sound (provisional G-S pick R13: S3 package 3 "minimal electronic"). Core sfx library format (core/docs/sfx.md).
+# chip_in:     { prompt: "a clean soft short low-pitched digital blip, a subtle user interface pop, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+# chart_draw:  { prompt: "a clean smooth rising sine-wave sweep with a faint soft digital shimmer, gentle, clean, no music, no voice", duration: 1.5, influence: 0.5 }
+# number_tick: { prompt: "a tiny clean digital tick, a single soft electronic click, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+# # card_in and whoosh (2026-11-16): synthetic noise from channel/sound/make-sfx.ts, replacing the ElevenLabs prompts
+# # (Shin heard the whoosh as a gulp: measured, the old whoosh is a low-mid burst, the old card_in a pitched thump gliding
+# # 264 -> 120 Hz). normalize: false keeps each file at the old sound's in-mix loudness (make-sfx.ts).
+# # To revert, put back the old prompts (their wavs are still in cache/sfx/, so no new paid call):
+# #   card_in: { prompt: "a soft clean synthetic swipe ending in a gentle low electronic thump, a user interface panel sliding in, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+# #   whoosh:  { prompt: "a soft clean synthetic air whoosh, a smooth filtered noise sweep, short, clean, no music, no voice", duration: 0.7, influence: 0.5 }
+# card_in:     { path: card_in.wav, normalize: false }
+# whoosh:      { path: whoosh.wav, normalize: false }
+# stamp:       { prompt: "a short low clean electronic thump with a tiny click on top, like a digital stamp confirming, single hit, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+# sting:       { path: sting.wav }

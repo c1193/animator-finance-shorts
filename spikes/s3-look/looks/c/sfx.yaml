@@ -1,0 +1,9 @@
+# S3 look C <- sound package 3. Copied from ../../sound/3/sfx.yaml (hand-off recipe: sound/README.md).
+# Generated sounds are cached in the shared ../../cache/sfx (looks/c/cache is a symlink to it).
+chip_in:     { prompt: "a clean soft short low-pitched digital blip, a subtle user interface pop, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+chart_draw:  { prompt: "a clean smooth rising sine-wave sweep with a faint soft digital shimmer, gentle, clean, no music, no voice", duration: 1.5, influence: 0.5 }
+number_tick: { prompt: "a tiny clean digital tick, a single soft electronic click, short, clean, no music, no voice", duration: 0.5, influence: 0.5 }
+card_in:     { prompt: "a soft clean synthetic swipe ending in a gentle low electronic thump, a user interface panel sliding in, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+whoosh:      { prompt: "a soft clean synthetic air whoosh, a smooth filtered noise sweep, short, clean, no music, no voice", duration: 0.7, influence: 0.5 }
+stamp:       { prompt: "a short low clean electronic thump with a tiny click on top, like a digital stamp confirming, single hit, short, clean, no music, no voice", duration: 0.6, influence: 0.5 }
+sting:       { path: ../../sound/3/sting.wav }

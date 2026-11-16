@@ -1,0 +1,35 @@
+{
+ "variant": {
+  "name": "s8-a1-10s",
+  "route": "a1",
+  "file": "real.webm",
+  "srcPath": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/spikes/s1-footage/real/raw/nvidia-gtc-berlin-2026-highlights_rF1EsryCAwc_0030-0045.webm",
+  "srcFps": 30,
+  "space": "screen",
+  "clip": {
+   "t0": 0,
+   "ms": 0.5,
+   "dur": 10
+  },
+  "noStill": true,
+  "tail": 9.1
+ },
+ "quality": "draft",
+ "workers": "auto",
+ "before": {
+  "otherRenders": 0,
+  "loadavg": "2.42 3.28 2.43 1/565 406912"
+ },
+ "hfSeconds": 8.85,
+ "outputSeconds": 10,
+ "ratio": 0.885,
+ "mp4": "/home/c1193/repo/creativeStudio/animationTool/project/finance-shorts/spikes/s1-footage/out/s8-a1-10s/render.mp4",
+ "rss": {
+  "peakMB": 5163,
+  "peakChromeMB": 4669
+ },
+ "after": {
+  "otherRenders": 0,
+  "loadavg": "2.95 3.38 2.47 1/570 408300"
+ }
+}

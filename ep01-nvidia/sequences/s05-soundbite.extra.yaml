@@ -1,0 +1,21 @@
+# s05-soundbite extras (storyboard-v2 row s05-soundbite; owner: the Part 3 agent).
+# Cues are inserted before the anchor text (first occurrence in the line); they never change the spoken words.
+# The soundbite beat (b14-sb-02) and its sb-02 media item come from gen-video-yaml.ts (script.md > SOUNDBITE + register).
+# Footage windows (media/ASSETS-v2.md hard cuts), each a little longer than its shot so it never holds a frame:
+#   fx-01 7.0..13.3: inside the one continuous venue shot (1.3..15.05); the b13 shot is ~5.6 s (0 -> the soundbite cut).
+#     Past ~13.3 the crane all but stops (1 s SSIM 0.95), so the window stops there.
+#   fx-02 5.0..13.9: no cut after 0.067; the b15 shot is ~8.3 s (soundbite end -> sequence end). The sequence plays it
+#     so that it ENDS at the sequence end (the tray held up, the best part, 10.8..13.9, is last).
+# im-05: Colette Kress (NVIDIA newsroom headshot).
+media:
+  fx-01: "{ file: media/raw/fx-01.mp4, from: 7.0, to: 13.3 }"
+  fx-02: "{ file: media/raw/fx-02.mp4, from: 2.4, to: 13.9 }"
+  im-05: "{ file: media/raw/im-05.jpg }"
+cues:
+  b13: { "Jensen": jensen, "เบอร์ลิน": berlin, "แบบนี้": this }
+  b15: { "ตัวเลขรายได้": real, "ออกมาเป็นยังไง": confirm, "คนอธิบาย": explain, "Colette Kress": kress, "รักษาการ CEO": ceo }
+# No SFX on the soundbite cut-in (its own audio starts there). whoosh at b15 offset -0.3 = the cut from the soundbite
+# to the tray (beatGap 0.3).
+beats:
+  b13: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: card_in, offset: 0.35 }"]
+  b15: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: stamp, at: real }", "  - { sound: whoosh, at: kress, offset: -0.05 }"]

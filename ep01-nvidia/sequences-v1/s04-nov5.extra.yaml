@@ -1,0 +1,21 @@
+# s04-nov5: cue anchors + sfx (merged into video.yaml by gen-video-yaml.ts; never changes the spoken text).
+# NDX and S&P land as muted context on "ร่วงหนัก" (the market fell), not on the spoken "Nasdaq": that word is the
+# Nasdaq Composite (c-nov5-nasdaq, −5.5%), which gets its own secondary line under the chart on cue `nasdaq`;
+# the bar is the Nasdaq-100 (c-nov5-ndx).
+# fx-04 window (T7 agent B, live-footage swap): inside the register's fileIn 1.933 .. fileOut 8.5, one shot only
+# (the source cuts at 4.500 and 6.300).
+media:
+  fx-04: "{ file: media/raw/fx-04.mp4, from: 4.53, to: 6.27 }"
+cues:
+  b08: { "ร่วงหนัก": mkt, "Nvidia ลง": nv, "ลงหนักกว่า": sox, "ถึง 12%": sox12, "Nasdaq": nasdaq }
+  b09: { "โหวตค้าน": dc, "40 จาก": n40, "41 ประชามติ": n41 }
+beats:
+  b08:
+    - "sfx:"
+    - "  - { sound: chart_draw, at: nv, offset: -0.05 }"
+    - "  - { sound: chip_in, at: sox12, offset: 0.1 }"
+  b09:
+    - "sfx:"
+    - "  - { sound: whoosh, offset: -0.3, gainDb: -3 }"
+    - "  - { sound: card_in, at: dc, offset: -0.1, gainDb: -3 }"
+    - "  - { sound: stamp, at: n41, offset: -0.05 }"

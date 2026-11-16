@@ -1,0 +1,11 @@
+# s06-soundbite extras (owner: T7 agent B). Cues are inserted before the anchor text; they never change the spoken words.
+# The soundbite beat (b13-sb-02) and its sb-02 media are emitted by gen-video-yaml.ts from script.md + the register.
+# fx-02 window: inside the register's fileIn 0.1 .. fileOut 13.9 (no cut inside), ending on the tray held up.
+media:
+  fx-02: "{ file: media/raw/fx-02.mp4, from: 9.2, to: 13.9 }"
+cues:
+  b12: { "เบอร์ลิน": berlin, "แบบนี้": this }
+  b14: { "Colette Kress": kress, "CFO": cfo }
+beats:
+  b12: ["sfx:", "  - { sound: whoosh, offset: -0.3 }", "  - { sound: chip_in, at: berlin }"]
+  b14: ["sfx:", "  - { sound: card_in, offset: -0.3 }", "  - { sound: card_in, at: kress }"]

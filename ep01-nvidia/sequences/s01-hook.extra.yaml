@@ -1,0 +1,19 @@
+# s01-hook extras (storyboard-v2 row s01-hook; owner: the s01-hook agent).
+# Cues are inserted before the anchor text (first occurrence in the line); they never change the spoken words.
+# Media: fx-01's Jensen-walks-on shot (register fx-01; ASSETS-v2 hard cuts at 19.500 and 22.950, so the window sits
+# inside them with a frame of margin each side), and the two stills drawn as prints (im-01, im-04).
+# The NVIDIA wordmark (lg-01) is imported as SVG markup by the sequence module.
+media:
+  fx-01: "{ file: media/raw/fx-01.mp4, from: 19.52, to: 22.93 }"
+  im-01: "{ file: media/raw/im-01.jpg }"
+  im-04: "{ file: media/raw/im-04.jpg }"
+cues:
+  b01: { "Jensen Huang": jensen, "Nvidia": nvda1, "ลาออก": resign, "หลังเรื่อง": affair, "ผู้หญิง": woman, "หน่วยข่าวกรอง": intel, "สายลับจีน": spy }
+  b02: { "หุ้นร่วง": fell, "แต่ที่": but, "Nvidia": nvda2, "ลากได้": drag, "ทั้งตลาด": market, "รอบนี้": round, "ลากจริงไหม": really }
+# SFX (package 3; at most one per hero action). b01: the sting at t = 0 (beat start 0.35 - 0.35), the whoosh on the
+# footage cut (offset from the beat start = CUT - 0.35 - 0.05; CUT = 3.35 s is derived in s01-hook.ts: keep in step),
+# the stamp on "ลาออก", the whoosh as Alice's print slides in (on "ผู้หญิง"). b02: the step back (STEP = nvda2 - 0.9 in s01-hook.ts:
+# keep in step), the first strip, the marker loop.
+beats:
+  b01: ["sfx:", "  - { sound: sting, offset: -0.35 }", "  - { sound: whoosh, offset: 2.95 }", "  - { sound: stamp, at: resign }", "  - { sound: whoosh, at: woman, offset: -0.1 }"]
+  b02: ["sfx:", "  - { sound: whoosh, at: nvda2, offset: -0.95 }", "  - { sound: card_in, at: nvda2, offset: -0.05 }", "  - { sound: chip_in, at: market, offset: 0.35 }"]
