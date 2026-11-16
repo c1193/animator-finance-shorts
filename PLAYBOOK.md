@@ -10,7 +10,11 @@ This is a recipe distilled from ep01 (Nvidia, 2026-11-15/16): v1 overnight, then
 - The channel art direction is `channel/STYLE.md`.
 - Every decision taken on Shin's behalf is in `RULINGS.md`.
 
-> ⚠️ `project/` and `docs/` are **local-only**: the root `.gitignore` is a whitelist that publishes only `core/`, `tools/` and root files. The whole channel lives on this disk alone (kit, sound, ledger, scripts, this playbook). Back it up, e.g. as a private repo. **Core and `tools/sfx-mcp` are on `main` of `c1193/animator-core`** (pushed 2026-11-16, `2e1bd90`; repo rules in the root `CLAUDE.md`). `p1-patches/*.patch` and `p1-patches/tools-sfx-mcp.tgz` are superseded; keep them only as history.
+> **Versioning:**
+> - This folder is its own private repo, **`c1193/animator-finance-shorts`** (source only; see `.gitignore` and `CLAUDE.md`).
+> - Core and `tools/sfx-mcp` live in `c1193/animator-core` (`main`, `2e1bd90`; repo rules in the root `CLAUDE.md`).
+> - Not in any git: renders, caches (including the paid TTS cache, which is the master voice take of a published episode), raw footage (re-fetch from `media/register.yaml`), and `docs/` at the animationTool root. Back up final renders and TTS caches separately.
+> - `p1-patches/` is superseded and local-only.
 
 ---
 
@@ -400,5 +404,5 @@ Most of the episode-specific code above is generic. Promote it so ep02 is mostly
 5. **Fact lock and banned words in core** (spec P1 items 2 and 5); `lint-script.ts` covers them today.
 6. **An on-screen text fact-check agent** run as a standard step after the sequences are built.
 7. **Caption orphan rule:** `breakAt: phrase` still leaves `หลัง ‖ New York Times`. A cue may stretch past the cap to absorb a ≤ 3-grapheme orphan before a Latin run.
-8. **Versioning:** core and `tools/sfx-mcp` are on `main` (done 2026-11-16). Still open: `project/finance-shorts` should become its own nested private git repo (the layout agreed on 2026-11-15).
+8. **Versioning:** done 2026-11-16. Core and tools are in `animator-core`; this channel is in `animator-finance-shorts`.
 9. **Dual format (Shin, 2026-11-16):** one production should give a long 16:9 clip plus several shorts cut from it. That design is the next session's work; see `docs/superpowers/specs/2026-11-16-dual-format-handoff.md`.
