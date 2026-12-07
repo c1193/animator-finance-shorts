@@ -217,7 +217,7 @@ Fix caveats:
   - the register-row check in `anim check`
   - the core audit for all text boxes and caption line count
 - **Review notes for you (not changed):**
-  - T3 keep-together changes two caption splits in the old 16:9 `plms-explainer` project the next time it's built. Accept or opt out.
+  - T3 keep-together changes two caption splits in an older 16:9 project the next time it's built. Accept or opt out.
   - Comma lists such as "A, B, C, D, E" can still split oddly; it's in SKILL.md as a known limit.
   - Audio tags match exact model ids only (`eleven_v3`, `eleven_v4`), so a renamed variant gets its tags stripped, not read aloud.
   - A `.tmp-*` media dir left behind by a killed build is never cleaned up.
